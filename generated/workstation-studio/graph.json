@@ -434,6 +434,11 @@
       "how": "imports"
     },
     {
+      "component": "system/workarounds",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
       "component": "system/menu/just",
       "by": "workstation",
       "how": "imports"

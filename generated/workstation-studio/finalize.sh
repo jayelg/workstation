@@ -24,13 +24,12 @@ if [ ${#parts[@]} -gt 0 ]; then
 fi
 rm -rf /usr/share/just/justfile.apps.d
 
-# ---- build-environment/dnf ----
-COMPONENT_DIR=/ctx/components/build-environment/dnf
+# ---- boot/uki ----
+COMPONENT_DIR=/ctx/components/boot/uki
 export COMPONENT_DIR
-export OPT_DOCS="1"
-export OPT_WEAK_DEPS="1"
-source /ctx/components/build-environment/dnf/finalize.sh
-unset OPT_DOCS OPT_WEAK_DEPS
+export OPT_TRUST="db"
+source /ctx/components/boot/uki/finalize.sh
+unset OPT_TRUST
 
 # ---- kernel/devel ----
 COMPONENT_DIR=/ctx/components/kernel/devel
@@ -64,6 +63,26 @@ unset OPT_NAME OPT_PRETTY_NAME OPT_DEFAULT_HOSTNAME OPT_HOME_URL OPT_DOCUMENTATI
 COMPONENT_DIR=/ctx/components/hardware/nvidia/common
 export COMPONENT_DIR
 source /ctx/components/hardware/nvidia/common/finalize.sh
+
+# ---- boot/uki witnesses ----
+
+# ---- witness for boot-chain-uki ----
+if [ ! -e '/boot/EFI/systemd/systemd-bootx64.efi' ]; then
+    echo "component boot/uki provides boot-chain-uki, and its witness /boot/EFI/systemd/systemd-bootx64.efi is missing" >&2
+    exit 1
+fi
+
+# ---- witness for secureboot-key ----
+if [ ! -e '/usr/share/secureboot/sb_cert.der' ]; then
+    echo "component boot/uki provides secureboot-key, and its witness /usr/share/secureboot/sb_cert.der is missing" >&2
+    exit 1
+fi
+
+# ---- witness for pcr-key ----
+if [ ! -e '/usr/share/secureboot/pcr.pub' ]; then
+    echo "component boot/uki provides pcr-key, and its witness /usr/share/secureboot/pcr.pub is missing" >&2
+    exit 1
+fi
 
 # ---- security/signature-policy witnesses ----
 

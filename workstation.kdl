@@ -29,6 +29,7 @@ system {
     zram-swap
     nfs
     disable-sshd
+    workarounds
     menu {
         just {
             runner

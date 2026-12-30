@@ -1,0 +1,5 @@
+schema-version 1
+
+description "First-boot files, services and drivers that this machine changes"
+
+targets "distro/fedora"

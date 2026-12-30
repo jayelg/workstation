@@ -19,125 +19,127 @@ graph LR
     m6["system/zram-swap"]
     m7["system/nfs"]
     m8["system/disable-sshd"]
-    m9["system/menu/just"]
-    m10["system/menu/just/runner"]
-    m11["container-environment/runtime/podman/extras"]
-    m12["desktop/kde-plasma"]
-    m13["desktop/trim-kde"]
-    m14["desktop/plasma-network-audio"]
-    m15["flatpak"]
-    m16["flatpak/install"]
-    m17["flatpak/app/bazaar"]
-    m18["flatpak/app/bitwarden"]
-    m19["media-codecs/fedora-free"]
-    m20["media-codecs"]
-    m21["cli/common"]
-    m22["cli/extra"]
-    m23["cli/brew"]
-    m24["cli/distrobox"]
-    m25["dev/git"]
-    m26["network/common"]
-    m27["network/services"]
-    m28["network/tailscale"]
-    m29["vpn/mullvad"]
-    m30["hardware/hardware-tools"]
-    m31["hardware/intel-wifi"]
-    m32["hardware/logitech"]
-    m33["hardware/yubikey"]
-    m34["hardware/solaar"]
-    m35["virt/libvirt-x86"]
-    m36["app/vscodium"]
-    m37["trivalent"]
-    m38["workstation"]
-    m39["os-release"]
-    m40["hardware/nvidia/common"]
-    m41["hardware/nvidia/driver-fedora"]
-    m42["hardware/nvidia"]
-    m43["workstation-studio"]
+    m9["system/workarounds"]
+    m10["system/menu/just"]
+    m11["system/menu/just/runner"]
+    m12["container-environment/runtime/podman/extras"]
+    m13["desktop/kde-plasma"]
+    m14["desktop/trim-kde"]
+    m15["desktop/plasma-network-audio"]
+    m16["flatpak"]
+    m17["flatpak/install"]
+    m18["flatpak/app/bazaar"]
+    m19["flatpak/app/bitwarden"]
+    m20["media-codecs/fedora-free"]
+    m21["media-codecs"]
+    m22["cli/common"]
+    m23["cli/extra"]
+    m24["cli/brew"]
+    m25["cli/distrobox"]
+    m26["dev/git"]
+    m27["network/common"]
+    m28["network/services"]
+    m29["network/tailscale"]
+    m30["vpn/mullvad"]
+    m31["hardware/hardware-tools"]
+    m32["hardware/intel-wifi"]
+    m33["hardware/logitech"]
+    m34["hardware/yubikey"]
+    m35["hardware/solaar"]
+    m36["virt/libvirt-x86"]
+    m37["app/vscodium"]
+    m38["trivalent"]
+    m39["workstation"]
+    m40["os-release"]
+    m41["hardware/nvidia/common"]
+    m42["hardware/nvidia/driver-fedora"]
+    m43["hardware/nvidia"]
+    m44["workstation-studio"]
     base -->|"initramfs-generation, package-manager/dnf5"| m1
     base -->|"package-manager/dnf5"| m3
-    base -->|"podman"| m11
-    base -->|"package-manager/dnf5"| m13
-    base -->|"package-manager/dnf5"| m20
-    base -->|"package-manager/dnf5"| m28
+    base -->|"podman"| m12
+    base -->|"package-manager/dnf5"| m14
+    base -->|"package-manager/dnf5"| m21
     base -->|"package-manager/dnf5"| m29
-    base -->|"package-manager/dnf5"| m36
-    base -->|"package-manager/dnf5, selinux-policy"| m37
-    base -->|"package-manager/dnf5"| m41
+    base -->|"package-manager/dnf5"| m30
+    base -->|"package-manager/dnf5"| m37
+    base -->|"package-manager/dnf5, selinux-policy"| m38
+    base -->|"package-manager/dnf5"| m42
     m0 -->|"build-environment"| m1
     m0 -->|"build-environment"| m2
     m0 -->|"build-environment"| m5
-    m0 -->|"build-environment"| m12
-    m0 -->|"build-environment"| m19
+    m0 -->|"build-environment"| m13
     m0 -->|"build-environment"| m20
-    m0 -->|"build-environment, build-environment/dnf"| m28
-    m0 -->|"build-environment/dnf"| m29
-    m0 -->|"build-environment"| m33
-    m0 -->|"build-environment, build-environment/dnf"| m36
-    m0 -->|"build-environment"| m37
-    m0 -->|"build-environment/dnf"| m41
-    m1 -.->|"secureboot-key"| m41
-    m3 -->|"kernel-devel"| m41
+    m0 -->|"build-environment"| m21
+    m0 -->|"build-environment, build-environment/dnf"| m29
+    m0 -->|"build-environment/dnf"| m30
+    m0 -->|"build-environment"| m34
+    m0 -->|"build-environment, build-environment/dnf"| m37
+    m0 -->|"build-environment"| m38
+    m0 -->|"build-environment/dnf"| m42
+    m1 -.->|"secureboot-key"| m42
+    m3 -->|"kernel-devel"| m42
     m4 -->|"signature-policy"| m5
-    m9 -->|"just"| m10
-    m12 -->|"plasma-desktop"| m13
-    m12 -.->|"plasma-desktop"| m13
-    m12 -->|"plasma-desktop"| m14
-    m12 -->|"graphical-session"| m17
-    m12 -->|"graphical-session"| m18
-    m12 -->|"graphical-session"| m29
-    m12 -->|"graphical-session"| m36
-    m12 -->|"graphical-session"| m37
-    m15 -->|"flatpak"| m16
-    m15 -->|"flatpak"| m17
-    m15 -->|"flatpak"| m18
-    m15 -->|"flatpak"| m37
+    m10 -->|"just"| m11
+    m13 -->|"plasma-desktop"| m14
+    m13 -.->|"plasma-desktop"| m14
+    m13 -->|"plasma-desktop"| m15
+    m13 -->|"graphical-session"| m18
+    m13 -->|"graphical-session"| m19
+    m13 -->|"graphical-session"| m30
+    m13 -->|"graphical-session"| m37
+    m13 -->|"graphical-session"| m38
+    m16 -->|"flatpak"| m17
+    m16 -->|"flatpak"| m18
+    m16 -->|"flatpak"| m19
+    m16 -->|"flatpak"| m38
     base ==>|"imports"| m0
-    m9 ==>|"imports"| m10
-    m15 ==>|"imports"| m16
-    m20 ==>|"imports"| m19
-    m38 ==>|"imports"| base
-    m38 ==>|"imports"| m1
-    m38 ==>|"imports"| m2
-    m38 ==>|"imports"| m3
-    m38 ==>|"imports"| m4
-    m38 ==>|"imports"| m5
-    m38 ==>|"imports"| m6
-    m38 ==>|"imports"| m7
-    m38 ==>|"imports"| m8
-    m38 ==>|"imports"| m9
-    m38 ==>|"imports"| m10
-    m38 ==>|"imports"| m11
-    m38 ==>|"imports"| m12
-    m38 ==>|"imports"| m13
-    m38 ==>|"imports"| m14
-    m38 ==>|"imports"| m15
-    m38 ==>|"imports"| m17
-    m38 ==>|"imports"| m18
-    m38 ==>|"imports"| m20
-    m38 ==>|"imports"| m21
-    m38 ==>|"imports"| m22
-    m38 ==>|"imports"| m23
-    m38 ==>|"imports"| m24
-    m38 ==>|"imports"| m25
-    m38 ==>|"imports"| m26
-    m38 ==>|"imports"| m27
-    m38 ==>|"imports"| m28
-    m38 ==>|"imports"| m29
-    m38 ==>|"imports"| m30
-    m38 ==>|"imports"| m31
-    m38 ==>|"imports"| m32
-    m38 ==>|"imports"| m33
-    m38 ==>|"imports"| m34
-    m38 ==>|"imports"| m35
-    m38 ==>|"imports"| m36
-    m38 ==>|"imports"| m37
-    m41 ==>|"imports"| m40
+    m10 ==>|"imports"| m11
+    m16 ==>|"imports"| m17
+    m21 ==>|"imports"| m20
+    m39 ==>|"imports"| base
+    m39 ==>|"imports"| m1
+    m39 ==>|"imports"| m2
+    m39 ==>|"imports"| m3
+    m39 ==>|"imports"| m4
+    m39 ==>|"imports"| m5
+    m39 ==>|"imports"| m6
+    m39 ==>|"imports"| m7
+    m39 ==>|"imports"| m8
+    m39 ==>|"imports"| m9
+    m39 ==>|"imports"| m10
+    m39 ==>|"imports"| m11
+    m39 ==>|"imports"| m12
+    m39 ==>|"imports"| m13
+    m39 ==>|"imports"| m14
+    m39 ==>|"imports"| m15
+    m39 ==>|"imports"| m16
+    m39 ==>|"imports"| m18
+    m39 ==>|"imports"| m19
+    m39 ==>|"imports"| m21
+    m39 ==>|"imports"| m22
+    m39 ==>|"imports"| m23
+    m39 ==>|"imports"| m24
+    m39 ==>|"imports"| m25
+    m39 ==>|"imports"| m26
+    m39 ==>|"imports"| m27
+    m39 ==>|"imports"| m28
+    m39 ==>|"imports"| m29
+    m39 ==>|"imports"| m30
+    m39 ==>|"imports"| m31
+    m39 ==>|"imports"| m32
+    m39 ==>|"imports"| m33
+    m39 ==>|"imports"| m34
+    m39 ==>|"imports"| m35
+    m39 ==>|"imports"| m36
+    m39 ==>|"imports"| m37
+    m39 ==>|"imports"| m38
     m42 ==>|"imports"| m41
-    m43 ==>|"lists"| m38
-    m43 ==>|"lists"| m39
-    m43 ==>|"lists"| m42
-    m43 ==>|"lists"| m41
+    m43 ==>|"imports"| m42
+    m44 ==>|"lists"| m39
+    m44 ==>|"lists"| m40
+    m44 ==>|"lists"| m43
+    m44 ==>|"lists"| m42
 ```
 
 ## Capabilities
@@ -210,6 +212,7 @@ component.
 | `system/zram-swap` | `workstation` | imports |
 | `system/nfs` | `workstation` | imports |
 | `system/disable-sshd` | `workstation` | imports |
+| `system/workarounds` | `workstation` | imports |
 | `system/menu/just` | `workstation` | imports |
 | `system/menu/just/runner` | `workstation` | imports |
 | `container-environment/runtime/podman/extras` | `workstation` | imports |
