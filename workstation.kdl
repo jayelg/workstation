@@ -48,12 +48,12 @@ container-environment {
 desktop {
     kde-plasma
     trim-kde
+    discover
     plasma-network-audio
 }
 
 flatpak {
     app {
-        bazaar
         bitwarden
     }
 }

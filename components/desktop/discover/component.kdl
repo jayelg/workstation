@@ -1,0 +1,9 @@
+schema-version 1
+
+description "Discover app store for Flatpak apps"
+
+targets "distro/fedora"
+
+requires "plasma-desktop" "package-manager/dnf5" "flatpak"
+
+packages "plasma-discover" "plasma-discover-flatpak"

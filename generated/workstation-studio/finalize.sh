@@ -4,7 +4,7 @@ set -euxo pipefail
 
 # ---- /usr/share/flatpak-defaults/apps.list ----
 parts=()
-for part in /usr/share/flatpak-defaults/apps.list.d/0500-flatpak-app-bazaar.part /usr/share/flatpak-defaults/apps.list.d/0500-flatpak-app-bitwarden.part; do
+for part in /usr/share/flatpak-defaults/apps.list.d/0500-flatpak-app-bitwarden.part; do
     [ -f "$part" ] || continue
     parts+=("$part")
 done

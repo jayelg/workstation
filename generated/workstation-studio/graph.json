@@ -20,14 +20,6 @@
       "after": []
     },
     {
-      "name": "bazaar",
-      "kind": "capability",
-      "build_only": false,
-      "provider": "flatpak/app/bazaar",
-      "required_by": [],
-      "after": []
-    },
-    {
       "name": "boot-chain-uki",
       "kind": "file",
       "build_only": false,
@@ -145,8 +137,8 @@
       "build_only": false,
       "provider": "flatpak",
       "required_by": [
+        "desktop/discover",
         "flatpak/install",
-        "flatpak/app/bazaar",
         "flatpak/app/bitwarden",
         "trivalent"
       ],
@@ -158,7 +150,6 @@
       "build_only": false,
       "provider": "desktop/kde-plasma",
       "required_by": [
-        "flatpak/app/bazaar",
         "flatpak/app/bitwarden",
         "vpn/mullvad",
         "app/vscodium",
@@ -255,6 +246,7 @@
         "boot/uki",
         "kernel/devel",
         "desktop/trim-kde",
+        "desktop/discover",
         "media-codecs",
         "network/tailscale",
         "vpn/mullvad",
@@ -279,7 +271,8 @@
       "provider": "desktop/kde-plasma",
       "required_by": [
         "desktop/trim-kde",
-        "desktop/plasma-network-audio"
+        "desktop/plasma-network-audio",
+        "desktop/discover"
       ],
       "after": [
         "desktop/trim-kde"
@@ -464,17 +457,17 @@
       "how": "imports"
     },
     {
+      "component": "desktop/discover",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
       "component": "desktop/plasma-network-audio",
       "by": "workstation",
       "how": "imports"
     },
     {
       "component": "flatpak",
-      "by": "workstation",
-      "how": "imports"
-    },
-    {
-      "component": "flatpak/app/bazaar",
       "by": "workstation",
       "how": "imports"
     },

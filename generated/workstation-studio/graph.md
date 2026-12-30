@@ -27,8 +27,8 @@ graph LR
     m14["desktop/trim-kde"]
     m15["desktop/plasma-network-audio"]
     m16["flatpak"]
-    m17["flatpak/install"]
-    m18["flatpak/app/bazaar"]
+    m17["desktop/discover"]
+    m18["flatpak/install"]
     m19["flatpak/app/bitwarden"]
     m20["media-codecs/fedora-free"]
     m21["media-codecs"]
@@ -59,6 +59,7 @@ graph LR
     base -->|"package-manager/dnf5"| m3
     base -->|"podman"| m12
     base -->|"package-manager/dnf5"| m14
+    base -->|"package-manager/dnf5"| m17
     base -->|"package-manager/dnf5"| m21
     base -->|"package-manager/dnf5"| m29
     base -->|"package-manager/dnf5"| m30
@@ -84,7 +85,7 @@ graph LR
     m13 -->|"plasma-desktop"| m14
     m13 -.->|"plasma-desktop"| m14
     m13 -->|"plasma-desktop"| m15
-    m13 -->|"graphical-session"| m18
+    m13 -->|"plasma-desktop"| m17
     m13 -->|"graphical-session"| m19
     m13 -->|"graphical-session"| m30
     m13 -->|"graphical-session"| m37
@@ -95,7 +96,7 @@ graph LR
     m16 -->|"flatpak"| m38
     base ==>|"imports"| m0
     m10 ==>|"imports"| m11
-    m16 ==>|"imports"| m17
+    m16 ==>|"imports"| m18
     m21 ==>|"imports"| m20
     m39 ==>|"imports"| base
     m39 ==>|"imports"| m1
@@ -112,9 +113,9 @@ graph LR
     m39 ==>|"imports"| m12
     m39 ==>|"imports"| m13
     m39 ==>|"imports"| m14
+    m39 ==>|"imports"| m17
     m39 ==>|"imports"| m15
     m39 ==>|"imports"| m16
-    m39 ==>|"imports"| m18
     m39 ==>|"imports"| m19
     m39 ==>|"imports"| m21
     m39 ==>|"imports"| m22
@@ -148,7 +149,6 @@ graph LR
 |---|---|---|---|---|
 | `apparmor-policy` | capability |  |  | `hardware/yubikey` |
 | `base-image` | capability | `base` |  |  |
-| `bazaar` | capability | `flatpak/app/bazaar` |  |  |
 | `boot-chain-uki` | file | `boot/uki` |  |  |
 | `bootc` | capability | `base` |  |  |
 | `bootupctl` | capability | `base` |  |  |
@@ -161,8 +161,8 @@ graph LR
 | `crun` | capability | `base` |  |  |
 | `display-manager` | capability | `desktop/kde-plasma` |  |  |
 | `distro/fedora` | capability | `base` |  |  |
-| `flatpak` | file | `flatpak` | `flatpak/install`, `flatpak/app/bazaar`, `flatpak/app/bitwarden`, `trivalent` |  |
-| `graphical-session` | capability | `desktop/kde-plasma` | `flatpak/app/bazaar`, `flatpak/app/bitwarden`, `vpn/mullvad`, `app/vscodium`, `trivalent` |  |
+| `flatpak` | file | `flatpak` | `desktop/discover`, `flatpak/install`, `flatpak/app/bitwarden`, `trivalent` |  |
+| `graphical-session` | capability | `desktop/kde-plasma` | `flatpak/app/bitwarden`, `vpn/mullvad`, `app/vscodium`, `trivalent` |  |
 | `initramfs-generation` | capability | `base` | `boot/uki` |  |
 | `just` | file | `system/menu/just` | `system/menu/just/runner` |  |
 | `kernel` | capability |  |  | `kernel/devel` |
@@ -172,9 +172,9 @@ graph LR
 | `nvidia-driver` | file | `hardware/nvidia/driver-fedora` |  |  |
 | `nvidia-kmod` | file | `hardware/nvidia/driver-fedora` |  |  |
 | `os-release` | capability | `os-release` |  |  |
-| `package-manager/dnf5` | capability | `base` | `boot/uki`, `kernel/devel`, `desktop/trim-kde`, `media-codecs`, `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `trivalent`, `hardware/nvidia/driver-fedora` |  |
+| `package-manager/dnf5` | capability | `base` | `boot/uki`, `kernel/devel`, `desktop/trim-kde`, `desktop/discover`, `media-codecs`, `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `trivalent`, `hardware/nvidia/driver-fedora` |  |
 | `pcr-key` | file | `boot/uki` |  |  |
-| `plasma-desktop` | file | `desktop/kde-plasma` | `desktop/trim-kde`, `desktop/plasma-network-audio` | `desktop/trim-kde` |
+| `plasma-desktop` | file | `desktop/kde-plasma` | `desktop/trim-kde`, `desktop/plasma-network-audio`, `desktop/discover` | `desktop/trim-kde` |
 | `plymouth` | file | `boot/plymouth` |  |  |
 | `podman` | capability | `base` | `container-environment/runtime/podman/extras` |  |
 | `rechunking` | capability | `base` |  |  |
@@ -218,9 +218,9 @@ component.
 | `container-environment/runtime/podman/extras` | `workstation` | imports |
 | `desktop/kde-plasma` | `workstation` | imports |
 | `desktop/trim-kde` | `workstation` | imports |
+| `desktop/discover` | `workstation` | imports |
 | `desktop/plasma-network-audio` | `workstation` | imports |
 | `flatpak` | `workstation` | imports |
-| `flatpak/app/bazaar` | `workstation` | imports |
 | `flatpak/app/bitwarden` | `workstation` | imports |
 | `media-codecs` | `workstation` | imports |
 | `cli/common` | `workstation` | imports |
