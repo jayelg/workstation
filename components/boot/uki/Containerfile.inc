@@ -12,7 +12,6 @@ RUN --mount=type=bind,from=split,target=/target \
     --mount=type=bind,from=ctx,source=@COMPONENT@/seal.sh,target=/ctx/seal.sh,ro \
     --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
     --mount=type=secret,id=pcr_privkey,target=/run/secrets/pcr_privkey,required=false \
-    --mount=type=tmpfs,target=/var/tmp \
     --mount=type=tmpfs,target=/tmp \
     bash /ctx/seal.sh
 

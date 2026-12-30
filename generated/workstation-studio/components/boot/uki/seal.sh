@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # The seal stage runs this file. The podman of the GitHub runner cannot parse a heredoc in that stage.
+# bootc copies every file of the image to /var/tmp, so that folder stays on disk. The copy can be larger than the memory of the runner.
 set -euxo pipefail
 
 # The canary pins the composefs digest of a fixed root.
