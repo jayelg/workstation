@@ -1,0 +1,9 @@
+schema-version 1
+
+description "Removes the additional Plasma wallpapers"
+
+targets "distro/fedora"
+
+requires "plasma-desktop" "package-manager/dnf5"
+
+after "plasma-desktop"

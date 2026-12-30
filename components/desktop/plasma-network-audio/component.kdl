@@ -1,0 +1,22 @@
+schema-version 1
+
+description "Plasma settings for AirPlay speakers"
+
+targets "distro/fedora"
+
+permissions {
+    scripts {
+        network #true
+    }
+}
+
+requires "plasma-desktop"
+
+asset "plasma-network-audio" {
+    pin {
+        renovate datasource="github-releases" depName="johngrantdev/plasma-network-audio"
+        version "v0.1-alpha.1"
+        url "https://github.com/johngrantdev/plasma-network-audio/releases/download/{version}/plasma-network-audio-0.1-0.alpha_1.fc44.x86_64.rpm"
+        sha256 "685cffb92549d8eb8c31e598782ae29c99f859bfd8adef842ee9ee8821864b4e"
+    }
+}

@@ -1,0 +1,613 @@
+{
+  "image": "workstation-studio",
+  "capabilities": [
+    {
+      "name": "apparmor-policy",
+      "kind": "capability",
+      "build_only": false,
+      "provider": null,
+      "required_by": [],
+      "after": [
+        "hardware/yubikey"
+      ]
+    },
+    {
+      "name": "base-image",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "bazaar",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "flatpak/app/bazaar",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "boot-chain-uki",
+      "kind": "file",
+      "build_only": false,
+      "provider": "boot/uki",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "bootc",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "bootupctl",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "build-environment",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "build-environment/dnf",
+      "required_by": [
+        "boot/uki",
+        "boot/plymouth",
+        "updates/auto-updates",
+        "desktop/kde-plasma",
+        "media-codecs/fedora-free",
+        "media-codecs",
+        "network/tailscale",
+        "hardware/yubikey",
+        "app/vscodium",
+        "trivalent"
+      ],
+      "after": []
+    },
+    {
+      "name": "build-environment/dnf",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "build-environment/dnf",
+      "required_by": [
+        "network/tailscale",
+        "vpn/mullvad",
+        "app/vscodium",
+        "hardware/nvidia/driver-fedora"
+      ],
+      "after": []
+    },
+    {
+      "name": "build-environment/enablerepo",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "build-environment/dnf",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "build-environment/package-groups",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "build-environment/dnf",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "container-runtime",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "cosign-key",
+      "kind": "file",
+      "build_only": false,
+      "provider": "security/signature-policy",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "crun",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "display-manager",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "desktop/kde-plasma",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "distro/fedora",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "flatpak",
+      "kind": "file",
+      "build_only": false,
+      "provider": "flatpak",
+      "required_by": [
+        "flatpak/install",
+        "flatpak/app/bazaar",
+        "flatpak/app/bitwarden",
+        "trivalent"
+      ],
+      "after": []
+    },
+    {
+      "name": "graphical-session",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "desktop/kde-plasma",
+      "required_by": [
+        "flatpak/app/bazaar",
+        "flatpak/app/bitwarden",
+        "vpn/mullvad",
+        "app/vscodium",
+        "trivalent"
+      ],
+      "after": []
+    },
+    {
+      "name": "initramfs-generation",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [
+        "boot/uki"
+      ],
+      "after": []
+    },
+    {
+      "name": "just",
+      "kind": "file",
+      "build_only": false,
+      "provider": "system/menu/just",
+      "required_by": [
+        "system/menu/just/runner"
+      ],
+      "after": []
+    },
+    {
+      "name": "kernel",
+      "kind": "capability",
+      "build_only": false,
+      "provider": null,
+      "required_by": [],
+      "after": [
+        "kernel/devel"
+      ]
+    },
+    {
+      "name": "kernel-devel",
+      "kind": "file",
+      "build_only": true,
+      "provider": "kernel/devel",
+      "required_by": [
+        "hardware/nvidia/driver-fedora"
+      ],
+      "after": []
+    },
+    {
+      "name": "lineage/fedora",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "luks-initramfs",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "nvidia-driver",
+      "kind": "file",
+      "build_only": false,
+      "provider": "hardware/nvidia/driver-fedora",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "nvidia-kmod",
+      "kind": "file",
+      "build_only": false,
+      "provider": "hardware/nvidia/driver-fedora",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "os-release",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "os-release",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "package-manager/dnf5",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [
+        "boot/uki",
+        "kernel/devel",
+        "desktop/trim-kde",
+        "media-codecs",
+        "network/tailscale",
+        "vpn/mullvad",
+        "app/vscodium",
+        "trivalent",
+        "hardware/nvidia/driver-fedora"
+      ],
+      "after": []
+    },
+    {
+      "name": "pcr-key",
+      "kind": "file",
+      "build_only": false,
+      "provider": "boot/uki",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "plasma-desktop",
+      "kind": "file",
+      "build_only": false,
+      "provider": "desktop/kde-plasma",
+      "required_by": [
+        "desktop/trim-kde",
+        "desktop/plasma-network-audio"
+      ],
+      "after": [
+        "desktop/trim-kde"
+      ]
+    },
+    {
+      "name": "plymouth",
+      "kind": "file",
+      "build_only": false,
+      "provider": "boot/plymouth",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "podman",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [
+        "container-environment/runtime/podman/extras"
+      ],
+      "after": []
+    },
+    {
+      "name": "rechunking",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "rpm",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "secureboot-key",
+      "kind": "file",
+      "build_only": false,
+      "provider": "boot/uki",
+      "required_by": [],
+      "after": [
+        "hardware/nvidia/driver-fedora"
+      ]
+    },
+    {
+      "name": "selinux-policy",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [
+        "trivalent"
+      ],
+      "after": []
+    },
+    {
+      "name": "signature-policy",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "security/signature-policy",
+      "required_by": [
+        "updates/auto-updates"
+      ],
+      "after": []
+    },
+    {
+      "name": "ssh",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "wayland",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "desktop/kde-plasma",
+      "required_by": [],
+      "after": []
+    }
+  ],
+  "overrides": [],
+  "imports": [
+    {
+      "component": "build-environment/dnf",
+      "by": "base-image/fedora-bootc",
+      "how": "imports"
+    },
+    {
+      "component": "system/menu/just/runner",
+      "by": "system/menu/just",
+      "how": "imports"
+    },
+    {
+      "component": "flatpak/install",
+      "by": "flatpak",
+      "how": "imports"
+    },
+    {
+      "component": "media-codecs/fedora-free",
+      "by": "media-codecs",
+      "how": "imports"
+    },
+    {
+      "component": "base-image/fedora-bootc",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "boot/uki",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "boot/plymouth",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "kernel/devel",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "security/signature-policy",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "updates/auto-updates",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "system/zram-swap",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "system/nfs",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "system/disable-sshd",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "system/menu/just",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "system/menu/just/runner",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "container-environment/runtime/podman/extras",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "desktop/kde-plasma",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "desktop/trim-kde",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "desktop/plasma-network-audio",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "flatpak",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "flatpak/app/bazaar",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "flatpak/app/bitwarden",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "media-codecs",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "cli/common",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "cli/extra",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "cli/brew",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "cli/distrobox",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "dev/git",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "network/common",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "network/services",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "network/tailscale",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "vpn/mullvad",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/hardware-tools",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/intel-wifi",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/logitech",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/yubikey",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/solaar",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "virt/libvirt-x86",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "app/vscodium",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "trivalent",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/nvidia/common",
+      "by": "hardware/nvidia/driver-fedora",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/nvidia/driver-fedora",
+      "by": "hardware/nvidia",
+      "how": "imports"
+    },
+    {
+      "component": "workstation",
+      "by": "workstation-studio",
+      "how": "lists"
+    },
+    {
+      "component": "os-release",
+      "by": "workstation-studio",
+      "how": "lists"
+    },
+    {
+      "component": "hardware/nvidia",
+      "by": "workstation-studio",
+      "how": "lists"
+    },
+    {
+      "component": "hardware/nvidia/driver-fedora",
+      "by": "workstation-studio",
+      "how": "lists"
+    }
+  ],
+  "skipped": [
+    {
+      "component": "container-environment/runtime/podman",
+      "by": [
+        {
+          "capability": "podman",
+          "provider": "base-image/fedora-bootc"
+        }
+      ]
+    }
+  ]
+}

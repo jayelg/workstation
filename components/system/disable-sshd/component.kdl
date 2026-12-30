@@ -1,0 +1,5 @@
+schema-version 1
+
+description "Turns off the SSH server that the base image enables"
+
+targets "distro/fedora"

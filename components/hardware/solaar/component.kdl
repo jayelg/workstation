@@ -1,0 +1,7 @@
+schema-version 1
+
+description "Solaar, the settings application for Logitech devices"
+
+targets "distro/fedora"
+
+packages "solaar"

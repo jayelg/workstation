@@ -1,0 +1,23 @@
+schema-version 1
+name "Workstation"
+registry "ghcr.io/jayelg"
+
+builds {
+    workstation-studio "./workstation-studio.image"
+}
+
+libraries {
+    local {
+        workstation { source "." }
+    }
+    remote {
+        buildc { source "https://github.com/buildc-org/library" }
+        contrib { source "https://github.com/buildc-contrib/components" }
+    }
+}
+
+github {
+    workflows {
+        image-build
+    }
+}

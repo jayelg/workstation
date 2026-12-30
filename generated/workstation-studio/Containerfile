@@ -1,0 +1,728 @@
+# GENERATED FILE, do not edit. Produced by `buildc generate` from
+# scripts/Containerfile.skeleton and the workstation-studio image definition.
+
+ARG SPLIT_BASE=kernel-split
+
+ARG BASE
+FROM scratch AS ctx
+COPY generated/ /generated/
+
+# ---- BEGIN GENERATED (component layers) ----
+
+### Public keys
+FROM ctx AS public-keys
+COPY keys/public/ /public/
+
+### Base Image
+FROM ${BASE} AS rootfs
+
+# ---- capability versions ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
+    PROVIDES="bootc|bootc package-manager/dnf5|dnf5" FLOORS="" \
+    bash /ctx/lib/measure-base.sh
+
+## Component layers
+
+# ---- /opt build root ----
+RUN mv /opt /opt.bak && mkdir /opt
+
+# ---- /usr/local build root ----
+RUN if [ -L /usr/local ]; then mv /usr/local /usr/local.bak && \
+    mkdir -p /usr/local/bin /usr/local/etc /usr/local/games /usr/local/include \
+    /usr/local/lib /usr/local/lib64 /usr/local/libexec /usr/local/share /usr/local/src; fi
+
+# ---- base-image/fedora-bootc ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/base-image/fedora-bootc.sh,target=/generated/workstation-studio/components/base-image/fedora-bootc.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/base-image/fedora-bootc.sh
+
+# ---- build-environment/dnf ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf,target=/ctx/components/build-environment/dnf \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf.sh,target=/generated/workstation-studio/components/build-environment/dnf.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/build-environment/dnf.sh
+
+# ---- boot/uki ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki,target=/ctx/components/boot/uki \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki.sh,target=/generated/workstation-studio/components/boot/uki.sh \
+    --mount=type=bind,from=public-keys,source=/public,target=/ctx/keys \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
+    --mount=type=secret,id=pcr_privkey,target=/run/secrets/pcr_privkey,required=false \
+    bash /generated/workstation-studio/components/boot/uki.sh
+
+# ---- boot/uki overlays ----
+COPY --from=ctx /generated/workstation-studio/components/boot/uki/files/ /
+
+# ---- boot/uki after the copies ----
+RUN --network=none --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki.sh.tail.sh,target=/generated/workstation-studio/components/boot/uki.sh.tail.sh \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/boot/uki.sh.tail.sh
+
+# ---- boot/plymouth ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/plymouth,target=/ctx/components/boot/plymouth \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/plymouth.sh,target=/generated/workstation-studio/components/boot/plymouth.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/boot/plymouth.sh
+
+# ---- boot/plymouth overlays ----
+COPY --from=ctx /generated/workstation-studio/components/boot/plymouth/files/ /
+
+# ---- boot/plymouth after the copies ----
+RUN --network=none --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/plymouth.sh.tail.sh,target=/generated/workstation-studio/components/boot/plymouth.sh.tail.sh \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/boot/plymouth.sh.tail.sh
+
+# ---- kernel/devel ----
+# ---- kernel/devel overlays ----
+COPY --from=ctx /generated/workstation-studio/components/kernel/devel/files/ /
+
+# ---- security/signature-policy ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/security/signature-policy.sh,target=/generated/workstation-studio/components/security/signature-policy.sh \
+    --mount=type=bind,from=public-keys,source=/public,target=/ctx/keys \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/security/signature-policy.sh
+
+# ---- updates/auto-updates ----
+# ---- updates/auto-updates overlays ----
+COPY --from=ctx /generated/workstation-studio/components/updates/auto-updates/files/ /
+
+# ---- updates/auto-updates after the copies ----
+RUN --network=none --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/updates/auto-updates,target=/ctx/components/updates/auto-updates \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/updates/auto-updates.sh.tail.sh,target=/generated/workstation-studio/components/updates/auto-updates.sh.tail.sh \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/updates/auto-updates.sh.tail.sh
+
+# ---- system/zram-swap ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/system/zram-swap.sh,target=/generated/workstation-studio/components/system/zram-swap.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/system/zram-swap.sh
+
+# ---- system/nfs ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/system/nfs.sh,target=/generated/workstation-studio/components/system/nfs.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/system/nfs.sh
+
+# ---- system/disable-sshd ----
+# ---- system/disable-sshd overlays ----
+COPY --from=ctx /generated/workstation-studio/components/system/disable-sshd/files/ /
+
+# ---- system/menu/just ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/system/menu/just.sh,target=/generated/workstation-studio/components/system/menu/just.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/system/menu/just.sh
+
+# ---- system/menu/just/runner ----
+# ---- system/menu/just/runner overlays ----
+COPY --from=ctx /generated/workstation-studio/components/system/menu/just/runner/files/ /
+
+# ---- container-environment/runtime/podman/extras ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/container-environment/runtime/podman/extras.sh,target=/generated/workstation-studio/components/container-environment/runtime/podman/extras.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/container-environment/runtime/podman/extras.sh
+
+# ---- container-environment/runtime/podman/extras overlays ----
+COPY --from=ctx /generated/workstation-studio/components/container-environment/runtime/podman/extras/files/ /
+
+# ---- desktop/kde-plasma ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/kde-plasma,target=/ctx/components/desktop/kde-plasma \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/kde-plasma.sh,target=/generated/workstation-studio/components/desktop/kde-plasma.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/desktop/kde-plasma.sh
+
+# ---- desktop/kde-plasma overlays ----
+COPY --from=ctx /generated/workstation-studio/components/desktop/kde-plasma/files/ /
+
+# ---- desktop/kde-plasma after the copies ----
+RUN --network=none --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/kde-plasma.sh.tail.sh,target=/generated/workstation-studio/components/desktop/kde-plasma.sh.tail.sh \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/desktop/kde-plasma.sh.tail.sh
+
+# ---- desktop/trim-kde ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/trim-kde,target=/ctx/components/desktop/trim-kde \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/trim-kde.sh,target=/generated/workstation-studio/components/desktop/trim-kde.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/desktop/trim-kde.sh
+
+# ---- desktop/plasma-network-audio ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/plasma-network-audio,target=/ctx/components/desktop/plasma-network-audio \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/plasma-network-audio.sh,target=/generated/workstation-studio/components/desktop/plasma-network-audio.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/desktop/plasma-network-audio.sh
+
+# ---- flatpak ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak.sh,target=/generated/workstation-studio/components/flatpak.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/flatpak.sh
+
+# ---- flatpak overlays ----
+COPY --from=ctx /generated/workstation-studio/components/flatpak/files/ /
+
+# ---- flatpak after the copies ----
+RUN --network=none --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak.sh.tail.sh,target=/generated/workstation-studio/components/flatpak.sh.tail.sh \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/flatpak.sh.tail.sh
+
+# ---- flatpak/install ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install,target=/ctx/components/flatpak/install \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install.sh,target=/generated/workstation-studio/components/flatpak/install.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/flatpak/install.sh
+
+# ---- flatpak/install overlays ----
+COPY --from=ctx /generated/workstation-studio/components/flatpak/install/files/ /
+
+# ---- flatpak/app/bazaar ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/app/bazaar,target=/ctx/components/flatpak/app/bazaar \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/app/bazaar.sh,target=/generated/workstation-studio/components/flatpak/app/bazaar.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/flatpak/app/bazaar.sh
+
+# ---- flatpak/app/bitwarden ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/app/bitwarden,target=/ctx/components/flatpak/app/bitwarden \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/app/bitwarden.sh,target=/generated/workstation-studio/components/flatpak/app/bitwarden.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/flatpak/app/bitwarden.sh
+
+# ---- media-codecs/fedora-free ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs/fedora-free.sh,target=/generated/workstation-studio/components/media-codecs/fedora-free.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/media-codecs/fedora-free.sh
+
+# ---- media-codecs ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs,target=/ctx/components/media-codecs \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs.sh,target=/generated/workstation-studio/components/media-codecs.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/media-codecs.sh
+
+# ---- cli/common ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/cli/common.sh,target=/generated/workstation-studio/components/cli/common.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/cli/common.sh
+
+# ---- cli/extra ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/cli/extra.sh,target=/generated/workstation-studio/components/cli/extra.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/cli/extra.sh
+
+# ---- cli/brew ----
+# ---- cli/brew overlays ----
+COPY --from=ctx /generated/workstation-studio/components/cli/brew/files/ /
+
+# ---- cli/distrobox ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/cli/distrobox.sh,target=/generated/workstation-studio/components/cli/distrobox.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/cli/distrobox.sh
+
+# ---- dev/git ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/dev/git.sh,target=/generated/workstation-studio/components/dev/git.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/dev/git.sh
+
+# ---- network/common ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/network/common.sh,target=/generated/workstation-studio/components/network/common.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/network/common.sh
+
+# ---- network/services ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/network/services.sh,target=/generated/workstation-studio/components/network/services.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/network/services.sh
+
+# ---- network/tailscale ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/network/tailscale,target=/ctx/components/network/tailscale \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/network/tailscale.sh,target=/generated/workstation-studio/components/network/tailscale.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/network/tailscale.sh
+
+# ---- network/tailscale overlays ----
+COPY --from=ctx /generated/workstation-studio/components/network/tailscale/files/ /
+
+# ---- vpn/mullvad ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/vpn/mullvad,target=/ctx/components/vpn/mullvad \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/vpn/mullvad.sh,target=/generated/workstation-studio/components/vpn/mullvad.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/vpn/mullvad.sh
+
+# ---- vpn/mullvad overlays ----
+COPY --from=ctx /generated/workstation-studio/components/vpn/mullvad/files/ /
+
+# ---- hardware/hardware-tools ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/hardware-tools.sh,target=/generated/workstation-studio/components/hardware/hardware-tools.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/hardware/hardware-tools.sh
+
+# ---- hardware/hardware-tools overlays ----
+COPY --from=ctx /generated/workstation-studio/components/hardware/hardware-tools/fedora/files/ /
+
+# ---- hardware/intel-wifi ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/intel-wifi.sh,target=/generated/workstation-studio/components/hardware/intel-wifi.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/hardware/intel-wifi.sh
+
+# ---- hardware/logitech ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/logitech.sh,target=/generated/workstation-studio/components/hardware/logitech.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/hardware/logitech.sh
+
+# ---- hardware/yubikey ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/yubikey.sh,target=/generated/workstation-studio/components/hardware/yubikey.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/hardware/yubikey.sh
+
+# ---- hardware/yubikey overlays ----
+COPY --from=ctx /generated/workstation-studio/components/hardware/yubikey/files/ /
+
+# ---- hardware/solaar ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/solaar.sh,target=/generated/workstation-studio/components/hardware/solaar.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/hardware/solaar.sh
+
+# ---- virt/libvirt-x86 ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/virt/libvirt-x86.sh,target=/generated/workstation-studio/components/virt/libvirt-x86.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/virt/libvirt-x86.sh
+
+# ---- app/vscodium ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/app/vscodium,target=/ctx/components/app/vscodium \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/app/vscodium.sh,target=/generated/workstation-studio/components/app/vscodium.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/app/vscodium.sh
+
+# ---- trivalent ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/trivalent,target=/ctx/components/trivalent \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/trivalent.sh,target=/generated/workstation-studio/components/trivalent.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/trivalent.sh
+
+# ---- hardware/nvidia/common ----
+# ---- hardware/nvidia/common overlays ----
+COPY --from=ctx /generated/workstation-studio/components/hardware/nvidia/common/files/ /
+
+# ---- hardware/nvidia/driver-fedora ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora,target=/ctx/components/hardware/nvidia/driver-fedora \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver-fedora.sh,target=/generated/workstation-studio/components/hardware/nvidia/driver-fedora.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
+    bash /generated/workstation-studio/components/hardware/nvidia/driver-fedora.sh
+
+# ---- image version ----
+ARG IMAGE_VERSION=dev
+
+# ---- image identity ----
+ARG IMAGE_ID="workstation-studio"
+ARG IMAGE_REGISTRY=""
+
+# ---- finalize ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/finalize.sh,target=/generated/workstation-studio/finalize.sh \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf,target=/ctx/components/build-environment/dnf \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/kernel/devel,target=/ctx/components/kernel/devel \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/security/signature-policy,target=/ctx/components/security/signature-policy \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/updates/auto-updates,target=/ctx/components/updates/auto-updates \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/os-release,target=/ctx/components/os-release \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common,target=/ctx/components/hardware/nvidia/common \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    IMAGE_VERSION="${IMAGE_VERSION}" IMAGE_ID="${IMAGE_ID}" IMAGE_REGISTRY="${IMAGE_REGISTRY}" bash /generated/workstation-studio/finalize.sh
+
+# ---- END GENERATED ----
+
+# ---- BEGIN GENERATED (build record) ----
+
+COPY --from=ctx /generated/plan.json /usr/share/buildc/manifest.json
+
+ARG BASE
+ARG BASE_DECLARED=""
+ARG BASE_SIGNED=""
+ARG BASE_ATTESTATION_PREDICATE=""
+ARG BASE_ATTESTATION_SUBJECT=""
+ARG BASE_ATTESTATION_SHA256=""
+ARG BASE_ATTESTATION_PAYLOAD_SHA256=""
+ARG BASE_SBOM_PACKAGES=""
+ARG BASE_VERIFIED_SIGNATURE=""
+ARG BASE_VERIFIED_ATTESTATION=""
+ARG TARGET=""
+ARG SOURCE_COMMIT=""
+ARG SOURCE_CLEAN=""
+ARG PUBLISHED=""
+ARG GENERATED_ROOT=""
+ARG BUILD_BACKEND=""
+ARG COMPONENT_HASHES=""
+ARG ASSET_RESOLUTIONS=""
+ARG BUILDC_VERSION=""
+
+# ---- capability versions ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
+    MEASURED="boot/plymouth|plymouth|plymouth" \
+    bash /ctx/lib/measure-image.sh
+
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
+    BASE="${BASE}" BASE_DECLARED="${BASE_DECLARED}" TARGET="${TARGET}" \
+    BASE_SIGNED="${BASE_SIGNED}" \
+    BASE_ATTESTATION_PREDICATE="${BASE_ATTESTATION_PREDICATE}" \
+    BASE_ATTESTATION_SUBJECT="${BASE_ATTESTATION_SUBJECT}" \
+    BASE_ATTESTATION_SHA256="${BASE_ATTESTATION_SHA256}" \
+    BASE_ATTESTATION_PAYLOAD_SHA256="${BASE_ATTESTATION_PAYLOAD_SHA256}" \
+    BASE_SBOM_PACKAGES="${BASE_SBOM_PACKAGES}" \
+    BASE_VERIFIED_SIGNATURE="${BASE_VERIFIED_SIGNATURE}" \
+    BASE_VERIFIED_ATTESTATION="${BASE_VERIFIED_ATTESTATION}" \
+    SOURCE_COMMIT="${SOURCE_COMMIT}" SOURCE_CLEAN="${SOURCE_CLEAN}" \
+    GENERATED_ROOT="${GENERATED_ROOT}" BUILD_BACKEND="${BUILD_BACKEND}" \
+    PUBLISHED="${PUBLISHED}" CAPABILITIES="base-image bazaar boot-chain-uki bootc build-environment build-environment/dnf build-environment/enablerepo build-environment/package-groups container-runtime cosign-key crun display-manager distro/fedora flatpak graphical-session initramfs-generation just kernel-devel lineage/fedora luks-initramfs nvidia-driver nvidia-kmod os-release package-manager/dnf5 pcr-key plasma-desktop plymouth podman rechunking rpm secureboot-key selinux-policy signature-policy ssh wayland" \
+    COMPONENT_HASHES="${COMPONENT_HASHES}" \
+    ASSET_RESOLUTIONS="${ASSET_RESOLUTIONS}" BUILDC_VERSION="${BUILDC_VERSION}" VERSIONS_FILE=/usr/share/buildc/versions \
+    INSTALL_FILESYSTEM="btrfs" INSTALL_BOOTLOADER="systemd" INSTALL_COMPOSEFS="true" \
+    INSTALL_GENERIC_IMAGE="true" INSTALL_ADMIN_GROUP="wheel" INSTALL_LUKS_INITRAMFS="true" \
+    IMAGE_ID="${IMAGE_ID}" IMAGE_VERSION="${IMAGE_VERSION}" bash /ctx/lib/build-record.sh
+
+RUN --mount=type=tmpfs,target=/run --network=none bootc container lint
+# ---- END GENERATED (build record) ----
+
+# ---- BEGIN GENERATED (tail fragments) ----
+
+# verbatim from components/boot/uki/Containerfile.inc:
+FROM rootfs AS kernel-split
+RUN mkdir /kernel && \
+    bootc container split-kernel-and-rootfs --rootfs / --output /kernel
+
+FROM ${SPLIT_BASE} AS split
+
+FROM split AS sealed-uki
+ARG COMPOSEFS_DIGEST
+RUN --mount=type=bind,from=split,target=/target \
+    --mount=type=bind,from=split,source=/kernel,target=/kernel \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki/canary,target=/canary,ro \
+    --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
+    --mount=type=secret,id=pcr_privkey,target=/run/secrets/pcr_privkey,required=false \
+    --mount=type=tmpfs,target=/var/tmp \
+    --mount=type=tmpfs,target=/tmp <<'SH'
+set -euxo pipefail
+
+# The canary pins the composefs digest of a fixed root.
+# The build stops when the installed bootc computes a different digest.
+expected=$(cat /canary/digest)
+expected_version=$(cat /canary/bootc-version)
+cp -a /canary/root /tmp/canary
+mkdir -p /tmp/canary/boot /tmp/canary/sysroot
+# The composefs digest covers file metadata, so permissions and timestamps are normalized before hashing.
+find /tmp/canary -type d -exec chmod 0755 {} +
+find /tmp/canary -type f -exec chmod 0644 {} +
+find /tmp/canary -exec touch -h -d @0 {} +
+actual=$(bootc container compute-composefs-digest /tmp/canary)
+actual_version=$(bootc --version)
+if [ "$actual" != "$expected" ]; then
+    echo "composefs digest canary moved: $expected ($expected_version) -> $actual ($actual_version)" >&2
+    exit 1
+fi
+
+test -n "$COMPOSEFS_DIGEST" || {
+    echo "COMPOSEFS_DIGEST is empty; build this image with \`buildc build\`, which computes it" >&2
+    exit 1
+}
+mkdir -p /out
+kver=$(ls /kernel)
+sign=()
+if [ -s /run/secrets/mok_privkey ]; then
+    openssl x509 -in /usr/share/secureboot/sb_cert.der -inform DER \
+        -out /tmp/secureboot.pem -outform PEM
+    sign=(
+        --signtool sbsign
+        --secureboot-private-key /run/secrets/mok_privkey
+        --secureboot-certificate /tmp/secureboot.pem
+    )
+else
+    echo "No MOK key supplied, UKI is unsigned."
+fi
+
+pcr=()
+if [ -s /run/secrets/pcr_privkey ]; then
+    pcr=(
+        --pcr-private-key /run/secrets/pcr_privkey
+        --pcr-public-key /usr/share/secureboot/pcr.pub
+    )
+else
+    echo "No PCR signing key supplied, the UKI carries no PCR policy."
+fi
+
+# The first ukify run assembles the cmdline bootc generates.
+# The composefs digest is swapped into that cmdline before the real UKI is built.
+# bootc writes the digest as composefs.digest= and as composefs= and refuses to install a UKI that carries a digest the image does not match.
+bootc container ukify \
+    --rootfs /target \
+    --kernel-dir "/kernel/${kver}" \
+    -- \
+    --output /probe.efi
+cmdline=$(objcopy -O binary --only-section=.cmdline /probe.efi /dev/stdout | tr -d '\0')
+sealed=$(echo "$cmdline" | sed -E "s/(composefs=|composefs\.digest=v1-sha512-12:)[0-9a-f?]+/\1${COMPOSEFS_DIGEST}/g")
+case "$sealed" in
+    *"composefs=${COMPOSEFS_DIGEST}"*) ;;
+    *)
+        echo "the assembled cmdline carries no composefs= karg to seal" >&2
+        exit 1
+        ;;
+esac
+
+bootc container ukify \
+    --rootfs /target \
+    --kernel-dir "/kernel/${kver}" \
+    -- \
+    --output "/out/${kver}.efi" \
+    --cmdline "$sealed" \
+    "${sign[@]}" "${pcr[@]}"
+SH
+
+FROM split
+COPY --from=sealed-uki /out/*.efi /boot/EFI/Linux/
+
+# ---- END GENERATED (tail fragments) ----
+
+# ---- BEGIN GENERATED (validate) ----
+
+# ---- END GENERATED (validate) ----

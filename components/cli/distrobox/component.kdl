@@ -1,0 +1,7 @@
+schema-version 1
+
+description "Distrobox"
+
+targets "distro/fedora"
+
+packages "distrobox"

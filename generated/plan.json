@@ -1,0 +1,2785 @@
+{
+  "schema_version": 1,
+  "default_image": "workstation-studio",
+  "pr_image": "workstation-studio",
+  "default_target": "workstation-studio",
+  "default_published": "workstation-studio",
+  "pr_target": "workstation-studio",
+  "pr_published": "workstation-studio",
+  "cache_image": "workstation-studio-cache",
+  "backend": "buildah",
+  "manifest_label": false,
+  "workflows": {
+    "image-build": {
+      "file": "image-build.yml",
+      "schedule": "0 4 * * *",
+      "builds": {
+        "push": [
+          "workstation-studio"
+        ],
+        "pr": [
+          "workstation-studio"
+        ],
+        "schedule": [
+          "workstation-studio"
+        ],
+        "tag": [],
+        "dispatch": [
+          "workstation-studio"
+        ]
+      }
+    }
+  },
+  "pipelines": {},
+  "audit": {
+    "enforce": false
+  },
+  "assets": [
+    {
+      "component": "desktop/plasma-network-audio",
+      "name": "plasma-network-audio",
+      "manifest": "components/desktop/plasma-network-audio/component.kdl",
+      "pin": {
+        "locator": "https://github.com/johngrantdev/plasma-network-audio/releases/download/{version}/plasma-network-audio-0.1-0.alpha_1.fc44.x86_64.rpm",
+        "selector": "v0.1-alpha.1",
+        "verifier": "685cffb92549d8eb8c31e598782ae29c99f859bfd8adef842ee9ee8821864b4e",
+        "tracker": "renovate",
+        "reason": null,
+        "from": "asset",
+        "path": null,
+        "resolved": "https://github.com/johngrantdev/plasma-network-audio/releases/download/v0.1-alpha.1/plasma-network-audio-0.1-0.alpha_1.fc44.x86_64.rpm"
+      }
+    },
+    {
+      "component": "vpn/mullvad",
+      "name": "repo-key",
+      "manifest": "components/vpn/mullvad/component.kdl",
+      "pin": {
+        "locator": "https://repository.mullvad.net/rpm/mullvad-keyring.asc",
+        "selector": "stable",
+        "verifier": "67cee5d3e6d566c121c2c812d594ba673aaf73e6a679ab6d254f03e8210c49d1",
+        "tracker": "manual",
+        "reason": "Mullvad rotates the repository key rarely",
+        "from": "asset",
+        "path": null,
+        "resolved": "https://repository.mullvad.net/rpm/mullvad-keyring.asc"
+      }
+    },
+    {
+      "component": "hardware/nvidia/driver-fedora",
+      "name": "driver-key",
+      "manifest": "components/hardware/nvidia/driver-fedora/component.kdl",
+      "pin": {
+        "locator": "https://negativo17.org/repos/RPM-GPG-KEY-{version}",
+        "selector": "slaanesh",
+        "verifier": "cd037a2d00bd3126e808d53921e28ca7bafabc1834abd675d4ad4b5b4d850f49",
+        "tracker": "manual",
+        "reason": "negativo17 rotates the repository key rarely",
+        "from": "asset",
+        "path": null,
+        "resolved": "https://negativo17.org/repos/RPM-GPG-KEY-slaanesh"
+      }
+    }
+  ],
+  "images": [
+    {
+      "id": "workstation-studio",
+      "file": "./workstation-studio.image.kdl",
+      "component": "workstation-studio",
+      "description": "",
+      "keywords": [],
+      "logo_url": "",
+      "conforms": "",
+      "fields": [],
+      "uki": true,
+      "allows": [],
+      "install": {
+        "filesystem": "btrfs",
+        "bootloader": "systemd",
+        "composefs": true,
+        "generic_image": true,
+        "admin_group": "wheel",
+        "luks_initramfs": true
+      },
+      "base": {
+        "path": "base-image/fedora-bootc",
+        "defined": null,
+        "image": "quay.io/fedora/fedora-bootc:45",
+        "scap_content": "ssg-fedora-ds.xml",
+        "scap_pin": {
+          "locator": "https://github.com/ComplianceAsCode/content/releases/download/v{version}/scap-security-guide-{version}.zip",
+          "selector": "0.1.82",
+          "verifier": "190a74c09b648db49a5805087a914659b49346cfde974858d3465ade5fc66c7e",
+          "tracker": "renovate",
+          "reason": null,
+          "from": "manual",
+          "path": null,
+          "resolved": "https://github.com/ComplianceAsCode/content/releases/download/v0.1.82/scap-security-guide-0.1.82.zip"
+        },
+        "signed": false,
+        "verify": null,
+        "provides": [
+          "rpm",
+          "distro/fedora",
+          "lineage/fedora",
+          "rechunking",
+          "luks-initramfs",
+          "initramfs-generation",
+          "selinux-policy",
+          "ssh",
+          "bootc",
+          "bootupctl",
+          "podman",
+          "container-runtime",
+          "crun",
+          "package-manager/dnf5"
+        ],
+        "witnesses": {
+          "boot-chain-uki": [
+            "/boot/EFI/systemd/systemd-bootx64.efi"
+          ],
+          "bootc": [
+            "/usr/bin/bootc"
+          ],
+          "bootupctl": [
+            "/usr/bin/bootupctl"
+          ],
+          "cosign-key": [
+            "/etc/pki/containers/cosign.pub"
+          ],
+          "crun": [
+            "/usr/bin/crun"
+          ],
+          "flatpak": [
+            "/usr/bin/flatpak"
+          ],
+          "initramfs-generation": [
+            "/usr/bin/dracut"
+          ],
+          "just": [
+            "/usr/bin/just"
+          ],
+          "nvidia-driver": [
+            "/usr/bin/nvidia-smi"
+          ],
+          "nvidia-kmod": [
+            "/usr/lib/systemd/system/nvidia-nodes.service"
+          ],
+          "package-manager/dnf5": [
+            "/usr/bin/dnf5"
+          ],
+          "pcr-key": [
+            "/usr/share/secureboot/pcr.pub"
+          ],
+          "plasma-desktop": [
+            "/usr/bin/plasmashell"
+          ],
+          "plymouth": [
+            "/usr/bin/plymouth"
+          ],
+          "podman": [
+            "/usr/bin/podman"
+          ],
+          "secureboot-key": [
+            "/usr/share/secureboot/sb_cert.der"
+          ],
+          "selinux-policy": [
+            "/usr/sbin/semodule"
+          ],
+          "ssh": [
+            "/usr/sbin/sshd"
+          ]
+        }
+      },
+      "capabilities": [
+        "base-image",
+        "bazaar",
+        "boot-chain-uki",
+        "bootc",
+        "build-environment",
+        "build-environment/dnf",
+        "build-environment/enablerepo",
+        "build-environment/package-groups",
+        "container-runtime",
+        "cosign-key",
+        "crun",
+        "display-manager",
+        "distro/fedora",
+        "flatpak",
+        "graphical-session",
+        "initramfs-generation",
+        "just",
+        "kernel-devel",
+        "lineage/fedora",
+        "luks-initramfs",
+        "nvidia-driver",
+        "nvidia-kmod",
+        "os-release",
+        "package-manager/dnf5",
+        "pcr-key",
+        "plasma-desktop",
+        "plymouth",
+        "podman",
+        "rechunking",
+        "rpm",
+        "secureboot-key",
+        "selinux-policy",
+        "signature-policy",
+        "ssh",
+        "wayland"
+      ],
+      "targets": [
+        {
+          "name": "workstation-studio",
+          "image": "workstation-studio",
+          "published": "workstation-studio",
+          "reference": "ghcr.io/jayelg/workstation-studio",
+          "conforms": "",
+          "allows": [],
+          "default": true,
+          "pr": true,
+          "components": [
+            {
+              "path": "base-image/fedora-bootc",
+              "variant": null,
+              "variant-default": false,
+              "description": "Fedora bootc base image",
+              "options": {
+                "OPT_VERSION": "45"
+              },
+              "provides": [
+                "rpm",
+                "distro/fedora",
+                "lineage/fedora",
+                "rechunking",
+                "luks-initramfs",
+                "initramfs-generation",
+                "selinux-policy",
+                "ssh",
+                "bootc",
+                "bootupctl",
+                "podman",
+                "container-runtime",
+                "crun",
+                "package-manager/dnf5",
+                "base-image"
+              ],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [
+                "/usr/bin/dracut",
+                "/usr/sbin/semodule",
+                "/usr/sbin/sshd",
+                "/usr/bin/bootc",
+                "/usr/bin/bootupctl",
+                "/usr/bin/podman",
+                "/usr/bin/crun",
+                "/usr/bin/dnf5"
+              ],
+              "removes": [],
+              "files": {
+                "initramfs-generation": "/usr/bin/dracut",
+                "selinux-policy": "/usr/sbin/semodule",
+                "ssh": "/usr/sbin/sshd",
+                "bootc": "/usr/bin/bootc",
+                "bootupctl": "/usr/bin/bootupctl",
+                "podman": "/usr/bin/podman",
+                "crun": "/usr/bin/crun",
+                "package-manager/dnf5": "/usr/bin/dnf5"
+              },
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "dda466dd361c85bd20d50ae7580e2f3b5ec498653a814dfc24697c8ae116b8d9",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "base"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "build-environment/dnf",
+              "variant": null,
+              "variant-default": false,
+              "description": "Shared dnf build helpers",
+              "options": {
+                "OPT_DOCS": "1",
+                "OPT_WEAK_DEPS": "1"
+              },
+              "provides": [
+                "build-environment",
+                "build-environment/dnf",
+                "build-environment/package-groups",
+                "build-environment/enablerepo"
+              ],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "ab076c1fee7b1ad00a5a8131de2f908e45db983cf2bea11017a6bea3ab7dfa98",
+                "resolved": "e745a7088a6491456ce78a5eb59f0b62d0e3c3d77929d210180b93bfd437d268",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "base-image/fedora-bootc"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "boot/uki",
+              "variant": null,
+              "variant-default": false,
+              "description": "Signed unified kernel image boot chain",
+              "options": {
+                "OPT_TRUST": "db"
+              },
+              "provides": [
+                "boot-chain-uki",
+                "secureboot-key",
+                "pcr-key"
+              ],
+              "requires": [
+                "build-environment",
+                "initramfs-generation",
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "initramfs-generation": {
+                  "how": "base"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [
+                "/boot/EFI/systemd/systemd-bootx64.efi",
+                "/usr/share/secureboot/sb_cert.der",
+                "/usr/share/secureboot/pcr.pub"
+              ],
+              "removes": [
+                "bootupctl"
+              ],
+              "files": {
+                "boot-chain-uki": "/boot/EFI/systemd/systemd-bootx64.efi",
+                "secureboot-key": "/usr/share/secureboot/sb_cert.der",
+                "pcr-key": "/usr/share/secureboot/pcr.pub"
+              },
+              "packages": [
+                {
+                  "names": [
+                    "systemd-ukify",
+                    "binutils",
+                    "systemd-boot-unsigned",
+                    "sbsigntools",
+                    "openssl",
+                    "efitools",
+                    "mokutil",
+                    "util-linux"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "622df45929b213af103787f38b8c3dbb6daab25f6c5788fa45112cbc00e250e2",
+                "resolved": "ea5b1ccdc35279e6a56e15e2b082a16a3e19183ec068aea807ba6dcd5326e38e",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "boot/plymouth",
+              "variant": null,
+              "variant-default": false,
+              "description": "Graphical boot splash",
+              "options": {},
+              "provides": [
+                "plymouth"
+              ],
+              "requires": [
+                "build-environment"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                }
+              },
+              "witnessed": [
+                "/usr/bin/plymouth"
+              ],
+              "removes": [],
+              "files": {
+                "plymouth": "/usr/bin/plymouth"
+              },
+              "packages": [
+                {
+                  "names": [
+                    "plymouth"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "plymouth-theme-spinner"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora",
+                    "distro/ubuntu"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "distro/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "a395e1fb84d781ccf88c605fa2d2deda83a852530a5116b2ac3de753b524faa4",
+                "resolved": "3a195d849095802666589e4c3f044e42f2b1e4c257bc96730f71eacaa0776e2e",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "kernel/devel",
+              "variant": null,
+              "variant-default": false,
+              "description": "Kernel headers for module builds",
+              "options": {},
+              "provides": [
+                "kernel-devel"
+              ],
+              "requires": [
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {
+                "kernel-devel": "/usr/libexec/kernel-devel-helpers.sh"
+              },
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "c2dbe4a40f2cc71571e19ca1681a7a01b6902232df0fd662fd6bff0ccf8efeb7",
+                "resolved": "f0624ea42622507278904fe277d45104d0c54b77b0f97ad41c983931708d0475",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "security/signature-policy",
+              "variant": null,
+              "variant-default": false,
+              "description": "Verifies image updates with cosign",
+              "options": {},
+              "provides": [
+                "signature-policy",
+                "cosign-key"
+              ],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [
+                "/etc/pki/containers/cosign.pub"
+              ],
+              "removes": [],
+              "files": {
+                "cosign-key": "/etc/pki/containers/cosign.pub"
+              },
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "8b6b933c99ac50c5721fe37f9b47394bc0bdab88ff780f6abd165292fb760470",
+                "resolved": "ae8486b04c229a95f46e99f44d292e5a51dac1fe5154cb3d173701b8c3eb1e6a",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "updates/auto-updates",
+              "variant": null,
+              "variant-default": false,
+              "description": "Automatic image and Flatpak updates",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "build-environment",
+                "signature-policy"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "signature-policy": {
+                  "how": "imported",
+                  "provider": "security/signature-policy",
+                  "by": "workstation"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "c8b21b2ed465f448964304e5d370b98c280ce47fc0c9f6c5cd5c2a4d5dbfc3c4",
+                "resolved": "6788483fc00cf33fec11fcf47b33eb9f0512905bdd0920fd65e54de1b0013199",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "system/zram-swap",
+              "variant": null,
+              "variant-default": false,
+              "description": "Compressed swap in memory, with Fedora's defaults",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "zram-generator-defaults"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "4231d60a39b68da03fb4e096dc9a53d7ed2450bd88315c3476c3d0c6aec595ee",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "system/nfs",
+              "variant": null,
+              "variant-default": false,
+              "description": "NFS client",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "nfs-utils"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "4f2a3242fd30c8814c702bf053abedf7791ba1a0523301dd1d655969d1e35ca9",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "system/disable-sshd",
+              "variant": null,
+              "variant-default": false,
+              "description": "Turns off the SSH server that the base image enables",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "fb0cb1584fad60ae2443dfecfe2135b4a843b137f6a1513fcf55f8d6fe93f398",
+                "resolved": "35441c87664b638adeb46fef62f550516544895b217346ff5a38c076d207d63f",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "system/menu/just",
+              "variant": null,
+              "variant-default": false,
+              "description": "Installs the just command runner",
+              "options": {},
+              "provides": [
+                "just"
+              ],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [
+                "/usr/bin/just"
+              ],
+              "removes": [],
+              "files": {
+                "just": "/usr/bin/just"
+              },
+              "packages": [
+                {
+                  "names": [
+                    "just"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "02488fa03fb498b3a5c6e83d27db2c9830200e084783864b8689eab66c56bab6",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "system/menu/just/runner",
+              "variant": null,
+              "variant-default": false,
+              "description": "Ships the system justfile that collects every component's just recipes",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "just"
+              ],
+              "prefers": {},
+              "met_by": {
+                "just": {
+                  "how": "imported",
+                  "provider": "system/menu/just",
+                  "by": "workstation"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "5d988742e91980ec31dcb1a65d6b102be4d7b87b151f76d38d753436a741f520",
+                "resolved": "f4a36abbe969dcd877d372daf6ec5b6551a1309bff15043d461561652995e837",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "container-environment/runtime/podman/extras",
+              "variant": null,
+              "variant-default": false,
+              "description": "Extra Podman container tools",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "podman"
+              ],
+              "prefers": {},
+              "met_by": {
+                "podman": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "podman-compose",
+                    "slirp4netns"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "podman-machine",
+                    "podman-tui"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "2ad3e507edde2302d38edc255f975058361a3a2daf7adb2c643717f8c49886d4",
+                "resolved": "aeef818f7f778e1c98b50f2f95e789e4a9afa4a931aff7819493244d23df9cd1",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "desktop/kde-plasma",
+              "variant": null,
+              "variant-default": false,
+              "description": "KDE Plasma desktop environment",
+              "options": {},
+              "provides": [
+                "graphical-session",
+                "wayland",
+                "plasma-desktop",
+                "display-manager"
+              ],
+              "requires": [
+                "build-environment"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                }
+              },
+              "witnessed": [
+                "/usr/bin/plasmashell"
+              ],
+              "removes": [],
+              "files": {
+                "plasma-desktop": "/usr/bin/plasmashell"
+              },
+              "packages": [
+                {
+                  "names": [
+                    "plasma-desktop",
+                    "plasma-workspace",
+                    "plasma-workspace-wallpapers",
+                    "kscreen",
+                    "breeze-icon-theme",
+                    "xdg-desktop-portal-kde",
+                    "plasma-nm",
+                    "plasma-pa",
+                    "plasma-systemmonitor",
+                    "bluedevil",
+                    "plasma-browser-integration",
+                    "plasma-firewall",
+                    "dolphin",
+                    "konsole",
+                    "ark",
+                    "kate",
+                    "ksystemlog",
+                    "kamera",
+                    "gvfs",
+                    "gvfs-fuse",
+                    "firewalld",
+                    "accountsservice",
+                    "tuned",
+                    "tuned-ppd",
+                    "thermald",
+                    "switcheroo-control",
+                    "udisks2",
+                    "upower",
+                    "xdg-user-dirs",
+                    "pipewire",
+                    "wireplumber",
+                    "bluez",
+                    "pinentry-qt"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "plasma-login-manager",
+                    "kcm-plasmalogin",
+                    "plasma-setup",
+                    "kwin",
+                    "kscreenlocker",
+                    "plasma-breeze",
+                    "kde-gtk-config",
+                    "kde-settings-plasmalogin",
+                    "kde-settings-pulseaudio",
+                    "polkit-kde",
+                    "pam-kwallet",
+                    "kwalletmanager5",
+                    "plasma-print-manager",
+                    "plasma-firewall-firewalld",
+                    "spectacle",
+                    "kate-plugins",
+                    "kate-krunner-plugin",
+                    "gvfs-client",
+                    "input-remapper",
+                    "systemd-oomd-defaults",
+                    "pipewire-pulseaudio",
+                    "NetworkManager-wifi",
+                    "NetworkManager-bluetooth",
+                    "wpa_supplicant"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "distro/ubuntu"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "c5c11e1c4ab0f9f4b9f9640fa128546b8be65ef4a554a5da58d1595e4792d8ee",
+                "resolved": "edb48140f016ac7782db396e14cf9b19f8a320705bcdef1324dc27092b3dee37",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "desktop/trim-kde",
+              "variant": null,
+              "variant-default": false,
+              "description": "Removes the additional Plasma wallpapers",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "plasma-desktop",
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "plasma-desktop": {
+                  "how": "imported",
+                  "provider": "desktop/kde-plasma",
+                  "by": "workstation"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "47dbe4c6678ed5dc825adc0cfa1a3a706b93eaf73abe2f9fac395dc0a4da9610",
+                "resolved": "2468c0fbc7850c8769594edcc9288c42a61fffc0b89a0a83e375f65c32fb9f79",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "desktop/plasma-network-audio",
+              "variant": null,
+              "variant-default": false,
+              "description": "Plasma settings for AirPlay speakers",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "plasma-desktop"
+              ],
+              "prefers": {},
+              "met_by": {
+                "plasma-desktop": {
+                  "how": "imported",
+                  "provider": "desktop/kde-plasma",
+                  "by": "workstation"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "e2dca91ce4424d00d0a393564a8ddfd84e6d25c3e39aed069845d56f68b6beb2",
+                "resolved": "74165c627c8d5d77aa6a3ee189f765867da46b196df162e0fdc3fb103c2e56d4",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "flatpak",
+              "variant": null,
+              "variant-default": false,
+              "description": "Installs Flatpak and updates its apps daily",
+              "options": {},
+              "provides": [
+                "flatpak"
+              ],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [
+                "/usr/bin/flatpak"
+              ],
+              "removes": [],
+              "files": {
+                "flatpak": "/usr/bin/flatpak"
+              },
+              "packages": [
+                {
+                  "names": [
+                    "flatpak"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "a2813f8b3cae20868f6c19aedc52de7d5ff2c234f505097fca700a796ee3f0aa",
+                "resolved": "bd7d7cc308cfe4f035ede6c4da797f77240f48bae1c27362abe55ccd96476207",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "flatpak/install",
+              "variant": null,
+              "variant-default": false,
+              "description": "Installs the image's listed Flatpak apps on first boot",
+              "options": {
+                "OPT_FLATPAKS": ""
+              },
+              "provides": [],
+              "requires": [
+                "flatpak"
+              ],
+              "prefers": {},
+              "met_by": {
+                "flatpak": {
+                  "how": "imported",
+                  "provider": "flatpak",
+                  "by": "workstation"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "9121928d5e796cc352374b68723f6bdd0732a3418dad86174cc7bbd5e0d22d4f",
+                "resolved": "c1e49770c1ecaf847fc64ab8a1506d2a6b667fe9a5696124720871f4581969dc",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "flatpak"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "flatpak/app/bazaar",
+              "variant": null,
+              "variant-default": false,
+              "description": "Bazaar Flatpak app store",
+              "options": {},
+              "provides": [
+                "bazaar"
+              ],
+              "requires": [
+                "flatpak",
+                "graphical-session"
+              ],
+              "prefers": {},
+              "met_by": {
+                "flatpak": {
+                  "how": "imported",
+                  "provider": "flatpak",
+                  "by": "workstation"
+                },
+                "graphical-session": {
+                  "how": "imported",
+                  "provider": "desktop/kde-plasma",
+                  "by": "workstation"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "e3203ee9e212b3ca376b8fbbf7890eff1d13e18ea2ffb73618442f77a7539648",
+                "resolved": "8af9fc8027c620d479e6b62333bcd287d9d73b4ae6c0e9e8b81baec8d8990d05",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "flatpak/app/bitwarden",
+              "variant": null,
+              "variant-default": false,
+              "description": "Bitwarden password manager",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "flatpak",
+                "graphical-session"
+              ],
+              "prefers": {},
+              "met_by": {
+                "flatpak": {
+                  "how": "imported",
+                  "provider": "flatpak",
+                  "by": "workstation"
+                },
+                "graphical-session": {
+                  "how": "imported",
+                  "provider": "desktop/kde-plasma",
+                  "by": "workstation"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "135d54bfa52d2c0eb9d954268b47982d262309d4a74a7b065249c9000951c5a1",
+                "resolved": "70eaed70b57e125819c0bdf2bb4abf085a0cd88d7d68b9e7d4c6c250a97879ab",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "media-codecs/fedora-free",
+              "variant": null,
+              "variant-default": false,
+              "description": "Free media codecs from Fedora",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "build-environment"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "ffmpeg-free"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "fb8a0e8d214c6bc708e2b9bb42dc6806fb3baf99a4e2f1edc210b91967a083af",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "media-codecs"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "media-codecs",
+              "variant": null,
+              "variant-default": false,
+              "description": "Media codecs from a selected source",
+              "options": {
+                "OPT_REPO": "fedora-free"
+              },
+              "provides": [],
+              "requires": [
+                "build-environment",
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "libva-utils",
+                    "pipewire-config-raop",
+                    "pipewire-gstreamer",
+                    "pipewire-utils"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "bb85ca8cb0d938a882f87e0dc8999713c2d41a6fc568ea801d446962b380cdeb",
+                "resolved": "a58512e123575965a00d5c47f3e4e4929f5f17ede3a70adbbb2dab9bec31c060",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "cli/common",
+              "variant": null,
+              "variant-default": false,
+              "description": "Common CLI utilities",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "bash-completion",
+                    "bc",
+                    "htop",
+                    "pv",
+                    "rsync",
+                    "tmux",
+                    "tree",
+                    "wl-clipboard",
+                    "zip"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "7zip-standalone",
+                    "bsdunzip",
+                    "vim-enhanced"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "9daa8581dcbd06b99e8713f18f4188570319f2127e30fbf99661bb236f3ee72d",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "cli/extra",
+              "variant": null,
+              "variant-default": false,
+              "description": "Extra CLI tools",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "bat",
+                    "btop",
+                    "direnv",
+                    "fd-find",
+                    "fzf",
+                    "jq",
+                    "ncdu",
+                    "ripgrep",
+                    "zoxide"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "b22f5b065e01c8cf9abb9a00a14dee1c3038e4cc410d9ef0bb3b29273111682f",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "cli/brew",
+              "variant": null,
+              "variant-default": false,
+              "description": "Homebrew on first login",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "27aa8f1db80262e9d9f9d521c1b7127a5274cc249eeb0e3bd6ac79d2fbdb13e3",
+                "resolved": "c53c524a526dab6acfa796494f9be01bbc5038343d6fdf0042248af04391800c",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "cli/distrobox",
+              "variant": null,
+              "variant-default": false,
+              "description": "Distrobox",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "distrobox"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "59ddd3435d8533a0afd5e890e741c8b3f3b909150058e253c2f3c700ade5032a",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "dev/git",
+              "variant": null,
+              "variant-default": false,
+              "description": "Git and version control tools",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "git",
+                    "git-delta",
+                    "git-lfs"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "git-credential-libsecret"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "7caa18876757293828dd3d2435628b0cd785d40ac8c024554c247b2f44003a93",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "network/common",
+              "variant": null,
+              "variant-default": false,
+              "description": "Common network diagnostics",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "mtr",
+                    "tcpdump",
+                    "traceroute",
+                    "whois"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "nmap-ncat"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "5223f815f8f2b9e152aeb38f134997b0c5ecf473ad6c3dfe2a09984cef73349a",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "network/services",
+              "variant": null,
+              "variant-default": false,
+              "description": "Network services and VPN tools",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "cifs-utils",
+                    "iw",
+                    "wireguard-tools"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "avahi-gobject",
+                    "avahi-tools"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "78a507ac6abf96bfe75d19c803dd0257e23b3d51393514e5562fba321650f735",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "network/tailscale",
+              "variant": null,
+              "variant-default": false,
+              "description": "Tailscale mesh VPN",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "build-environment",
+                "build-environment/dnf",
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "build-environment/dnf": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "tailscale"
+                  ],
+                  "enablerepo": "tailscale-stable"
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "38b71c361a863acfcac0aac5ebdb094f765aceb457b1a23d2ebf17c411ad1b51",
+                "resolved": "6d735438131b36651defc9314fbe05f14ac027a027257f3756a801d15629cc28",
+                "repo": true,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "vpn/mullvad",
+              "variant": null,
+              "variant-default": false,
+              "description": "Mullvad VPN",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "build-environment/dnf",
+                "graphical-session",
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment/dnf": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "graphical-session": {
+                  "how": "imported",
+                  "provider": "desktop/kde-plasma",
+                  "by": "workstation"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "mullvad-vpn"
+                  ],
+                  "enablerepo": "mullvad-stable"
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "57ffc9b83198afa0dde9047b8e8b50334fd33a1a8b7a6dd0d81745852475bdb9",
+                "resolved": "495baf76881b1af3f6f72a23b615b71133ae4c3a8f0f39c04272aad9c19e2aa7",
+                "repo": true,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/hardware-tools",
+              "variant": null,
+              "variant-default": false,
+              "description": "Hardware inspection and sensor tools",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "alsa-utils",
+                    "dmidecode",
+                    "intel-lpmd",
+                    "lshw",
+                    "pciutils",
+                    "powerstat"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "alsa-ucm",
+                    "lm_sensors"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "020eb7091e76bbaee14e925f4b2d5bcd83090a49b0a10c0c7823fa0a3cb495d3",
+                "resolved": "d23dc9fce36e36a33054952260f6576413491a52e8f9c3c18933dbfc6cbaab53",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/intel-wifi",
+              "variant": null,
+              "variant-default": false,
+              "description": "Intel Wi-Fi firmware",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "iwlwifi-mvm-firmware",
+                    "iwlwifi-mld-firmware"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "distro/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                },
+                {
+                  "names": [
+                    "distro/ubuntu"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "98cc2bd5d65879417fd39c666ca51bac1e23e0505115354652a96fa94d1c4213",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/logitech",
+              "variant": null,
+              "variant-default": false,
+              "description": "Logitech device management",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "solaar-udev"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "09e242de4474fd8b35175f4773b8ba2e12ceb8f801775809e62863b4b2165dce",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/yubikey",
+              "variant": null,
+              "variant-default": false,
+              "description": "YubiKey PAM and smart card support",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "build-environment"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "opensc",
+                    "pamu2fcfg",
+                    "yubikey-manager"
+                  ],
+                  "enablerepo": null
+                },
+                {
+                  "names": [
+                    "pam-u2f",
+                    "pam_yubico",
+                    "pcsc-lite",
+                    "pcsc-lite-ccid"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "cc9c304bfe539daa9581b1c6918722a55f21dcc3b2f1ead6fa57e3cd17ff0c37",
+                "resolved": "864ac4b409cca46d516a038002fcfe12e34dc971d7437dc9bb5aaca03e8215f8",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/solaar",
+              "variant": null,
+              "variant-default": false,
+              "description": "Solaar, the settings application for Logitech devices",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "solaar"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "f0e1ace51190801f85943b26a59f22cb65e40d852288bd1a121f424b4e4d0fe0",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "virt/libvirt-x86",
+              "variant": null,
+              "variant-default": false,
+              "description": "libvirt and virt-manager for x86 virtual machines",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "edk2-ovmf",
+                    "libvirt-daemon-config-network",
+                    "libvirt-daemon-kvm",
+                    "libvirt-nss",
+                    "qemu-img",
+                    "swtpm",
+                    "virt-manager",
+                    "virt-viewer"
+                  ],
+                  "enablerepo": null
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "7d8a4ffd2b88ba3cad493c1359b2f877a421f5fc90b41717cbafc453fe3fed7e",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "app/vscodium",
+              "variant": null,
+              "variant-default": false,
+              "description": "VSCodium code editor",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "build-environment",
+                "graphical-session",
+                "build-environment/dnf",
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "graphical-session": {
+                  "how": "imported",
+                  "provider": "desktop/kde-plasma",
+                  "by": "workstation"
+                },
+                "build-environment/dnf": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "codium"
+                  ],
+                  "enablerepo": "vscodium"
+                }
+              ],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "lineage/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "3e3fb737b7819252ee1591b17d27642de0a71f63900324cea6462ee559e084e6",
+                "resolved": "51bb09ffed6a81881d628e819dfe05e59a3068c6c238bfaff671e63438c5afc6",
+                "repo": true,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "trivalent",
+              "variant": null,
+              "variant-default": false,
+              "description": "Trivalent web browser",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "build-environment",
+                "graphical-session",
+                "selinux-policy",
+                "package-manager/dnf5",
+                "flatpak"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "graphical-session": {
+                  "how": "imported",
+                  "provider": "desktop/kde-plasma",
+                  "by": "workstation"
+                },
+                "selinux-policy": {
+                  "how": "base"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                },
+                "flatpak": {
+                  "how": "imported",
+                  "provider": "flatpak",
+                  "by": "workstation"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [
+                {
+                  "names": [
+                    "trivalent",
+                    "trivalent-qt6-ui",
+                    "trivalent-selinux"
+                  ],
+                  "enablerepo": "secureblue"
+                }
+              ],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "4ae78c204a72cca51893c93259bafccb021d5aafb2198c1acdd5f2d9f2e6d49c",
+                "resolved": "ba5a051be620352ea7358d15305beb23cf11196191bca042017d8c8c292bf88f",
+                "repo": true,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "workstation",
+              "variant": null,
+              "variant-default": false,
+              "description": "",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": null,
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "listed"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "os-release",
+              "variant": null,
+              "variant-default": false,
+              "description": "Image identity in os-release",
+              "options": {
+                "OPT_NAME": "Workstation Studio",
+                "OPT_PRETTY_NAME": "",
+                "OPT_DEFAULT_HOSTNAME": "workstation-studio",
+                "OPT_HOME_URL": "",
+                "OPT_DOCUMENTATION_URL": "",
+                "OPT_SUPPORT_URL": "",
+                "OPT_BUG_REPORT_URL": ""
+              },
+              "provides": [
+                "os-release"
+              ],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "403ac41630cb472355076fcee0609fe95d1adb089739c98b9eb0c48cef9de63d",
+                "resolved": "afc04c7e301d260c85b9c3a75e69b5d1d10401a24709b1d647c524c972cf70e5",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "listed"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/nvidia/common",
+              "variant": null,
+              "variant-default": false,
+              "description": "NVIDIA shared files and toolkit helpers",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "1a75b6ba40c2a474a922eb15e8d4c2a04328d19c22e176ea4ff5be761793dde6",
+                "resolved": "f83cc905e9580e0c4cb2d6a15ba36c6255a199ab79b0acdab1c1c642d69f3f8f",
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "hardware/nvidia/driver-fedora"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/nvidia/driver-fedora",
+              "variant": null,
+              "variant-default": false,
+              "description": "NVIDIA driver on Fedora",
+              "options": {
+                "OPT_VERSION": "620.85.02",
+                "OPT_KERNEL_MODULES": "build"
+              },
+              "provides": [
+                "nvidia-kmod",
+                "nvidia-driver"
+              ],
+              "requires": [
+                "build-environment/dnf",
+                "kernel-devel",
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "build-environment/dnf": {
+                  "how": "imported",
+                  "provider": "build-environment/dnf",
+                  "by": "base-image/fedora-bootc"
+                },
+                "kernel-devel": {
+                  "how": "imported",
+                  "provider": "kernel/devel",
+                  "by": "workstation"
+                },
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [
+                "/usr/lib/systemd/system/nvidia-nodes.service",
+                "/usr/bin/nvidia-smi"
+              ],
+              "removes": [],
+              "files": {
+                "nvidia-kmod": "/usr/lib/systemd/system/nvidia-nodes.service",
+                "nvidia-driver": "/usr/bin/nvidia-smi"
+              },
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "cf70e8fb40ed51f488baa8dc8f68df0719a67b69c83e8253d407884a4e029e19",
+                "resolved": "cbb331ec4b14994467185509384da1c78dd9bc011d6c54ac520b5ed5905708e5",
+                "repo": true,
+                "imported": null
+              },
+              "origin": {
+                "how": "listed"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "hardware/nvidia",
+              "variant": null,
+              "variant-default": false,
+              "description": "NVIDIA drivers",
+              "options": {
+                "OPT_VERSION": "latest",
+                "OPT_KERNEL_MODULES": "build"
+              },
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [
+                {
+                  "names": [
+                    "distro/fedora"
+                  ],
+                  "absent": false,
+                  "included": true,
+                  "provider": "base-image/fedora-bootc"
+                },
+                {
+                  "names": [
+                    "distro/debian"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                },
+                {
+                  "names": [
+                    "distro/ubuntu"
+                  ],
+                  "absent": false,
+                  "included": false,
+                  "provider": null
+                }
+              ],
+              "provenance": {
+                "defined": null,
+                "content": "f91b18ccc92a3dc3b83d82e0200e95f34ca955000b37017e620c3c4c9f5ffa3f",
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "listed"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "workstation-studio",
+              "variant": null,
+              "variant-default": false,
+              "description": "",
+              "options": {},
+              "provides": [],
+              "requires": [],
+              "prefers": {},
+              "met_by": {},
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": null,
+                "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "listed"
+              },
+              "satisfies": [],
+              "refuses": []
+            }
+          ],
+          "skipped": [
+            {
+              "path": "container-environment/runtime/podman",
+              "by": [
+                {
+                  "capability": "podman",
+                  "provider": "base-image/fedora-bootc"
+                }
+              ]
+            }
+          ],
+          "secrets": [
+            "mok_privkey",
+            "pcr_privkey"
+          ],
+          "login": {
+            "ssh_keys": [],
+            "ssh_private": [],
+            "password": false
+          },
+          "contract_files": [
+            "/usr/bin/dracut",
+            "/usr/sbin/semodule",
+            "/usr/sbin/sshd",
+            "/usr/bin/bootc",
+            "!/usr/bin/bootupctl",
+            "/usr/bin/podman",
+            "/usr/bin/crun",
+            "/usr/bin/dnf5",
+            "/boot/EFI/systemd/systemd-bootx64.efi",
+            "/usr/share/secureboot/sb_cert.der",
+            "/usr/share/secureboot/pcr.pub",
+            "/usr/bin/plymouth",
+            "/etc/pki/containers/cosign.pub",
+            "/usr/bin/just",
+            "/usr/bin/plasmashell",
+            "/usr/bin/flatpak",
+            "/usr/lib/systemd/system/nvidia-nodes.service",
+            "/usr/bin/nvidia-smi"
+          ],
+          "verify_exceptions": [
+            {
+              "class": "man-page-missing",
+              "unit": "plasmalogin.service"
+            }
+          ],
+          "assets": [
+            {
+              "component": "desktop/plasma-network-audio",
+              "name": "plasma-network-audio",
+              "manifest": "components/desktop/plasma-network-audio/component.kdl",
+              "pin": {
+                "locator": "https://github.com/johngrantdev/plasma-network-audio/releases/download/{version}/plasma-network-audio-0.1-0.alpha_1.fc44.x86_64.rpm",
+                "selector": "v0.1-alpha.1",
+                "verifier": "685cffb92549d8eb8c31e598782ae29c99f859bfd8adef842ee9ee8821864b4e",
+                "tracker": "renovate",
+                "reason": null,
+                "from": "asset",
+                "path": null,
+                "resolved": "https://github.com/johngrantdev/plasma-network-audio/releases/download/v0.1-alpha.1/plasma-network-audio-0.1-0.alpha_1.fc44.x86_64.rpm"
+              }
+            },
+            {
+              "component": "vpn/mullvad",
+              "name": "repo-key",
+              "manifest": "components/vpn/mullvad/component.kdl",
+              "pin": {
+                "locator": "https://repository.mullvad.net/rpm/mullvad-keyring.asc",
+                "selector": "stable",
+                "verifier": "67cee5d3e6d566c121c2c812d594ba673aaf73e6a679ab6d254f03e8210c49d1",
+                "tracker": "manual",
+                "reason": "Mullvad rotates the repository key rarely",
+                "from": "asset",
+                "path": null,
+                "resolved": "https://repository.mullvad.net/rpm/mullvad-keyring.asc"
+              }
+            },
+            {
+              "component": "hardware/nvidia/driver-fedora",
+              "name": "driver-key",
+              "manifest": "components/hardware/nvidia/driver-fedora/component.kdl",
+              "pin": {
+                "locator": "https://negativo17.org/repos/RPM-GPG-KEY-{version}",
+                "selector": "slaanesh",
+                "verifier": "cd037a2d00bd3126e808d53921e28ca7bafabc1834abd675d4ad4b5b4d850f49",
+                "tracker": "manual",
+                "reason": "negativo17 rotates the repository key rarely",
+                "from": "asset",
+                "path": null,
+                "resolved": "https://negativo17.org/repos/RPM-GPG-KEY-slaanesh"
+              }
+            }
+          ],
+          "overlay_files": {
+            "/etc/pki/containers/cosign.pub": "security/signature-policy",
+            "/etc/profile.d/linuxbrew.sh": "cli/brew",
+            "/usr/lib/bootc/kargs.d/00-uki.toml": "boot/uki",
+            "/usr/lib/bootc/kargs.d/10-plymouth.toml": "boot/plymouth",
+            "/usr/lib/bootc/kargs.d/90-nvidia.toml": "hardware/nvidia/common",
+            "/usr/lib/systemd/system-preset/45-component-flatpak-install.preset": "flatpak/install",
+            "/usr/lib/systemd/system-preset/45-component-flatpak.preset": "flatpak",
+            "/usr/lib/systemd/system-preset/45-component-hardware-tools.preset": "hardware/hardware-tools",
+            "/usr/lib/systemd/system-preset/45-component-kde-desktop.preset": "desktop/kde-plasma",
+            "/usr/lib/systemd/system-preset/45-component-mullvad.preset": "vpn/mullvad",
+            "/usr/lib/systemd/system-preset/45-component-podman.preset": "container-environment/runtime/podman/extras",
+            "/usr/lib/systemd/system-preset/45-component-tailscale.preset": "network/tailscale",
+            "/usr/lib/systemd/system-preset/45-component-updates.preset": "updates/auto-updates",
+            "/usr/lib/systemd/system-preset/45-component-workstation.preset": "system/disable-sshd",
+            "/usr/lib/systemd/system-preset/45-component-yubikey.preset": "hardware/yubikey",
+            "/usr/lib/systemd/system/bootc-fetch-apply-updates.service.d/10-override.conf": "updates/auto-updates",
+            "/usr/lib/systemd/system/bootc-fetch-apply-updates.timer.d/10-override.conf": "updates/auto-updates",
+            "/usr/lib/systemd/system/flatpak-update.service": "flatpak",
+            "/usr/lib/systemd/system/flatpak-update.timer": "flatpak",
+            "/usr/lib/systemd/system/install-flatpaks.service": "flatpak/install",
+            "/usr/lib/systemd/system/nvidia-nodes.service": "hardware/nvidia/common",
+            "/usr/lib/systemd/system/plasmalogin-shadow-workaround.service": "desktop/kde-plasma",
+            "/usr/lib/systemd/system/rpm-ostree-countme.service.d/10-override.conf": "updates/auto-updates",
+            "/usr/lib/systemd/user-preset/45-component-brew.preset": "cli/brew",
+            "/usr/lib/systemd/user-preset/45-component-kde-desktop.preset": "desktop/kde-plasma",
+            "/usr/lib/systemd/user/brew-setup.service": "cli/brew",
+            "/usr/lib/udev/rules.d/61-nvidia-nodes.rules": "hardware/nvidia/common",
+            "/usr/lib/udev/rules.d/70-yubikey.rules": "hardware/yubikey",
+            "/usr/libexec/brew-setup": "cli/brew",
+            "/usr/libexec/install-flatpaks": "flatpak/install",
+            "/usr/libexec/kernel-devel-helpers.sh": "kernel/devel",
+            "/usr/libexec/nvidia-nodes": "hardware/nvidia/common",
+            "/usr/libexec/plasmalogin-shadow-workaround": "desktop/kde-plasma",
+            "/usr/share/just/justfile": "system/menu/just/runner",
+            "/usr/share/secureboot/pcr.pub": "boot/uki",
+            "/usr/share/secureboot/sb_cert.der": "boot/uki"
+          },
+          "overlay_overridden": [],
+          "collected_files": {
+            "updates/auto-updates": [
+              {
+                "file": "justfile.inc",
+                "staged": "/usr/share/just/justfile.apps.d/0500-updates-auto-updates.part"
+              }
+            ],
+            "flatpak/app/bazaar": [
+              {
+                "file": "flatpaks.list",
+                "staged": "/usr/share/flatpak-defaults/apps.list.d/0500-flatpak-app-bazaar.part"
+              }
+            ],
+            "flatpak/app/bitwarden": [
+              {
+                "file": "flatpaks.list",
+                "staged": "/usr/share/flatpak-defaults/apps.list.d/0500-flatpak-app-bitwarden.part"
+              }
+            ]
+          },
+          "collect_destinations": [
+            "/usr/share/flatpak-defaults/apps.list",
+            "/usr/share/just/justfile.apps"
+          ],
+          "datastream": null,
+          "build": {
+            "containerfile": "generated/workstation-studio/Containerfile",
+            "uki": true,
+            "backend": "buildah",
+            "base": "quay.io/fedora/fedora-bootc:45",
+            "args": [
+              "TARGET=workstation-studio",
+              "COMPONENT_HASHES=base-image/fedora-bootc|dda466dd361c85bd20d50ae7580e2f3b5ec498653a814dfc24697c8ae116b8d9 build-environment/dnf|ab076c1fee7b1ad00a5a8131de2f908e45db983cf2bea11017a6bea3ab7dfa98 boot/uki|622df45929b213af103787f38b8c3dbb6daab25f6c5788fa45112cbc00e250e2 boot/plymouth|a395e1fb84d781ccf88c605fa2d2deda83a852530a5116b2ac3de753b524faa4 kernel/devel|c2dbe4a40f2cc71571e19ca1681a7a01b6902232df0fd662fd6bff0ccf8efeb7 security/signature-policy|8b6b933c99ac50c5721fe37f9b47394bc0bdab88ff780f6abd165292fb760470 updates/auto-updates|c8b21b2ed465f448964304e5d370b98c280ce47fc0c9f6c5cd5c2a4d5dbfc3c4 system/zram-swap|4231d60a39b68da03fb4e096dc9a53d7ed2450bd88315c3476c3d0c6aec595ee system/nfs|4f2a3242fd30c8814c702bf053abedf7791ba1a0523301dd1d655969d1e35ca9 system/disable-sshd|fb0cb1584fad60ae2443dfecfe2135b4a843b137f6a1513fcf55f8d6fe93f398 system/menu/just|02488fa03fb498b3a5c6e83d27db2c9830200e084783864b8689eab66c56bab6 system/menu/just/runner|5d988742e91980ec31dcb1a65d6b102be4d7b87b151f76d38d753436a741f520 container-environment/runtime/podman/extras|2ad3e507edde2302d38edc255f975058361a3a2daf7adb2c643717f8c49886d4 desktop/kde-plasma|c5c11e1c4ab0f9f4b9f9640fa128546b8be65ef4a554a5da58d1595e4792d8ee desktop/trim-kde|47dbe4c6678ed5dc825adc0cfa1a3a706b93eaf73abe2f9fac395dc0a4da9610 desktop/plasma-network-audio|e2dca91ce4424d00d0a393564a8ddfd84e6d25c3e39aed069845d56f68b6beb2 flatpak|a2813f8b3cae20868f6c19aedc52de7d5ff2c234f505097fca700a796ee3f0aa flatpak/install|9121928d5e796cc352374b68723f6bdd0732a3418dad86174cc7bbd5e0d22d4f flatpak/app/bazaar|e3203ee9e212b3ca376b8fbbf7890eff1d13e18ea2ffb73618442f77a7539648 flatpak/app/bitwarden|135d54bfa52d2c0eb9d954268b47982d262309d4a74a7b065249c9000951c5a1 media-codecs/fedora-free|fb8a0e8d214c6bc708e2b9bb42dc6806fb3baf99a4e2f1edc210b91967a083af media-codecs|bb85ca8cb0d938a882f87e0dc8999713c2d41a6fc568ea801d446962b380cdeb cli/common|9daa8581dcbd06b99e8713f18f4188570319f2127e30fbf99661bb236f3ee72d cli/extra|b22f5b065e01c8cf9abb9a00a14dee1c3038e4cc410d9ef0bb3b29273111682f cli/brew|27aa8f1db80262e9d9f9d521c1b7127a5274cc249eeb0e3bd6ac79d2fbdb13e3 cli/distrobox|59ddd3435d8533a0afd5e890e741c8b3f3b909150058e253c2f3c700ade5032a dev/git|7caa18876757293828dd3d2435628b0cd785d40ac8c024554c247b2f44003a93 network/common|5223f815f8f2b9e152aeb38f134997b0c5ecf473ad6c3dfe2a09984cef73349a network/services|78a507ac6abf96bfe75d19c803dd0257e23b3d51393514e5562fba321650f735 network/tailscale|38b71c361a863acfcac0aac5ebdb094f765aceb457b1a23d2ebf17c411ad1b51 vpn/mullvad|57ffc9b83198afa0dde9047b8e8b50334fd33a1a8b7a6dd0d81745852475bdb9 hardware/hardware-tools|020eb7091e76bbaee14e925f4b2d5bcd83090a49b0a10c0c7823fa0a3cb495d3 hardware/intel-wifi|98cc2bd5d65879417fd39c666ca51bac1e23e0505115354652a96fa94d1c4213 hardware/logitech|09e242de4474fd8b35175f4773b8ba2e12ceb8f801775809e62863b4b2165dce hardware/yubikey|cc9c304bfe539daa9581b1c6918722a55f21dcc3b2f1ead6fa57e3cd17ff0c37 hardware/solaar|f0e1ace51190801f85943b26a59f22cb65e40d852288bd1a121f424b4e4d0fe0 virt/libvirt-x86|7d8a4ffd2b88ba3cad493c1359b2f877a421f5fc90b41717cbafc453fe3fed7e app/vscodium|3e3fb737b7819252ee1591b17d27642de0a71f63900324cea6462ee559e084e6 trivalent|4ae78c204a72cca51893c93259bafccb021d5aafb2198c1acdd5f2d9f2e6d49c os-release|403ac41630cb472355076fcee0609fe95d1adb089739c98b9eb0c48cef9de63d hardware/nvidia/common|1a75b6ba40c2a474a922eb15e8d4c2a04328d19c22e176ea4ff5be761793dde6 hardware/nvidia/driver-fedora|cf70e8fb40ed51f488baa8dc8f68df0719a67b69c83e8253d407884a4e029e19 hardware/nvidia|f91b18ccc92a3dc3b83d82e0200e95f34ca955000b37017e620c3c4c9f5ffa3f",
+              "ASSET_RESOLUTIONS=",
+              "BASE_DECLARED=quay.io/fedora/fedora-bootc:45"
+            ],
+            "unresolved": [],
+            "validate": [
+              "CONTRACT_FILES=/usr/bin/dracut /usr/sbin/semodule /usr/sbin/sshd /usr/bin/bootc !/usr/bin/bootupctl /usr/bin/podman /usr/bin/crun /usr/bin/dnf5 /boot/EFI/systemd/systemd-bootx64.efi /usr/share/secureboot/sb_cert.der /usr/share/secureboot/pcr.pub /usr/bin/plymouth /etc/pki/containers/cosign.pub /usr/bin/just /usr/bin/plasmashell /usr/bin/flatpak /usr/lib/systemd/system/nvidia-nodes.service /usr/bin/nvidia-smi",
+              "VERIFY_EXCEPTIONS=man-page-missing|plasmalogin.service",
+              "COMPONENT_PRESETS=/usr/lib/systemd/system-preset/45-component-flatpak-install.preset /usr/lib/systemd/system-preset/45-component-flatpak.preset /usr/lib/systemd/system-preset/45-component-hardware-tools.preset /usr/lib/systemd/system-preset/45-component-kde-desktop.preset /usr/lib/systemd/system-preset/45-component-mullvad.preset /usr/lib/systemd/system-preset/45-component-podman.preset /usr/lib/systemd/system-preset/45-component-tailscale.preset /usr/lib/systemd/system-preset/45-component-updates.preset /usr/lib/systemd/system-preset/45-component-workstation.preset /usr/lib/systemd/system-preset/45-component-yubikey.preset /usr/lib/systemd/user-preset/45-component-brew.preset /usr/lib/systemd/user-preset/45-component-kde-desktop.preset",
+              "LUKS_INITRAMFS=true",
+              "VERSIONED=boot/plymouth|plymouth|plymouth"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

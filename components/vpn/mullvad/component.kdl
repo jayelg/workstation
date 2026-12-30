@@ -1,0 +1,24 @@
+schema-version 1
+
+description "Mullvad VPN"
+
+targets "distro/fedora"
+
+permissions {
+    scripts {
+        network #true
+    }
+}
+
+requires "build-environment/dnf" "graphical-session" "package-manager/dnf5"
+
+packages "mullvad-vpn" enablerepo="mullvad-stable"
+
+asset "repo-key" {
+    pin {
+        manual "Mullvad rotates the repository key rarely"
+        version "stable"
+        url "https://repository.mullvad.net/rpm/mullvad-keyring.asc"
+        sha256 "67cee5d3e6d566c121c2c812d594ba673aaf73e6a679ab6d254f03e8210c49d1"
+    }
+}

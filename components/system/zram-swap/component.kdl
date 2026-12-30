@@ -1,0 +1,7 @@
+schema-version 1
+
+description "Compressed swap in memory, with Fedora's defaults"
+
+targets "distro/fedora"
+
+packages "zram-generator-defaults"

@@ -1,0 +1,7 @@
+schema-version 1
+
+description "NFS client"
+
+targets "distro/fedora"
+
+packages "nfs-utils"

@@ -1,0 +1,5 @@
+schema-version 1
+
+description "GPU passthrough on demand"
+
+targets "distro/fedora"

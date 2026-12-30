@@ -1,0 +1,99 @@
+schema-version 1
+
+base-image {
+    fedora-bootc signed=#false {
+        version "45"
+    }
+}
+
+boot {
+    uki {
+        trust "db"
+    }
+    plymouth
+}
+
+kernel {
+    devel
+}
+
+security {
+    signature-policy
+}
+
+updates {
+    auto-updates
+}
+
+system {
+    zram-swap
+    nfs
+    disable-sshd
+    menu {
+        just {
+            runner
+        }
+    }
+}
+
+container-environment {
+    runtime {
+        podman {
+            extras
+        }
+    }
+}
+
+desktop {
+    kde-plasma
+    trim-kde
+    plasma-network-audio
+}
+
+flatpak {
+    app {
+        bazaar
+        bitwarden
+    }
+}
+
+media-codecs
+
+cli {
+    common
+    extra
+    brew
+    distrobox
+}
+
+dev {
+    git
+}
+
+network {
+    common
+    services
+    tailscale
+}
+
+vpn {
+    mullvad
+}
+
+hardware {
+    hardware-tools
+    intel-wifi
+    logitech
+    yubikey
+    solaar
+}
+
+virt {
+    libvirt-x86
+}
+
+app {
+    vscodium
+}
+
+trivalent

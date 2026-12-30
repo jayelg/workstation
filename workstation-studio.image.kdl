@@ -1,0 +1,16 @@
+schema-version 1
+
+"./workstation"
+
+os-release {
+    name "Workstation Studio"
+}
+
+hardware {
+    nvidia {
+        // The Steam container must carry the same version.
+        driver-fedora {
+            version "620.85.02"
+        }
+    }
+}

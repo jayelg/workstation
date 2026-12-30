@@ -1,0 +1,3 @@
+# The host driver owns the GPU after boot.
+# libvirt detaches it when a virtual machine with managed='yes' starts and returns it when the machine stops.
+kargs = ["iommu=pt"]
