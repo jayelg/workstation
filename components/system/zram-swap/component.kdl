@@ -1,6 +1,6 @@
 schema-version 1
 
-description "Compressed swap in memory, with Fedora's defaults"
+description "Compressed swap in memory, up to 16 GB"
 
 targets "distro/fedora"
 

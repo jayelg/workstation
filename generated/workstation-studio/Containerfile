@@ -142,6 +142,9 @@ RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-studio/components/system/zram-swap.sh
 
+# ---- system/zram-swap overlays ----
+COPY --from=ctx /generated/workstation-studio/components/system/zram-swap/files/ /
+
 # ---- system/nfs ----
 RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
     --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
