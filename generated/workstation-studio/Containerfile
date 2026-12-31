@@ -45,10 +45,9 @@ RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
 
 # ---- build-environment/dnf ----
 # verbatim from components/build-environment/dnf/Containerfile.inc:
-# No systemd runs during the image build.
-# dnf5 fails the install when a package script tries to start a service.
-# With this variable, systemctl ignores such a call and still enables and disables units.
-# ENV would keep the variable in the finished image.
+# A package script that starts a service fails the dnf install because no systemd runs during the image build.
+# With SYSTEMD_OFFLINE set, systemctl skips the start and still enables or disables the unit.
+# An ENV would carry the variable into the running system.
 ARG SYSTEMD_OFFLINE=1
 
 RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf,target=/ctx/components/build-environment/dnf \

@@ -1,7 +1,7 @@
 schema-version 1
 
 base-image {
-    fedora-bootc signed=#false {
+    fedora-bootc library="buildc" signed=#false {
         version "45"
     }
 }
@@ -10,19 +10,19 @@ boot {
     uki {
         trust "db"
     }
-    plymouth
+    plymouth library="buildc"
 }
 
 kernel {
-    devel
+    devel library="buildc"
 }
 
 security {
-    signature-policy
+    signature-policy library="buildc"
 }
 
 updates {
-    auto-updates
+    auto-updates library="contrib"
 }
 
 system {
@@ -31,7 +31,7 @@ system {
     disable-sshd
     workarounds
     menu {
-        just {
+        just library="contrib" {
             runner
         }
     }
@@ -39,42 +39,42 @@ system {
 
 container-environment {
     runtime {
-        podman {
-            extras
+        podman library="buildc" {
+            extras library="contrib"
         }
     }
 }
 
 desktop {
-    kde-plasma
+    kde-plasma library="buildc"
     trim-kde
     discover
     plasma-network-audio
 }
 
-flatpak {
+flatpak library="buildc" {
     app {
-        bitwarden
+        bitwarden library="contrib"
     }
 }
 
-media-codecs
+media-codecs library="contrib"
 
 cli {
-    common
-    extra
-    brew
+    common library="buildc"
+    extra library="contrib"
+    brew library="contrib"
     distrobox
 }
 
 dev {
-    git
+    git library="buildc"
 }
 
 network {
-    common
-    services
-    tailscale
+    common library="buildc"
+    services library="contrib"
+    tailscale library="contrib"
 }
 
 vpn {
@@ -82,10 +82,10 @@ vpn {
 }
 
 hardware {
-    hardware-tools
-    intel-wifi
-    logitech
-    yubikey
+    hardware-tools library="contrib"
+    intel-wifi library="contrib"
+    logitech library="contrib"
+    yubikey library="contrib"
     solaar
 }
 
@@ -94,7 +94,7 @@ virt {
 }
 
 app {
-    vscodium
+    vscodium library="contrib"
 }
 
 trivalent

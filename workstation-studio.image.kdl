@@ -2,12 +2,12 @@ schema-version 1
 
 "./workstation"
 
-os-release {
+os-release library="buildc" {
     name "Workstation Studio"
 }
 
 hardware {
-    nvidia {
+    nvidia library="contrib" {
         // The Steam container must carry the same version.
         driver-fedora {
             version "620.85.02"
