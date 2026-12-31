@@ -245,6 +245,7 @@
       "required_by": [
         "boot/uki",
         "kernel/devel",
+        "system/mergerfs",
         "desktop/trim-kde",
         "desktop/discover",
         "media-codecs",
@@ -418,6 +419,11 @@
     },
     {
       "component": "system/nfs",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "system/mergerfs",
       "by": "workstation",
       "how": "imports"
     },

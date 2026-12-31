@@ -28,6 +28,7 @@ updates {
 system {
     zram-swap
     nfs
+    mergerfs
     disable-sshd
     workarounds
     menu {

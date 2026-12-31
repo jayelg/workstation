@@ -36,6 +36,21 @@
   },
   "assets": [
     {
+      "component": "system/mergerfs",
+      "name": "mergerfs",
+      "manifest": "components/system/mergerfs/component.kdl",
+      "pin": {
+        "locator": "https://github.com/trapexit/mergerfs/releases/download/{version}/mergerfs-{version}-1.fc44.x86_64.rpm",
+        "selector": "2.42.0",
+        "verifier": "5b01fba27b22f4a0b16fe4ebef335e73f47593d8c77e3813cc1cafb65d807c62",
+        "tracker": "renovate",
+        "reason": null,
+        "from": "asset",
+        "path": null,
+        "resolved": "https://github.com/trapexit/mergerfs/releases/download/2.42.0/mergerfs-2.42.0-1.fc44.x86_64.rpm"
+      }
+    },
+    {
       "component": "desktop/plasma-network-audio",
       "name": "plasma-network-audio",
       "manifest": "components/desktop/plasma-network-audio/component.kdl",
@@ -686,6 +701,42 @@
                 "defined": null,
                 "content": "4f2a3242fd30c8814c702bf053abedf7791ba1a0523301dd1d655969d1e35ca9",
                 "resolved": null,
+                "repo": false,
+                "imported": null
+              },
+              "origin": {
+                "how": "imported",
+                "by": "workstation"
+              },
+              "satisfies": [],
+              "refuses": []
+            },
+            {
+              "path": "system/mergerfs",
+              "variant": null,
+              "variant-default": false,
+              "description": "mergerfs, which shows directories on several disks as one",
+              "options": {},
+              "provides": [],
+              "requires": [
+                "package-manager/dnf5"
+              ],
+              "prefers": {},
+              "met_by": {
+                "package-manager/dnf5": {
+                  "how": "base"
+                }
+              },
+              "witnessed": [],
+              "removes": [],
+              "files": {},
+              "packages": [],
+              "groups": [],
+              "gates": [],
+              "provenance": {
+                "defined": null,
+                "content": "3fb449df90f23c88c36b3c1bda85dd0c7ed9156b4891d90c9701152b4bec3be5",
+                "resolved": "ae7a9dbc319f910677e53fc0d6f78a2841e03eb4ebf84286f2f3c988159ea903",
                 "repo": false,
                 "imported": null
               },
@@ -2688,6 +2739,21 @@
           ],
           "assets": [
             {
+              "component": "system/mergerfs",
+              "name": "mergerfs",
+              "manifest": "components/system/mergerfs/component.kdl",
+              "pin": {
+                "locator": "https://github.com/trapexit/mergerfs/releases/download/{version}/mergerfs-{version}-1.fc44.x86_64.rpm",
+                "selector": "2.42.0",
+                "verifier": "5b01fba27b22f4a0b16fe4ebef335e73f47593d8c77e3813cc1cafb65d807c62",
+                "tracker": "renovate",
+                "reason": null,
+                "from": "asset",
+                "path": null,
+                "resolved": "https://github.com/trapexit/mergerfs/releases/download/2.42.0/mergerfs-2.42.0-1.fc44.x86_64.rpm"
+              }
+            },
+            {
               "component": "desktop/plasma-network-audio",
               "name": "plasma-network-audio",
               "manifest": "components/desktop/plasma-network-audio/component.kdl",
@@ -2807,7 +2873,7 @@
             "base": "quay.io/fedora/fedora-bootc:45",
             "args": [
               "TARGET=workstation-studio",
-              "COMPONENT_HASHES=base-image/fedora-bootc|dda466dd361c85bd20d50ae7580e2f3b5ec498653a814dfc24697c8ae116b8d9 build-environment/dnf|8e2ea1111026ef9465e3a9a3335b5ef5acf8a0a2ee09506bb2d80e0427cc6e41 boot/uki|5d2434c8d69bcf368d3e0214f9ae6cd5c00b53e09e9cf61bf24c75c643b033bf boot/plymouth|a395e1fb84d781ccf88c605fa2d2deda83a852530a5116b2ac3de753b524faa4 kernel/devel|c2dbe4a40f2cc71571e19ca1681a7a01b6902232df0fd662fd6bff0ccf8efeb7 security/signature-policy|8b6b933c99ac50c5721fe37f9b47394bc0bdab88ff780f6abd165292fb760470 updates/auto-updates|c8b21b2ed465f448964304e5d370b98c280ce47fc0c9f6c5cd5c2a4d5dbfc3c4 system/zram-swap|b05b40592de45c4025668b9a715ecb343ee8aebc6db65325f671d9c35901d346 system/nfs|4f2a3242fd30c8814c702bf053abedf7791ba1a0523301dd1d655969d1e35ca9 system/disable-sshd|fb0cb1584fad60ae2443dfecfe2135b4a843b137f6a1513fcf55f8d6fe93f398 system/workarounds|a00c460da0b08b209190598b63d2195f0d0c9bfca70d06519bcd6e28368d07d9 system/menu/just|02488fa03fb498b3a5c6e83d27db2c9830200e084783864b8689eab66c56bab6 system/menu/just/runner|5d988742e91980ec31dcb1a65d6b102be4d7b87b151f76d38d753436a741f520 container-environment/runtime/podman/extras|2ad3e507edde2302d38edc255f975058361a3a2daf7adb2c643717f8c49886d4 desktop/kde-plasma|c5c11e1c4ab0f9f4b9f9640fa128546b8be65ef4a554a5da58d1595e4792d8ee desktop/trim-kde|47dbe4c6678ed5dc825adc0cfa1a3a706b93eaf73abe2f9fac395dc0a4da9610 desktop/plasma-network-audio|e2dca91ce4424d00d0a393564a8ddfd84e6d25c3e39aed069845d56f68b6beb2 flatpak|a2813f8b3cae20868f6c19aedc52de7d5ff2c234f505097fca700a796ee3f0aa desktop/discover|2dd27637fd3f75357ac590736b7cb81d4478b8d84a182db68b22409527f190b3 flatpak/install|9121928d5e796cc352374b68723f6bdd0732a3418dad86174cc7bbd5e0d22d4f flatpak/app/bitwarden|135d54bfa52d2c0eb9d954268b47982d262309d4a74a7b065249c9000951c5a1 media-codecs/fedora-free|fb8a0e8d214c6bc708e2b9bb42dc6806fb3baf99a4e2f1edc210b91967a083af media-codecs|bb85ca8cb0d938a882f87e0dc8999713c2d41a6fc568ea801d446962b380cdeb cli/common|9daa8581dcbd06b99e8713f18f4188570319f2127e30fbf99661bb236f3ee72d cli/extra|b22f5b065e01c8cf9abb9a00a14dee1c3038e4cc410d9ef0bb3b29273111682f cli/brew|27aa8f1db80262e9d9f9d521c1b7127a5274cc249eeb0e3bd6ac79d2fbdb13e3 cli/distrobox|59ddd3435d8533a0afd5e890e741c8b3f3b909150058e253c2f3c700ade5032a dev/git|7caa18876757293828dd3d2435628b0cd785d40ac8c024554c247b2f44003a93 network/common|5223f815f8f2b9e152aeb38f134997b0c5ecf473ad6c3dfe2a09984cef73349a network/services|78a507ac6abf96bfe75d19c803dd0257e23b3d51393514e5562fba321650f735 network/tailscale|38b71c361a863acfcac0aac5ebdb094f765aceb457b1a23d2ebf17c411ad1b51 vpn/mullvad|57ffc9b83198afa0dde9047b8e8b50334fd33a1a8b7a6dd0d81745852475bdb9 hardware/hardware-tools|020eb7091e76bbaee14e925f4b2d5bcd83090a49b0a10c0c7823fa0a3cb495d3 hardware/intel-wifi|98cc2bd5d65879417fd39c666ca51bac1e23e0505115354652a96fa94d1c4213 hardware/logitech|09e242de4474fd8b35175f4773b8ba2e12ceb8f801775809e62863b4b2165dce hardware/yubikey|cc9c304bfe539daa9581b1c6918722a55f21dcc3b2f1ead6fa57e3cd17ff0c37 hardware/solaar|f0e1ace51190801f85943b26a59f22cb65e40d852288bd1a121f424b4e4d0fe0 virt/libvirt-x86|7d8a4ffd2b88ba3cad493c1359b2f877a421f5fc90b41717cbafc453fe3fed7e app/vscodium|3e3fb737b7819252ee1591b17d27642de0a71f63900324cea6462ee559e084e6 trivalent|4ae78c204a72cca51893c93259bafccb021d5aafb2198c1acdd5f2d9f2e6d49c os-release|403ac41630cb472355076fcee0609fe95d1adb089739c98b9eb0c48cef9de63d hardware/nvidia/common|1a75b6ba40c2a474a922eb15e8d4c2a04328d19c22e176ea4ff5be761793dde6 hardware/nvidia/driver-fedora|cf70e8fb40ed51f488baa8dc8f68df0719a67b69c83e8253d407884a4e029e19 hardware/nvidia|f91b18ccc92a3dc3b83d82e0200e95f34ca955000b37017e620c3c4c9f5ffa3f",
+              "COMPONENT_HASHES=base-image/fedora-bootc|dda466dd361c85bd20d50ae7580e2f3b5ec498653a814dfc24697c8ae116b8d9 build-environment/dnf|8e2ea1111026ef9465e3a9a3335b5ef5acf8a0a2ee09506bb2d80e0427cc6e41 boot/uki|5d2434c8d69bcf368d3e0214f9ae6cd5c00b53e09e9cf61bf24c75c643b033bf boot/plymouth|a395e1fb84d781ccf88c605fa2d2deda83a852530a5116b2ac3de753b524faa4 kernel/devel|c2dbe4a40f2cc71571e19ca1681a7a01b6902232df0fd662fd6bff0ccf8efeb7 security/signature-policy|8b6b933c99ac50c5721fe37f9b47394bc0bdab88ff780f6abd165292fb760470 updates/auto-updates|c8b21b2ed465f448964304e5d370b98c280ce47fc0c9f6c5cd5c2a4d5dbfc3c4 system/zram-swap|b05b40592de45c4025668b9a715ecb343ee8aebc6db65325f671d9c35901d346 system/nfs|4f2a3242fd30c8814c702bf053abedf7791ba1a0523301dd1d655969d1e35ca9 system/mergerfs|3fb449df90f23c88c36b3c1bda85dd0c7ed9156b4891d90c9701152b4bec3be5 system/disable-sshd|fb0cb1584fad60ae2443dfecfe2135b4a843b137f6a1513fcf55f8d6fe93f398 system/workarounds|a00c460da0b08b209190598b63d2195f0d0c9bfca70d06519bcd6e28368d07d9 system/menu/just|02488fa03fb498b3a5c6e83d27db2c9830200e084783864b8689eab66c56bab6 system/menu/just/runner|5d988742e91980ec31dcb1a65d6b102be4d7b87b151f76d38d753436a741f520 container-environment/runtime/podman/extras|2ad3e507edde2302d38edc255f975058361a3a2daf7adb2c643717f8c49886d4 desktop/kde-plasma|c5c11e1c4ab0f9f4b9f9640fa128546b8be65ef4a554a5da58d1595e4792d8ee desktop/trim-kde|47dbe4c6678ed5dc825adc0cfa1a3a706b93eaf73abe2f9fac395dc0a4da9610 desktop/plasma-network-audio|e2dca91ce4424d00d0a393564a8ddfd84e6d25c3e39aed069845d56f68b6beb2 flatpak|a2813f8b3cae20868f6c19aedc52de7d5ff2c234f505097fca700a796ee3f0aa desktop/discover|2dd27637fd3f75357ac590736b7cb81d4478b8d84a182db68b22409527f190b3 flatpak/install|9121928d5e796cc352374b68723f6bdd0732a3418dad86174cc7bbd5e0d22d4f flatpak/app/bitwarden|135d54bfa52d2c0eb9d954268b47982d262309d4a74a7b065249c9000951c5a1 media-codecs/fedora-free|fb8a0e8d214c6bc708e2b9bb42dc6806fb3baf99a4e2f1edc210b91967a083af media-codecs|bb85ca8cb0d938a882f87e0dc8999713c2d41a6fc568ea801d446962b380cdeb cli/common|9daa8581dcbd06b99e8713f18f4188570319f2127e30fbf99661bb236f3ee72d cli/extra|b22f5b065e01c8cf9abb9a00a14dee1c3038e4cc410d9ef0bb3b29273111682f cli/brew|27aa8f1db80262e9d9f9d521c1b7127a5274cc249eeb0e3bd6ac79d2fbdb13e3 cli/distrobox|59ddd3435d8533a0afd5e890e741c8b3f3b909150058e253c2f3c700ade5032a dev/git|7caa18876757293828dd3d2435628b0cd785d40ac8c024554c247b2f44003a93 network/common|5223f815f8f2b9e152aeb38f134997b0c5ecf473ad6c3dfe2a09984cef73349a network/services|78a507ac6abf96bfe75d19c803dd0257e23b3d51393514e5562fba321650f735 network/tailscale|38b71c361a863acfcac0aac5ebdb094f765aceb457b1a23d2ebf17c411ad1b51 vpn/mullvad|57ffc9b83198afa0dde9047b8e8b50334fd33a1a8b7a6dd0d81745852475bdb9 hardware/hardware-tools|020eb7091e76bbaee14e925f4b2d5bcd83090a49b0a10c0c7823fa0a3cb495d3 hardware/intel-wifi|98cc2bd5d65879417fd39c666ca51bac1e23e0505115354652a96fa94d1c4213 hardware/logitech|09e242de4474fd8b35175f4773b8ba2e12ceb8f801775809e62863b4b2165dce hardware/yubikey|cc9c304bfe539daa9581b1c6918722a55f21dcc3b2f1ead6fa57e3cd17ff0c37 hardware/solaar|f0e1ace51190801f85943b26a59f22cb65e40d852288bd1a121f424b4e4d0fe0 virt/libvirt-x86|7d8a4ffd2b88ba3cad493c1359b2f877a421f5fc90b41717cbafc453fe3fed7e app/vscodium|3e3fb737b7819252ee1591b17d27642de0a71f63900324cea6462ee559e084e6 trivalent|4ae78c204a72cca51893c93259bafccb021d5aafb2198c1acdd5f2d9f2e6d49c os-release|403ac41630cb472355076fcee0609fe95d1adb089739c98b9eb0c48cef9de63d hardware/nvidia/common|1a75b6ba40c2a474a922eb15e8d4c2a04328d19c22e176ea4ff5be761793dde6 hardware/nvidia/driver-fedora|cf70e8fb40ed51f488baa8dc8f68df0719a67b69c83e8253d407884a4e029e19 hardware/nvidia|f91b18ccc92a3dc3b83d82e0200e95f34ca955000b37017e620c3c4c9f5ffa3f",
               "ASSET_RESOLUTIONS=",
               "BASE_DECLARED=quay.io/fedora/fedora-bootc:45"
             ],
