@@ -106,11 +106,11 @@ jobs:
             fi
             fixed+=("${name} ${version}")
             echo "${component} ${name} ${version}: hash updated."
-          done < <(./scripts/buildc.sh plan --json | jq -r '.assets[]
+          done < <(./generated/scripts/buildc.sh plan --json | jq -r '.assets[]
             | [.component, .name, .manifest, (.pin.selector // ""), (.pin.verifier // ""),
                .pin.from, (.pin.resolved // "")] | join("|")')
 
-          ./scripts/buildc.sh generate
+          ./generated/scripts/buildc.sh generate
 
           if git diff --quiet; then
             echo "Nothing to fix up."
@@ -232,7 +232,7 @@ jobs:
           else
             publishing=false
           fi
-          plan="$(./scripts/buildc.sh plan --json)"
+          plan="$(./generated/scripts/buildc.sh plan --json)"
           targets="$(jq -c --arg t "$trigger" '.workflows["image-build"].builds[$t] // []' <<< "$plan")"
           {
             echo "targets=${targets}"
@@ -273,7 +273,7 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
-          ./scripts/buildc.sh plan --json > "${RUNNER_TEMP}/plan.json"
+          ./generated/scripts/buildc.sh plan --json > "${RUNNER_TEMP}/plan.json"
           jq -e --arg t "$TARGET" '.images[] | select([.targets[].name] | index($t))' \
             "${RUNNER_TEMP}/plan.json" > "${RUNNER_TEMP}/image.json"
           jq -e --arg t "$TARGET" '.targets[] | select(.name == $t)' \
@@ -465,7 +465,7 @@ jobs:
             IMAGE_REGISTRY="$IMAGE_REGISTRY" \
             IMAGE_VERSION="$IMAGE_VERSION" \
             LABELS="$LABELS" \
-            "$(realpath "$(./scripts/buildc.sh --path)")" build "${args[@]}"
+            "$(realpath "$(./generated/scripts/buildc.sh --path)")" build "${args[@]}"
 
       - name: Summarize the resolved build
         env:
@@ -474,7 +474,7 @@ jobs:
           {
             echo "## ${IMAGE_NAME}"
             echo
-            ./scripts/buildc.sh summary "$TARGET"
+            ./generated/scripts/buildc.sh summary "$TARGET"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the generated Containerfile
@@ -520,7 +520,7 @@ jobs:
                  (.relatedSpdxElement | startswith("SPDXRef-File-"))) | not))
           ' "${RUNNER_TEMP}/sbom.spdx.json" > "${RUNNER_TEMP}/sbom.packages.spdx.json"
 
-          ./scripts/buildc.sh sbom "$TARGET" > "${RUNNER_TEMP}/assets.spdx.json"
+          ./generated/scripts/buildc.sh sbom "$TARGET" > "${RUNNER_TEMP}/assets.spdx.json"
           jq -c --slurpfile add "${RUNNER_TEMP}/assets.spdx.json" '
             .packages += $add[0].packages
             | .relationships += $add[0].relationships
@@ -583,7 +583,7 @@ jobs:
           set -euo pipefail
           image="$(sudo podman image inspect --format '{{.Id}}' "localhost/${IMAGE_NAME}:${SOURCE_TAG}")"
           sudo env TARGET="$TARGET" \
-            "$(realpath "$(./scripts/buildc.sh --path)")" validate --target "$TARGET" "$image"
+            "$(realpath "$(./generated/scripts/buildc.sh --path)")" validate --target "$TARGET" "$image"
 
       - name: Attribute the built layers
         if: env.PUBLISH == 'true'
@@ -594,7 +594,7 @@ jobs:
           set -euo pipefail
           image="$(sudo podman image inspect --format '{{.Id}}' "localhost/${IMAGE_NAME}:${SOURCE_TAG}")"
           attribution="$(sudo env TARGET="$TARGET" \
-            "$(realpath "$(./scripts/buildc.sh --path)")" attribute --target "$TARGET" "$image")"
+            "$(realpath "$(./generated/scripts/buildc.sh --path)")" attribute --target "$TARGET" "$image")"
           printf '%s\n' "$attribution" > "${RUNNER_TEMP}/attribution.json"
 
       - name: Upload the layer attribution
@@ -725,7 +725,7 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
-          datastream="$(./scripts/buildc.sh scap content --target "$TARGET")"
+          datastream="$(./generated/scripts/buildc.sh scap content --target "$TARGET")"
           {
             echo "datastream=${datastream}"
             echo "published=$(jq -r --arg t "$TARGET" '
@@ -783,7 +783,7 @@ jobs:
         run: |
           set -euo pipefail
           [ -s "$DATASTREAM" ] || { echo "::error::${DATASTREAM} is not in the checkout; run buildc generate and commit it"; exit 1; }
-          ./scripts/buildc.sh scap tailoring --target "$TARGET" \
+          ./generated/scripts/buildc.sh scap tailoring --target "$TARGET" \
             --datastream "$DATASTREAM" > "${RUNNER_TEMP}/tailoring.xml"
           sudo podman run -d --name scan --entrypoint "" "$IMAGE_REF" sleep infinity
           sudo podman exec scan sh -c '
@@ -831,7 +831,7 @@ jobs:
           DATASTREAM: ${{ steps.content.outputs.datastream }}
         run: |
           set -euo pipefail
-          ./scripts/buildc.sh scap "${RUNNER_TEMP}/arf.xml" \
+          ./generated/scripts/buildc.sh scap "${RUNNER_TEMP}/arf.xml" \
             --target "$TARGET" \
             --datastream "$DATASTREAM" \
             --baseline "${RUNNER_TEMP}/baseline.json" \

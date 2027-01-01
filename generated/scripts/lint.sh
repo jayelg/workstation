@@ -40,6 +40,6 @@ shellcheck -s bash "${scripts[@]}"
 }
 echo "lint: ${counted} pass shellcheck and shfmt"
 
-./scripts/buildc.sh check
+./generated/scripts/buildc.sh check
 
-./scripts/buildc.sh verify
+./generated/scripts/buildc.sh verify

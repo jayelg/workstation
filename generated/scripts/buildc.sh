@@ -84,20 +84,4 @@ if [ "${1:-}" = "--path" ]; then
     exit 0
 fi
 
-# In a new checkout, only generate downloads the remote libraries that the other
-# commands read from .cache/sources. It runs on a copy here, so verify still
-# compares the committed files. The copy sits outside the repository because
-# buildc refuses files that git ignores.
-if [ ! -d .cache/sources ] && [ "${1:-}" != "generate" ]; then
-    mkdir -p .cache
-    copy="$(mktemp -d)"
-    trap 'rm -rf "$copy"' EXIT
-    git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$copy"
-    "$bin" generate --root "$copy" --no-tui > /dev/null \
-        || die "cannot fetch the component libraries"
-    mv "${copy}/.cache/sources" .cache/sources
-    rm -rf "$copy"
-    trap - EXIT
-fi
-
 exec "$bin" "$@"

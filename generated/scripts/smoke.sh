@@ -21,7 +21,7 @@ for tool in jq qemu-system-x86_64 ssh ssh-keygen; do
     command -v "$tool" > /dev/null 2>&1 || die "$tool is not installed"
 done
 
-recipe="$(./scripts/buildc.sh recipe ${3:+--target "$3"})"
+recipe="$(./generated/scripts/buildc.sh recipe ${3:+--target "$3"})"
 filesystem="$(jq -r .filesystem <<< "$recipe")"
 composefs="$(jq -r .composeFsBackend <<< "$recipe")"
 bootloader="$(jq -r .bootloader <<< "$recipe")"
