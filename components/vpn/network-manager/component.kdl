@@ -1,0 +1,9 @@
+schema-version 1
+
+description "OpenVPN and OpenConnect connections in Plasma"
+
+targets "distro/fedora"
+
+requires "plasma-desktop"
+
+packages "plasma-nm-openvpn" "plasma-nm-openconnect"

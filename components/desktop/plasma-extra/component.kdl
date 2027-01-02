@@ -1,0 +1,9 @@
+schema-version 1
+
+description "Info Center, Partition Manager, encrypted vaults and more file previews"
+
+targets "distro/fedora"
+
+requires "plasma-desktop"
+
+packages "kinfocenter" "kde-partitionmanager" "plasma-vault" "gocryptfs" "cryfs" "kdegraphics-thumbnailers"

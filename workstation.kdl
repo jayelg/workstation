@@ -48,11 +48,16 @@ container-environment {
     }
 }
 
+// The desktop installs Fedora's ffmpeg libraries if no others are present.
+// RPM Fusion's ffmpeg does not install over them.
+media-codecs.rpm-fusion library="contrib"
+
 desktop {
     kde-plasma library="buildc"
     trim-kde
     plasma-network-audio
     plasma-disks
+    plasma-extra
 }
 
 flatpak library="buildc" {
@@ -60,8 +65,6 @@ flatpak library="buildc" {
         bitwarden library="contrib"
     }
 }
-
-media-codecs library="contrib"
 
 cli {
     common library="buildc"
@@ -82,6 +85,7 @@ network {
 
 vpn {
     mullvad
+    network-manager
 }
 
 hardware {

@@ -214,6 +214,32 @@ RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
 # ---- container-environment/runtime/podman/extras overlays ----
 COPY --from=ctx /generated/workstation-studio/components/container-environment/runtime/podman/extras/files/ /
 
+# ---- media-codecs/rpm-fusion ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs/rpm-fusion,target=/ctx/components/media-codecs/rpm-fusion \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs/rpm-fusion.sh,target=/generated/workstation-studio/components/media-codecs/rpm-fusion.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/media-codecs/rpm-fusion.sh
+
+# ---- media-codecs ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs,target=/ctx/components/media-codecs \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs.sh,target=/generated/workstation-studio/components/media-codecs.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/media-codecs.sh
+
 # ---- desktop/kde-plasma ----
 RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/kde-plasma,target=/ctx/components/desktop/kde-plasma \
     --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
@@ -274,6 +300,18 @@ RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-studio/components/desktop/plasma-disks.sh
 
+# ---- desktop/plasma-extra ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/desktop/plasma-extra.sh,target=/generated/workstation-studio/components/desktop/plasma-extra.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/desktop/plasma-extra.sh
+
 # ---- flatpak ----
 RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
     --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
@@ -323,31 +361,6 @@ RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/f
     --mount=type=cache,target=/var/log \
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-studio/components/flatpak/app/bitwarden.sh
-
-# ---- media-codecs/fedora-free ----
-RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs/fedora-free.sh,target=/generated/workstation-studio/components/media-codecs/fedora-free.sh \
-    --mount=type=cache,target=/var/cache \
-    --mount=type=cache,target=/var/log \
-    --mount=type=tmpfs,target=/tmp \
-    bash /generated/workstation-studio/components/media-codecs/fedora-free.sh
-
-# ---- media-codecs ----
-RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs,target=/ctx/components/media-codecs \
-    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/media-codecs.sh,target=/generated/workstation-studio/components/media-codecs.sh \
-    --mount=type=cache,target=/var/cache \
-    --mount=type=cache,target=/var/log \
-    --mount=type=tmpfs,target=/tmp \
-    bash /generated/workstation-studio/components/media-codecs.sh
 
 # ---- cli/common ----
 RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
@@ -456,6 +469,18 @@ RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/v
 
 # ---- vpn/mullvad overlays ----
 COPY --from=ctx /generated/workstation-studio/components/vpn/mullvad/files/ /
+
+# ---- vpn/network-manager ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/vpn/network-manager.sh,target=/generated/workstation-studio/components/vpn/network-manager.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/vpn/network-manager.sh
 
 # ---- hardware/hardware-tools ----
 RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
@@ -680,7 +705,7 @@ RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
     BASE_VERIFIED_ATTESTATION="${BASE_VERIFIED_ATTESTATION}" \
     SOURCE_COMMIT="${SOURCE_COMMIT}" SOURCE_CLEAN="${SOURCE_CLEAN}" \
     GENERATED_ROOT="${GENERATED_ROOT}" BUILD_BACKEND="${BUILD_BACKEND}" \
-    PUBLISHED="${PUBLISHED}" CAPABILITIES="base-image boot-chain-uki bootc build-environment build-environment/dnf build-environment/enablerepo build-environment/package-groups container-runtime cosign-key crun display-manager distro/fedora flatpak graphical-session initramfs-generation initramfs-input initramfs-rebuild just kernel-devel libvirt lineage/fedora luks-initramfs media-codec-source nvidia-driver nvidia-kmod os-release package-manager/dnf5 pcr-key plasma-desktop plymouth podman rechunking rpm secureboot-key selinux-policy signature-policy ssh wayland" \
+    PUBLISHED="${PUBLISHED}" CAPABILITIES="base-image boot-chain-uki bootc build-environment build-environment/dnf build-environment/enablerepo build-environment/package-groups container-runtime cosign-key crun display-manager distro/fedora flatpak graphical-session initramfs-generation initramfs-input initramfs-rebuild just kernel-devel libvirt lineage/fedora luks-initramfs media-codec-source nvidia-driver nvidia-kmod os-release package-manager/dnf5 pcr-key plasma-desktop plymouth podman rechunking rpm rpm-fusion secureboot-key selinux-policy signature-policy ssh wayland" \
     COMPONENT_HASHES="${COMPONENT_HASHES}" \
     ASSET_RESOLUTIONS="${ASSET_RESOLUTIONS}" BUILDC_VERSION="${BUILDC_VERSION}" VERSIONS_FILE=/usr/share/buildc/versions \
     INSTALL_FILESYSTEM="btrfs" INSTALL_BOOTLOADER="systemd" INSTALL_COMPOSEFS="true" \

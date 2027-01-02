@@ -52,9 +52,9 @@
         "boot/plymouth",
         "boot/uki",
         "updates/auto-updates",
-        "desktop/kde-plasma",
-        "media-codecs/fedora-free",
+        "media-codecs/rpm-fusion",
         "media-codecs",
+        "desktop/kde-plasma",
         "hardware/yubikey",
         "trivalent"
       ],
@@ -245,7 +245,7 @@
       "name": "media-codec-source",
       "kind": "capability",
       "build_only": false,
-      "provider": "media-codecs/fedora-free",
+      "provider": "media-codecs/rpm-fusion",
       "required_by": [
         "media-codecs"
       ],
@@ -284,8 +284,9 @@
         "boot/uki",
         "kernel/devel",
         "system/mergerfs",
-        "desktop/trim-kde",
+        "media-codecs/rpm-fusion",
         "media-codecs",
+        "desktop/trim-kde",
         "network/tailscale",
         "vpn/mullvad",
         "app/vscodium",
@@ -312,6 +313,8 @@
         "desktop/trim-kde",
         "desktop/plasma-network-audio",
         "desktop/plasma-disks",
+        "desktop/plasma-extra",
+        "vpn/network-manager",
         "apps/store/discover"
       ],
       "after": [
@@ -351,6 +354,14 @@
       "kind": "capability",
       "build_only": false,
       "provider": "base",
+      "required_by": [],
+      "after": []
+    },
+    {
+      "name": "rpm-fusion",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "media-codecs/rpm-fusion",
       "required_by": [],
       "after": []
     },
@@ -439,11 +450,6 @@
       "how": "imports"
     },
     {
-      "component": "media-codecs/fedora-free",
-      "by": "media-codecs",
-      "how": "imports"
-    },
-    {
       "component": "base-image/fedora-bootc",
       "by": "workstation",
       "how": "imports"
@@ -519,6 +525,16 @@
       "how": "imports"
     },
     {
+      "component": "media-codecs",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "media-codecs/rpm-fusion",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
       "component": "desktop/kde-plasma",
       "by": "workstation",
       "how": "imports"
@@ -539,17 +555,17 @@
       "how": "imports"
     },
     {
+      "component": "desktop/plasma-extra",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
       "component": "flatpak",
       "by": "workstation",
       "how": "imports"
     },
     {
       "component": "flatpak/app/bitwarden",
-      "by": "workstation",
-      "how": "imports"
-    },
-    {
-      "component": "media-codecs",
       "by": "workstation",
       "how": "imports"
     },
@@ -595,6 +611,11 @@
     },
     {
       "component": "vpn/mullvad",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "vpn/network-manager",
       "by": "workstation",
       "how": "imports"
     },
@@ -681,6 +702,15 @@
         {
           "capability": "podman",
           "provider": "base-image/fedora-bootc"
+        }
+      ]
+    },
+    {
+      "component": "media-codecs/fedora-free",
+      "by": [
+        {
+          "capability": "media-codec-source",
+          "provider": "media-codecs/rpm-fusion"
         }
       ]
     }
