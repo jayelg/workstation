@@ -95,6 +95,7 @@ virt {
 
 app {
     vscodium library="contrib"
+    filelight
 }
 
 apps {

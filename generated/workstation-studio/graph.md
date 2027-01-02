@@ -47,16 +47,17 @@ graph LR
     m34["hardware/solaar"]
     m35["virt/libvirt"]
     m36["app/vscodium"]
-    m37["apps/store/discover"]
-    m38["trivalent"]
-    m39["workstation"]
-    m40["os-release"]
-    m41["boot/rebuild-initramfs"]
-    m42["boot/uki"]
-    m43["hardware/nvidia/common"]
-    m44["hardware/nvidia/driver/fedora"]
-    m45["hardware/nvidia/driver"]
-    m46["workstation-studio"]
+    m37["app/filelight"]
+    m38["apps/store/discover"]
+    m39["trivalent"]
+    m40["workstation"]
+    m41["os-release"]
+    m42["boot/rebuild-initramfs"]
+    m43["boot/uki"]
+    m44["hardware/nvidia/common"]
+    m45["hardware/nvidia/driver/fedora"]
+    m46["hardware/nvidia/driver"]
+    m47["workstation-studio"]
     base -->|"package-manager/dnf5"| m2
     base -->|"package-manager/dnf5"| m7
     base -->|"podman"| m12
@@ -65,11 +66,11 @@ graph LR
     base -->|"package-manager/dnf5"| m28
     base -->|"package-manager/dnf5"| m29
     base -->|"package-manager/dnf5"| m36
-    base -->|"package-manager/dnf5"| m37
-    base -->|"package-manager/dnf5, selinux-policy"| m38
-    base -->|"initramfs-generation"| m41
-    base -->|"package-manager/dnf5"| m42
-    base -->|"package-manager/dnf5"| m44
+    base -->|"package-manager/dnf5"| m38
+    base -->|"package-manager/dnf5, selinux-policy"| m39
+    base -->|"initramfs-generation"| m42
+    base -->|"package-manager/dnf5"| m43
+    base -->|"package-manager/dnf5"| m45
     m0 -->|"build-environment"| m1
     m0 -->|"build-environment"| m4
     m0 -->|"build-environment"| m13
@@ -79,11 +80,11 @@ graph LR
     m0 -->|"build-environment/dnf"| m29
     m0 -->|"build-environment"| m33
     m0 -->|"build-environment/dnf"| m36
-    m0 -->|"build-environment/dnf"| m37
-    m0 -->|"build-environment"| m38
-    m0 -->|"build-environment"| m42
-    m0 -->|"build-environment/dnf"| m44
-    m2 -->|"kernel-devel"| m44
+    m0 -->|"build-environment/dnf"| m38
+    m0 -->|"build-environment"| m39
+    m0 -->|"build-environment"| m43
+    m0 -->|"build-environment/dnf"| m45
+    m2 -->|"kernel-devel"| m45
     m3 -->|"signature-policy"| m4
     m10 -->|"just"| m11
     m13 -->|"plasma-desktop"| m14
@@ -92,65 +93,66 @@ graph LR
     m13 -->|"graphical-session"| m18
     m13 -->|"graphical-session"| m29
     m13 -->|"graphical-session"| m36
-    m13 -->|"plasma-desktop"| m37
-    m13 -->|"graphical-session"| m38
+    m13 -->|"plasma-desktop"| m38
+    m13 -->|"graphical-session"| m39
     m16 -->|"flatpak"| m17
     m16 -->|"flatpak"| m18
-    m16 -->|"flatpak"| m37
     m16 -->|"flatpak"| m38
+    m16 -->|"flatpak"| m39
     m19 -->|"media-codec-source"| m20
-    m40 -.->|"initramfs-input"| m41
-    m41 -->|"initramfs-rebuild"| m42
-    m42 -.->|"secureboot-key"| m44
+    m41 -.->|"initramfs-input"| m42
+    m42 -->|"initramfs-rebuild"| m43
+    m43 -.->|"secureboot-key"| m45
     base ==>|"imports"| m0
-    m1 ==>|"imports"| m41
+    m1 ==>|"imports"| m42
     m10 ==>|"imports"| m11
     m16 ==>|"imports"| m17
     m20 ==>|"imports"| m19
-    m39 ==>|"imports"| base
-    m39 ==>|"imports"| m42
-    m39 ==>|"imports"| m1
-    m39 ==>|"imports"| m2
-    m39 ==>|"imports"| m3
-    m39 ==>|"imports"| m4
-    m39 ==>|"imports"| m5
-    m39 ==>|"imports"| m6
-    m39 ==>|"imports"| m7
-    m39 ==>|"imports"| m8
-    m39 ==>|"imports"| m9
-    m39 ==>|"imports"| m10
-    m39 ==>|"imports"| m11
-    m39 ==>|"imports"| m12
-    m39 ==>|"imports"| m13
-    m39 ==>|"imports"| m14
-    m39 ==>|"imports"| m15
-    m39 ==>|"imports"| m16
-    m39 ==>|"imports"| m18
-    m39 ==>|"imports"| m20
-    m39 ==>|"imports"| m21
-    m39 ==>|"imports"| m22
-    m39 ==>|"imports"| m23
-    m39 ==>|"imports"| m24
-    m39 ==>|"imports"| m25
-    m39 ==>|"imports"| m26
-    m39 ==>|"imports"| m27
-    m39 ==>|"imports"| m28
-    m39 ==>|"imports"| m29
-    m39 ==>|"imports"| m30
-    m39 ==>|"imports"| m31
-    m39 ==>|"imports"| m32
-    m39 ==>|"imports"| m33
-    m39 ==>|"imports"| m34
-    m39 ==>|"imports"| m35
-    m39 ==>|"imports"| m36
-    m39 ==>|"imports"| m37
-    m39 ==>|"imports"| m38
-    m42 ==>|"imports"| m41
-    m44 ==>|"imports"| m43
+    m40 ==>|"imports"| base
+    m40 ==>|"imports"| m43
+    m40 ==>|"imports"| m1
+    m40 ==>|"imports"| m2
+    m40 ==>|"imports"| m3
+    m40 ==>|"imports"| m4
+    m40 ==>|"imports"| m5
+    m40 ==>|"imports"| m6
+    m40 ==>|"imports"| m7
+    m40 ==>|"imports"| m8
+    m40 ==>|"imports"| m9
+    m40 ==>|"imports"| m10
+    m40 ==>|"imports"| m11
+    m40 ==>|"imports"| m12
+    m40 ==>|"imports"| m13
+    m40 ==>|"imports"| m14
+    m40 ==>|"imports"| m15
+    m40 ==>|"imports"| m16
+    m40 ==>|"imports"| m18
+    m40 ==>|"imports"| m20
+    m40 ==>|"imports"| m21
+    m40 ==>|"imports"| m22
+    m40 ==>|"imports"| m23
+    m40 ==>|"imports"| m24
+    m40 ==>|"imports"| m25
+    m40 ==>|"imports"| m26
+    m40 ==>|"imports"| m27
+    m40 ==>|"imports"| m28
+    m40 ==>|"imports"| m29
+    m40 ==>|"imports"| m30
+    m40 ==>|"imports"| m31
+    m40 ==>|"imports"| m32
+    m40 ==>|"imports"| m33
+    m40 ==>|"imports"| m34
+    m40 ==>|"imports"| m35
+    m40 ==>|"imports"| m36
+    m40 ==>|"imports"| m37
+    m40 ==>|"imports"| m38
+    m40 ==>|"imports"| m39
+    m43 ==>|"imports"| m42
     m45 ==>|"imports"| m44
-    m46 ==>|"lists"| m39
-    m46 ==>|"lists"| m40
-    m46 ==>|"lists"| m45
+    m46 ==>|"imports"| m45
+    m47 ==>|"lists"| m40
+    m47 ==>|"lists"| m41
+    m47 ==>|"lists"| m46
 ```
 
 ## Capabilities
@@ -254,6 +256,7 @@ out a skipped component.
 | `hardware/solaar` | `workstation` | imports |
 | `virt/libvirt` | `workstation` | imports |
 | `app/vscodium` | `workstation` | imports |
+| `app/filelight` | `workstation` | imports |
 | `apps/store/discover` | `workstation` | imports |
 | `trivalent` | `workstation` | imports |
 | `boot/rebuild-initramfs` | `boot/uki` | imports |

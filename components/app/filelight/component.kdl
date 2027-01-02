@@ -1,0 +1,7 @@
+schema-version 1
+
+description "Filelight, a viewer for disk usage"
+
+targets "distro/fedora"
+
+packages "filelight"

@@ -606,6 +606,11 @@
       "how": "imports"
     },
     {
+      "component": "app/filelight",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
       "component": "apps/store/discover",
       "by": "workstation",
       "how": "imports"
