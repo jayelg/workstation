@@ -608,6 +608,18 @@ RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-studio/components/app/filelight.sh
 
+# ---- app/kde-connect ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/app/kde-connect.sh,target=/generated/workstation-studio/components/app/kde-connect.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-studio/components/app/kde-connect.sh
+
 # ---- apps/store/discover ----
 RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/apps/store/discover,target=/ctx/components/apps/store/discover \
     --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \

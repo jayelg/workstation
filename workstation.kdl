@@ -103,6 +103,7 @@ virt {
 app {
     vscodium library="contrib"
     filelight
+    kde-connect
 }
 
 apps {

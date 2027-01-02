@@ -7,7 +7,7 @@ export COMPONENT_DIR
 
 source /ctx/lib/packages.helper.sh
 
-install_packages 'kinfocenter' 'kde-partitionmanager' 'plasma-vault' 'gocryptfs' 'cryfs' 'kdegraphics-thumbnailers'
+install_packages 'kinfocenter' 'kde-partitionmanager' 'plasma-vault' 'gocryptfs' 'cryfs' 'kdegraphics-thumbnailers' 'kdeplasma-addons'
 
 source /ctx/lib/witness.helper.sh
 recheck_witnesses 'desktop/plasma-extra'

@@ -327,6 +327,7 @@
         "desktop/plasma-disks",
         "desktop/plasma-extra",
         "vpn/network-manager",
+        "app/kde-connect",
         "apps/store/discover"
       ],
       "after": [
@@ -674,6 +675,11 @@
     },
     {
       "component": "app/filelight",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "app/kde-connect",
       "by": "workstation",
       "how": "imports"
     },

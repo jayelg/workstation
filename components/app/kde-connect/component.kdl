@@ -1,0 +1,10 @@
+schema-version 1
+
+// firewalld blocks the phone until the user allows its kdeconnect service.
+description "KDE Connect, which links a phone to the desktop"
+
+targets "distro/fedora"
+
+requires "plasma-desktop"
+
+packages "kde-connect"

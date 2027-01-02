@@ -1,9 +1,9 @@
 schema-version 1
 
-description "Info Center, Partition Manager, encrypted vaults and more file previews"
+description "Info Center, Partition Manager, encrypted vaults, more file previews and more widgets"
 
 targets "distro/fedora"
 
 requires "plasma-desktop"
 
-packages "kinfocenter" "kde-partitionmanager" "plasma-vault" "gocryptfs" "cryfs" "kdegraphics-thumbnailers"
+packages "kinfocenter" "kde-partitionmanager" "plasma-vault" "gocryptfs" "cryfs" "kdegraphics-thumbnailers" "kdeplasma-addons"
