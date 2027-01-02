@@ -4,6 +4,7 @@ registry "ghcr.io/jayelg"
 
 builds {
     workstation-studio "./workstation-studio.image"
+    workstation-laptop "./workstation-laptop.image"
 }
 
 libraries {

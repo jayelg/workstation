@@ -1,0 +1,5 @@
+schema-version 1
+
+description "Suspend to idle on a laptop"
+
+targets "distro/fedora"

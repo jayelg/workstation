@@ -1,0 +1,11 @@
+schema-version 1
+
+"./workstation"
+
+branding {
+    name "Workstation Laptop"
+}
+
+hardware {
+    laptop
+}

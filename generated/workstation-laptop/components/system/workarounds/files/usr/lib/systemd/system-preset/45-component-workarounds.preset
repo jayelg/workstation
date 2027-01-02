@@ -1,0 +1,6 @@
+# Other packages require these services, and this machine has no modem and no iSCSI disk.
+disable ModemManager.service
+disable iscsi-onboot.service
+disable iscsi-starter.service
+disable iscsid.socket
+disable iscsiuio.socket
