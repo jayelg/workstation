@@ -295,7 +295,8 @@
         "desktop/plasma-disks",
         "desktop/plasma-extra",
         "vpn/network-manager",
-        "apps/store/discover"
+        "apps/store/discover",
+        "hardware/thunderbolt"
       ],
       "after": [
         "desktop/trim-kde"
@@ -664,6 +665,16 @@
     },
     {
       "component": "hardware/fingerprint",
+      "by": "workstation-laptop",
+      "how": "lists"
+    },
+    {
+      "component": "hardware/thunderbolt",
+      "by": "workstation-laptop",
+      "how": "lists"
+    },
+    {
+      "component": "hardware/intel-video",
       "by": "workstation-laptop",
       "how": "lists"
     }

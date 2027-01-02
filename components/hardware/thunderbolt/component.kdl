@@ -1,0 +1,9 @@
+schema-version 1
+
+description "Thunderbolt devices and docks, with their approval in Plasma"
+
+targets "distro/fedora"
+
+requires "plasma-desktop"
+
+packages "bolt" "plasma-thunderbolt"

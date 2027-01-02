@@ -61,7 +61,9 @@ graph LR
     m48["workstation"]
     m49["hardware/laptop"]
     m50["hardware/fingerprint"]
-    m51["workstation-laptop"]
+    m51["hardware/thunderbolt"]
+    m52["hardware/intel-video"]
+    m53["workstation-laptop"]
     base -->|"initramfs-generation"| m4
     base -->|"package-manager/dnf5"| m5
     base -->|"package-manager/dnf5"| m7
@@ -104,6 +106,7 @@ graph LR
     m20 -->|"graphical-session"| m44
     m20 -->|"plasma-desktop"| m46
     m20 -->|"graphical-session"| m47
+    m20 -->|"plasma-desktop"| m51
     m25 -->|"flatpak"| m26
     m25 -->|"flatpak"| m27
     m25 -->|"flatpak"| m46
@@ -159,10 +162,12 @@ graph LR
     m48 ==>|"imports"| m45
     m48 ==>|"imports"| m46
     m48 ==>|"imports"| m47
-    m51 ==>|"lists"| m48
-    m51 ==>|"lists"| m6
-    m51 ==>|"lists"| m49
-    m51 ==>|"lists"| m50
+    m53 ==>|"lists"| m48
+    m53 ==>|"lists"| m6
+    m53 ==>|"lists"| m49
+    m53 ==>|"lists"| m50
+    m53 ==>|"lists"| m51
+    m53 ==>|"lists"| m52
 ```
 
 ## Capabilities
@@ -198,7 +203,7 @@ graph LR
 | `os-release` | capability | `os-release` |  |  |
 | `package-manager/dnf5` | capability | `base` | `boot/uki`, `kernel/devel`, `system/mergerfs`, `media-codecs/rpm-fusion`, `media-codecs`, `desktop/trim-kde`, `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `apps/store/discover`, `trivalent` |  |
 | `pcr-key` | file | `boot/uki` |  |  |
-| `plasma-desktop` | file | `desktop/kde-plasma` | `desktop/trim-kde`, `desktop/plasma-network-audio`, `desktop/plasma-disks`, `desktop/plasma-extra`, `vpn/network-manager`, `apps/store/discover` | `desktop/trim-kde` |
+| `plasma-desktop` | file | `desktop/kde-plasma` | `desktop/trim-kde`, `desktop/plasma-network-audio`, `desktop/plasma-disks`, `desktop/plasma-extra`, `vpn/network-manager`, `apps/store/discover`, `hardware/thunderbolt` | `desktop/trim-kde` |
 | `plymouth` | file | `boot/plymouth` | `branding/boot-splash` |  |
 | `podman` | capability | `base` | `container-environment/runtime/podman/extras` |  |
 | `rechunking` | capability | `base` |  |  |
@@ -280,3 +285,5 @@ out a skipped component.
 | `branding` | `workstation-laptop` | lists |
 | `hardware/laptop` | `workstation-laptop` | lists |
 | `hardware/fingerprint` | `workstation-laptop` | lists |
+| `hardware/thunderbolt` | `workstation-laptop` | lists |
+| `hardware/intel-video` | `workstation-laptop` | lists |

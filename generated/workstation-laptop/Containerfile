@@ -558,6 +558,26 @@ RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/h
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-laptop/components/hardware/fingerprint.sh
 
+# ---- hardware/thunderbolt ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/hardware/thunderbolt.sh,target=/generated/workstation-laptop/components/hardware/thunderbolt.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-laptop/components/hardware/thunderbolt.sh
+
+# ---- hardware/intel-video ----
+RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/hardware/intel-video.sh,target=/generated/workstation-laptop/components/hardware/intel-video.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-laptop/components/hardware/intel-video.sh
+
 # ---- image version ----
 ARG IMAGE_VERSION=dev
 

@@ -9,4 +9,6 @@ branding {
 hardware {
     laptop
     fingerprint
+    thunderbolt
+    intel-video
 }

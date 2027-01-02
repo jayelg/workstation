@@ -1,0 +1,7 @@
+schema-version 1
+
+description "Video decoding on Intel graphics"
+
+targets "distro/fedora"
+
+packages "libva-intel-media-driver"
