@@ -526,6 +526,17 @@ RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/t
 # ---- hardware/laptop overlays ----
 COPY --from=ctx /generated/workstation-laptop/components/hardware/laptop/files/ /
 
+# ---- hardware/fingerprint ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/hardware/fingerprint,target=/ctx/components/hardware/fingerprint \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/hardware/fingerprint.sh,target=/generated/workstation-laptop/components/hardware/fingerprint.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-laptop/components/hardware/fingerprint.sh
+
 # ---- image version ----
 ARG IMAGE_VERSION=dev
 

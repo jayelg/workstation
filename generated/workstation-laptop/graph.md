@@ -58,7 +58,8 @@ graph LR
     m45["trivalent"]
     m46["workstation"]
     m47["hardware/laptop"]
-    m48["workstation-laptop"]
+    m48["hardware/fingerprint"]
+    m49["workstation-laptop"]
     base -->|"initramfs-generation"| m4
     base -->|"package-manager/dnf5"| m5
     base -->|"package-manager/dnf5"| m7
@@ -151,9 +152,10 @@ graph LR
     m46 ==>|"imports"| m43
     m46 ==>|"imports"| m44
     m46 ==>|"imports"| m45
-    m48 ==>|"lists"| m46
-    m48 ==>|"lists"| m6
-    m48 ==>|"lists"| m47
+    m49 ==>|"lists"| m46
+    m49 ==>|"lists"| m6
+    m49 ==>|"lists"| m47
+    m49 ==>|"lists"| m48
 ```
 
 ## Capabilities
@@ -266,3 +268,4 @@ out a skipped component.
 | `workstation` | `workstation-laptop` | lists |
 | `branding` | `workstation-laptop` | lists |
 | `hardware/laptop` | `workstation-laptop` | lists |
+| `hardware/fingerprint` | `workstation-laptop` | lists |

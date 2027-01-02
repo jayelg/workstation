@@ -640,6 +640,11 @@
       "component": "hardware/laptop",
       "by": "workstation-laptop",
       "how": "lists"
+    },
+    {
+      "component": "hardware/fingerprint",
+      "by": "workstation-laptop",
+      "how": "lists"
     }
   ],
   "skipped": [

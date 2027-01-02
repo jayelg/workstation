@@ -1,0 +1,7 @@
+schema-version 1
+
+description "Fingerprint reader for sudo and the lock screen"
+
+targets "distro/fedora"
+
+packages "fprintd" "fprintd-pam"
