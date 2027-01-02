@@ -1,0 +1,10 @@
+schema-version 1
+
+// The spinner theme draws watermark.png below the spinner. A transparent pixel in its place hides the Fedora logo.
+description "Boot splash without a logo"
+
+targets "distro/fedora"
+
+requires "plymouth"
+
+provides "initramfs-input"

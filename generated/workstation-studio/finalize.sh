@@ -24,26 +24,6 @@ if [ ${#parts[@]} -gt 0 ]; then
 fi
 rm -rf /usr/share/just/justfile.apps.d
 
-# ---- kernel/devel ----
-COMPONENT_DIR=/ctx/components/kernel/devel
-export COMPONENT_DIR
-source /ctx/components/kernel/devel/finalize.sh
-
-# ---- security/signature-policy ----
-COMPONENT_DIR=/ctx/components/security/signature-policy
-export COMPONENT_DIR
-source /ctx/components/security/signature-policy/finalize.sh
-
-# ---- updates/auto-updates ----
-COMPONENT_DIR=/ctx/components/updates/auto-updates
-export COMPONENT_DIR
-source /ctx/components/updates/auto-updates/finalize.sh
-
-# ---- apps/store/discover ----
-COMPONENT_DIR=/ctx/components/apps/store/discover
-export COMPONENT_DIR
-source /ctx/components/apps/store/discover/finalize.sh
-
 # ---- os-release ----
 COMPONENT_DIR=/ctx/components/os-release
 export COMPONENT_DIR
@@ -70,6 +50,26 @@ export OPT_MICROSOFT_KEYS="1"
 source /ctx/components/boot/uki/finalize.sh
 unset OPT_TRUST OPT_MICROSOFT_KEYS
 
+# ---- kernel/devel ----
+COMPONENT_DIR=/ctx/components/kernel/devel
+export COMPONENT_DIR
+source /ctx/components/kernel/devel/finalize.sh
+
+# ---- security/signature-policy ----
+COMPONENT_DIR=/ctx/components/security/signature-policy
+export COMPONENT_DIR
+source /ctx/components/security/signature-policy/finalize.sh
+
+# ---- updates/auto-updates ----
+COMPONENT_DIR=/ctx/components/updates/auto-updates
+export COMPONENT_DIR
+source /ctx/components/updates/auto-updates/finalize.sh
+
+# ---- apps/store/discover ----
+COMPONENT_DIR=/ctx/components/apps/store/discover
+export COMPONENT_DIR
+source /ctx/components/apps/store/discover/finalize.sh
+
 # ---- hardware/nvidia/common ----
 COMPONENT_DIR=/ctx/components/hardware/nvidia/common
 export COMPONENT_DIR
@@ -77,10 +77,10 @@ source /ctx/components/hardware/nvidia/common/finalize.sh
 
 # ---- witnesses ----
 source /ctx/lib/witness.helper.sh
-check_witness 'security/signature-policy' 'cosign-key' '/etc/pki/containers/cosign.pub'
 check_witness 'boot/uki' 'boot-chain-uki' '/boot/EFI/systemd/systemd-bootx64.efi'
 check_witness 'boot/uki' 'secureboot-key' '/usr/share/secureboot/sb_cert.der'
 check_witness 'boot/uki' 'pcr-key' '/usr/share/secureboot/pcr.pub'
+check_witness 'security/signature-policy' 'cosign-key' '/etc/pki/containers/cosign.pub'
 recheck_witnesses 'the finalize layer'
 rm -f "$WITNESS_LIST"
 

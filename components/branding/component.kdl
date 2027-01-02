@@ -1,0 +1,15 @@
+schema-version 1
+
+description "Image name and artwork in place of the distribution's branding"
+
+targets "distro/fedora"
+
+option "name" type="string" {
+    description "The name that the boot menu and the desktop show"
+    default ""
+}
+
+os-release library="buildc" {
+    name "{name}"
+}
+boot-splash

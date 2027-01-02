@@ -13,6 +13,8 @@ boot {
     plymouth library="buildc"
 }
 
+branding
+
 kernel {
     devel library="buildc"
 }

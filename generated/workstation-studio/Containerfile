@@ -84,6 +84,29 @@ RUN --network=none --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-studio/components/boot/plymouth.sh.tail.sh
 
+# ---- branding/boot-splash ----
+# ---- branding/boot-splash overlays ----
+COPY --from=ctx /generated/workstation-studio/components/branding/boot-splash/files/ /
+
+# ---- boot/uki ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki,target=/ctx/components/boot/uki \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki.sh,target=/generated/workstation-studio/components/boot/uki.sh \
+    --mount=type=bind,from=public-keys,source=/public,target=/ctx/keys \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
+    --mount=type=secret,id=pcr_privkey,target=/run/secrets/pcr_privkey,required=false \
+    bash /generated/workstation-studio/components/boot/uki.sh
+
+# ---- boot/uki overlays ----
+COPY --from=ctx /generated/workstation-studio/components/boot/uki/files/ /
+
 # ---- kernel/devel ----
 # ---- kernel/devel overlays ----
 COPY --from=ctx /generated/workstation-studio/components/kernel/devel/files/ /
@@ -573,25 +596,6 @@ RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/t
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-studio/components/trivalent.sh
 
-# ---- boot/uki ----
-RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki,target=/ctx/components/boot/uki \
-    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common/lib/cuda-toolkit.helper.sh,target=/ctx/lib/cuda-toolkit.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/driver/fedora/lib/nvidia-driver.helper.sh,target=/ctx/lib/nvidia-driver.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki.sh,target=/generated/workstation-studio/components/boot/uki.sh \
-    --mount=type=bind,from=public-keys,source=/public,target=/ctx/keys \
-    --mount=type=cache,target=/var/cache \
-    --mount=type=cache,target=/var/log \
-    --mount=type=tmpfs,target=/tmp \
-    --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
-    --mount=type=secret,id=pcr_privkey,target=/run/secrets/pcr_privkey,required=false \
-    bash /generated/workstation-studio/components/boot/uki.sh
-
-# ---- boot/uki overlays ----
-COPY --from=ctx /generated/workstation-studio/components/boot/uki/files/ /
-
 # ---- hardware/nvidia/common ----
 # ---- hardware/nvidia/common overlays ----
 COPY --from=ctx /generated/workstation-studio/components/hardware/nvidia/common/files/ /
@@ -620,13 +624,13 @@ ARG IMAGE_REGISTRY=""
 # ---- finalize ----
 RUN --mount=type=bind,from=ctx,source=/generated/workstation-studio/finalize.sh,target=/generated/workstation-studio/finalize.sh \
     --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/os-release,target=/ctx/components/os-release \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/rebuild-initramfs,target=/ctx/components/boot/rebuild-initramfs \
+    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki,target=/ctx/components/boot/uki \
     --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/kernel/devel,target=/ctx/components/kernel/devel \
     --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/security/signature-policy,target=/ctx/components/security/signature-policy \
     --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/updates/auto-updates,target=/ctx/components/updates/auto-updates \
     --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/apps/store/discover,target=/ctx/components/apps/store/discover \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/os-release,target=/ctx/components/os-release \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/rebuild-initramfs,target=/ctx/components/boot/rebuild-initramfs \
-    --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/boot/uki,target=/ctx/components/boot/uki \
     --mount=type=bind,from=ctx,source=/generated/workstation-studio/components/hardware/nvidia/common,target=/ctx/components/hardware/nvidia/common \
     --mount=type=cache,target=/var/cache \
     --mount=type=cache,target=/var/log \

@@ -50,13 +50,13 @@
       "provider": "build-environment/dnf",
       "required_by": [
         "boot/plymouth",
+        "boot/uki",
         "updates/auto-updates",
         "desktop/kde-plasma",
         "media-codecs/fedora-free",
         "media-codecs",
         "hardware/yubikey",
-        "trivalent",
-        "boot/uki"
+        "trivalent"
       ],
       "after": []
     },
@@ -203,8 +203,8 @@
       "provider": null,
       "required_by": [],
       "after": [
-        "kernel/devel",
-        "boot/rebuild-initramfs"
+        "boot/rebuild-initramfs",
+        "kernel/devel"
       ]
     },
     {
@@ -281,6 +281,7 @@
       "build_only": false,
       "provider": "base",
       "required_by": [
+        "boot/uki",
         "kernel/devel",
         "system/mergerfs",
         "desktop/trim-kde",
@@ -290,7 +291,6 @@
         "app/vscodium",
         "apps/store/discover",
         "trivalent",
-        "boot/uki",
         "hardware/nvidia/driver/fedora"
       ],
       "after": []
@@ -323,7 +323,9 @@
       "kind": "file",
       "build_only": false,
       "provider": "boot/plymouth",
-      "required_by": [],
+      "required_by": [
+        "branding/boot-splash"
+      ],
       "after": []
     },
     {
@@ -412,6 +414,21 @@
       "how": "imports"
     },
     {
+      "component": "boot/rebuild-initramfs",
+      "by": "boot/uki",
+      "how": "imports"
+    },
+    {
+      "component": "os-release",
+      "by": "branding",
+      "how": "imports"
+    },
+    {
+      "component": "branding/boot-splash",
+      "by": "branding",
+      "how": "imports"
+    },
+    {
       "component": "system/menu/just/runner",
       "by": "system/menu/just",
       "how": "imports"
@@ -438,6 +455,11 @@
     },
     {
       "component": "boot/plymouth",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "branding",
       "by": "workstation",
       "how": "imports"
     },
@@ -627,11 +649,6 @@
       "how": "imports"
     },
     {
-      "component": "boot/rebuild-initramfs",
-      "by": "boot/uki",
-      "how": "imports"
-    },
-    {
       "component": "hardware/nvidia/common",
       "by": "hardware/nvidia/driver/fedora",
       "how": "imports"
@@ -647,7 +664,7 @@
       "how": "lists"
     },
     {
-      "component": "os-release",
+      "component": "branding",
       "by": "workstation-studio",
       "how": "lists"
     },
