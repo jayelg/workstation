@@ -10,3 +10,6 @@ export ASSET_PLASMA_NETWORK_AUDIO_URL="https://github.com/johngrantdev/plasma-ne
 export ASSET_PLASMA_NETWORK_AUDIO_SHA256="685cffb92549d8eb8c31e598782ae29c99f859bfd8adef842ee9ee8821864b4e"
 
 source /ctx/components/desktop/plasma-network-audio/component.sh
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'desktop/plasma-network-audio'

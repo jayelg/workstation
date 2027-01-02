@@ -3,7 +3,7 @@ source /ctx/lib/sign.helper.sh
 case "$OPT_TRUST" in
     shim | db) ;;
     *)
-        echo "boot/uki: option \"trust\" is \"$OPT_TRUST\". Set the option to \"shim\" or \"db\"." >&2
+        echo "The uki option trust is '${OPT_TRUST}'. Set it to 'shim' or 'db'." >&2
         exit 1
         ;;
 esac
@@ -20,7 +20,7 @@ fi
 if [ -s /run/secrets/pcr_privkey ]; then
     if ! openssl pkey -pubout -in /run/secrets/pcr_privkey \
         | cmp -s - /usr/share/secureboot/pcr.pub; then
-        echo "the PCR private key does not match /usr/share/secureboot/pcr.pub" >&2
+        echo "The build secret pcr_privkey does not match /usr/share/secureboot/pcr.pub. Supply the private key that belongs to this public key." >&2
         exit 1
     fi
     install -D -m 0644 /usr/share/secureboot/pcr.pub \
@@ -58,18 +58,27 @@ case "$OPT_TRUST" in
         guid=$(uuidgen)
         for name in PK KEK db; do
             cert-to-efi-sig-list -g "$guid" "$work/secureboot.pem" "$work/$name.esl"
-            if [ "$name" = db ]; then
-                # The firmware of a graphics card is signed by this Microsoft certificate.
-                openssl x509 -in "$COMPONENT_DIR/microsoft-uefi-ca-2011.der" -inform DER \
+        done
+
+        enrolment=/usr/lib/bootc/install/secureboot-keys/auto
+        if [ "$OPT_MICROSOFT_KEYS" = 1 ]; then
+            microsoft_owner=77fa9abd-0359-4d32-bd60-28f4e78f784b
+            for certificate in "$COMPONENT_DIR"/microsoft-keys/*.der; do
+                openssl x509 -in "$certificate" -inform DER \
                     -out "$work/microsoft.pem" -outform PEM
-                cert-to-efi-sig-list -g 77fa9abd-0359-4d32-bd60-28f4e78f784b \
+                cert-to-efi-sig-list -g "$microsoft_owner" \
                     "$work/microsoft.pem" "$work/microsoft.esl"
                 cat "$work/microsoft.esl" >> "$work/db.esl"
-            fi
+            done
+            # At the first boot, systemd-boot enrols dbx before PK. The firmware checks no signature until PK is enrolled.
+            install -D -m 0644 "$COMPONENT_DIR/microsoft-keys/dbx_x64.efiauth2" \
+                "$enrolment/dbx.auth"
+        fi
+
+        for name in PK KEK db; do
             sign-efi-sig-list -g "$guid" -k "$MOK_KEY" -c "$work/secureboot.pem" \
                 "$name" "$work/$name.esl" "$work/$name.auth"
-            install -D -m 0644 "$work/$name.auth" \
-                "/usr/lib/bootc/install/secureboot-keys/auto/$name.auth"
+            install -D -m 0644 "$work/$name.auth" "$enrolment/$name.auth"
         done
         rm -rf "$work"
         ;;

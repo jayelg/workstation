@@ -7,7 +7,7 @@ base-image {
 }
 
 boot {
-    uki {
+    uki library="buildc" {
         trust "db"
     }
     plymouth library="buildc"
@@ -49,7 +49,6 @@ container-environment {
 desktop {
     kde-plasma library="buildc"
     trim-kde
-    discover
     plasma-network-audio
 }
 
@@ -91,11 +90,17 @@ hardware {
 }
 
 virt {
-    libvirt-x86
+    libvirt library="buildc"
 }
 
 app {
     vscodium library="contrib"
+}
+
+apps {
+    store {
+        discover library="buildc"
+    }
 }
 
 trivalent

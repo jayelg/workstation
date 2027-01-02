@@ -1,29 +1,25 @@
 #!/usr/bin/env bash
-# The seal stage runs this file. The podman of the GitHub runner cannot parse a heredoc in that stage.
-# bootc copies every file of the image to /var/tmp, so that folder stays on disk. The copy can be larger than the memory of the runner.
 set -euxo pipefail
 
-# The canary pins the composefs digest of a fixed root.
-# The build stops when the installed bootc computes a different digest.
-expected=$(cat /canary/digest)
+expected_digest=$(cat /canary/digest)
 expected_version=$(cat /canary/bootc-version)
 cp -a /canary/root /tmp/canary
+# The digest covers empty directories, modes and times that git does not keep.
 mkdir -p /tmp/canary/boot /tmp/canary/sysroot
-# The composefs digest covers file metadata, so permissions and timestamps are normalized before hashing.
 find /tmp/canary -type d -exec chmod 0755 {} +
 find /tmp/canary -type f -exec chmod 0644 {} +
 find /tmp/canary -exec touch -h -d @0 {} +
-actual=$(bootc container compute-composefs-digest /tmp/canary)
+actual_digest=$(bootc container compute-composefs-digest /tmp/canary)
 actual_version=$(bootc --version)
-if [ "$actual" != "$expected" ]; then
-    echo "composefs digest canary moved: $expected ($expected_version) -> $actual ($actual_version)" >&2
+if [ "$actual_digest" != "$expected_digest" ]; then
+    echo "The composefs digest algorithm of bootc changed and the sealed image would not install. For the same test files, '${actual_version}' computes ${actual_digest} and '${expected_version}' computed ${expected_digest}. Use '${expected_version}' in the image." >&2
     exit 1
 fi
 
-test -n "$COMPOSEFS_DIGEST" || {
-    echo "COMPOSEFS_DIGEST is empty; build this image with \`buildc build\`, which computes it" >&2
+if [ -z "${COMPOSEFS_DIGEST:-}" ]; then
+    echo "COMPOSEFS_DIGEST is empty. Build the image with buildc build to get the digest of the stored image." >&2
     exit 1
-}
+fi
 mkdir -p /out
 kver=$(ls /kernel)
 sign=()
@@ -49,20 +45,21 @@ else
     echo "No PCR signing key supplied, the UKI carries no PCR policy."
 fi
 
-# The first ukify run assembles the cmdline bootc generates.
-# The composefs digest is swapped into that cmdline before the real UKI is built.
-# bootc writes the digest as composefs.digest= and as composefs= and refuses to install a UKI that carries a digest the image does not match.
+# bootc container ukify puts the digest of the mounted files on the kernel command line.
+# bootc install checks the digest of the stored image instead and COMPOSEFS_DIGEST holds that digest.
 bootc container ukify \
     --rootfs /target \
     --kernel-dir "/kernel/${kver}" \
     -- \
     --output /probe.efi
 cmdline=$(objcopy -O binary --only-section=.cmdline /probe.efi /dev/stdout | tr -d '\0')
+# Some bootc versions write composefs= alone and others write composefs.digest= as well.
+# A sealed image must not have a ? before the digest because the ? makes the verification optional.
 sealed=$(echo "$cmdline" | sed -E "s/(composefs=|composefs\.digest=v1-sha512-12:)[0-9a-f?]+/\1${COMPOSEFS_DIGEST}/g")
 case "$sealed" in
     *"composefs=${COMPOSEFS_DIGEST}"*) ;;
     *)
-        echo "the assembled cmdline carries no composefs= karg to seal" >&2
+        echo "The kernel command line from bootc has no composefs= parameter and the image cannot be sealed without it. The command line is '${sealed}'." >&2
         exit 1
         ;;
 esac

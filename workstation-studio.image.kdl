@@ -9,7 +9,7 @@ os-release library="buildc" {
 hardware {
     nvidia library="contrib" {
         // The Steam container must carry the same version.
-        driver-fedora {
+        driver {
             version "620.85.02"
         }
     }

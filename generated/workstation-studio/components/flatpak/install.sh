@@ -8,3 +8,6 @@ export COMPONENT_DIR
 OPT_FLATPAKS=()
 
 source /ctx/components/flatpak/install/component.sh
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'flatpak/install'

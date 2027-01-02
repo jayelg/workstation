@@ -49,16 +49,14 @@
       "build_only": false,
       "provider": "build-environment/dnf",
       "required_by": [
-        "boot/uki",
         "boot/plymouth",
         "updates/auto-updates",
         "desktop/kde-plasma",
         "media-codecs/fedora-free",
         "media-codecs",
-        "network/tailscale",
         "hardware/yubikey",
-        "app/vscodium",
-        "trivalent"
+        "trivalent",
+        "boot/uki"
       ],
       "after": []
     },
@@ -71,7 +69,8 @@
         "network/tailscale",
         "vpn/mullvad",
         "app/vscodium",
-        "hardware/nvidia/driver-fedora"
+        "apps/store/discover",
+        "hardware/nvidia/driver/fedora"
       ],
       "after": []
     },
@@ -137,9 +136,9 @@
       "build_only": false,
       "provider": "flatpak",
       "required_by": [
-        "desktop/discover",
         "flatpak/install",
         "flatpak/app/bitwarden",
+        "apps/store/discover",
         "trivalent"
       ],
       "after": []
@@ -163,6 +162,26 @@
       "build_only": false,
       "provider": "base",
       "required_by": [
+        "boot/rebuild-initramfs"
+      ],
+      "after": []
+    },
+    {
+      "name": "initramfs-input",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "os-release",
+      "required_by": [],
+      "after": [
+        "boot/rebuild-initramfs"
+      ]
+    },
+    {
+      "name": "initramfs-rebuild",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "boot/rebuild-initramfs",
+      "required_by": [
         "boot/uki"
       ],
       "after": []
@@ -184,7 +203,8 @@
       "provider": null,
       "required_by": [],
       "after": [
-        "kernel/devel"
+        "kernel/devel",
+        "boot/rebuild-initramfs"
       ]
     },
     {
@@ -193,8 +213,16 @@
       "build_only": true,
       "provider": "kernel/devel",
       "required_by": [
-        "hardware/nvidia/driver-fedora"
+        "hardware/nvidia/driver/fedora"
       ],
+      "after": []
+    },
+    {
+      "name": "libvirt",
+      "kind": "file",
+      "build_only": false,
+      "provider": "virt/libvirt",
+      "required_by": [],
       "after": []
     },
     {
@@ -214,10 +242,20 @@
       "after": []
     },
     {
+      "name": "media-codec-source",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "media-codecs/fedora-free",
+      "required_by": [
+        "media-codecs"
+      ],
+      "after": []
+    },
+    {
       "name": "nvidia-driver",
       "kind": "file",
       "build_only": false,
-      "provider": "hardware/nvidia/driver-fedora",
+      "provider": "hardware/nvidia/driver/fedora",
       "required_by": [],
       "after": []
     },
@@ -225,7 +263,7 @@
       "name": "nvidia-kmod",
       "kind": "file",
       "build_only": false,
-      "provider": "hardware/nvidia/driver-fedora",
+      "provider": "hardware/nvidia/driver/fedora",
       "required_by": [],
       "after": []
     },
@@ -243,17 +281,17 @@
       "build_only": false,
       "provider": "base",
       "required_by": [
-        "boot/uki",
         "kernel/devel",
         "system/mergerfs",
         "desktop/trim-kde",
-        "desktop/discover",
         "media-codecs",
         "network/tailscale",
         "vpn/mullvad",
         "app/vscodium",
+        "apps/store/discover",
         "trivalent",
-        "hardware/nvidia/driver-fedora"
+        "boot/uki",
+        "hardware/nvidia/driver/fedora"
       ],
       "after": []
     },
@@ -273,7 +311,7 @@
       "required_by": [
         "desktop/trim-kde",
         "desktop/plasma-network-audio",
-        "desktop/discover"
+        "apps/store/discover"
       ],
       "after": [
         "desktop/trim-kde"
@@ -320,7 +358,7 @@
       "provider": "boot/uki",
       "required_by": [],
       "after": [
-        "hardware/nvidia/driver-fedora"
+        "hardware/nvidia/driver/fedora"
       ]
     },
     {
@@ -365,6 +403,11 @@
     {
       "component": "build-environment/dnf",
       "by": "base-image/fedora-bootc",
+      "how": "imports"
+    },
+    {
+      "component": "boot/rebuild-initramfs",
+      "by": "boot/plymouth",
       "how": "imports"
     },
     {
@@ -463,11 +506,6 @@
       "how": "imports"
     },
     {
-      "component": "desktop/discover",
-      "by": "workstation",
-      "how": "imports"
-    },
-    {
       "component": "desktop/plasma-network-audio",
       "by": "workstation",
       "how": "imports"
@@ -558,7 +596,7 @@
       "how": "imports"
     },
     {
-      "component": "virt/libvirt-x86",
+      "component": "virt/libvirt",
       "by": "workstation",
       "how": "imports"
     },
@@ -568,18 +606,28 @@
       "how": "imports"
     },
     {
+      "component": "apps/store/discover",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
       "component": "trivalent",
       "by": "workstation",
       "how": "imports"
     },
     {
-      "component": "hardware/nvidia/common",
-      "by": "hardware/nvidia/driver-fedora",
+      "component": "boot/rebuild-initramfs",
+      "by": "boot/uki",
       "how": "imports"
     },
     {
-      "component": "hardware/nvidia/driver-fedora",
-      "by": "hardware/nvidia",
+      "component": "hardware/nvidia/common",
+      "by": "hardware/nvidia/driver/fedora",
+      "how": "imports"
+    },
+    {
+      "component": "hardware/nvidia/driver/fedora",
+      "by": "hardware/nvidia/driver",
       "how": "imports"
     },
     {
@@ -593,12 +641,7 @@
       "how": "lists"
     },
     {
-      "component": "hardware/nvidia",
-      "by": "workstation-studio",
-      "how": "lists"
-    },
-    {
-      "component": "hardware/nvidia/driver-fedora",
+      "component": "hardware/nvidia/driver",
       "by": "workstation-studio",
       "how": "lists"
     }

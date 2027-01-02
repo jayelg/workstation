@@ -11,139 +11,146 @@ A thick arrow points from a component to what it lists or imports.
 graph LR
     base["quay.io/fedora/fedora-bootc:45"]
     m0["build-environment/dnf"]
-    m1["boot/uki"]
-    m2["boot/plymouth"]
-    m3["kernel/devel"]
-    m4["security/signature-policy"]
-    m5["updates/auto-updates"]
-    m6["system/zram-swap"]
-    m7["system/nfs"]
-    m8["system/mergerfs"]
-    m9["system/disable-sshd"]
-    m10["system/workarounds"]
-    m11["system/menu/just"]
-    m12["system/menu/just/runner"]
-    m13["container-environment/runtime/podman/extras"]
-    m14["desktop/kde-plasma"]
-    m15["desktop/trim-kde"]
-    m16["desktop/plasma-network-audio"]
-    m17["flatpak"]
-    m18["desktop/discover"]
-    m19["flatpak/install"]
-    m20["flatpak/app/bitwarden"]
-    m21["media-codecs/fedora-free"]
-    m22["media-codecs"]
-    m23["cli/common"]
-    m24["cli/extra"]
-    m25["cli/brew"]
-    m26["cli/distrobox"]
-    m27["dev/git"]
-    m28["network/common"]
-    m29["network/services"]
-    m30["network/tailscale"]
-    m31["vpn/mullvad"]
-    m32["hardware/hardware-tools"]
-    m33["hardware/intel-wifi"]
-    m34["hardware/logitech"]
-    m35["hardware/yubikey"]
-    m36["hardware/solaar"]
-    m37["virt/libvirt-x86"]
-    m38["app/vscodium"]
-    m39["trivalent"]
-    m40["workstation"]
-    m41["os-release"]
-    m42["hardware/nvidia/common"]
-    m43["hardware/nvidia/driver-fedora"]
-    m44["hardware/nvidia"]
-    m45["workstation-studio"]
-    base -->|"initramfs-generation, package-manager/dnf5"| m1
-    base -->|"package-manager/dnf5"| m3
-    base -->|"package-manager/dnf5"| m8
-    base -->|"podman"| m13
-    base -->|"package-manager/dnf5"| m15
-    base -->|"package-manager/dnf5"| m18
-    base -->|"package-manager/dnf5"| m22
-    base -->|"package-manager/dnf5"| m30
-    base -->|"package-manager/dnf5"| m31
-    base -->|"package-manager/dnf5"| m38
-    base -->|"package-manager/dnf5, selinux-policy"| m39
-    base -->|"package-manager/dnf5"| m43
+    m1["boot/plymouth"]
+    m2["kernel/devel"]
+    m3["security/signature-policy"]
+    m4["updates/auto-updates"]
+    m5["system/zram-swap"]
+    m6["system/nfs"]
+    m7["system/mergerfs"]
+    m8["system/disable-sshd"]
+    m9["system/workarounds"]
+    m10["system/menu/just"]
+    m11["system/menu/just/runner"]
+    m12["container-environment/runtime/podman/extras"]
+    m13["desktop/kde-plasma"]
+    m14["desktop/trim-kde"]
+    m15["desktop/plasma-network-audio"]
+    m16["flatpak"]
+    m17["flatpak/install"]
+    m18["flatpak/app/bitwarden"]
+    m19["media-codecs/fedora-free"]
+    m20["media-codecs"]
+    m21["cli/common"]
+    m22["cli/extra"]
+    m23["cli/brew"]
+    m24["cli/distrobox"]
+    m25["dev/git"]
+    m26["network/common"]
+    m27["network/services"]
+    m28["network/tailscale"]
+    m29["vpn/mullvad"]
+    m30["hardware/hardware-tools"]
+    m31["hardware/intel-wifi"]
+    m32["hardware/logitech"]
+    m33["hardware/yubikey"]
+    m34["hardware/solaar"]
+    m35["virt/libvirt"]
+    m36["app/vscodium"]
+    m37["apps/store/discover"]
+    m38["trivalent"]
+    m39["workstation"]
+    m40["os-release"]
+    m41["boot/rebuild-initramfs"]
+    m42["boot/uki"]
+    m43["hardware/nvidia/common"]
+    m44["hardware/nvidia/driver/fedora"]
+    m45["hardware/nvidia/driver"]
+    m46["workstation-studio"]
+    base -->|"package-manager/dnf5"| m2
+    base -->|"package-manager/dnf5"| m7
+    base -->|"podman"| m12
+    base -->|"package-manager/dnf5"| m14
+    base -->|"package-manager/dnf5"| m20
+    base -->|"package-manager/dnf5"| m28
+    base -->|"package-manager/dnf5"| m29
+    base -->|"package-manager/dnf5"| m36
+    base -->|"package-manager/dnf5"| m37
+    base -->|"package-manager/dnf5, selinux-policy"| m38
+    base -->|"initramfs-generation"| m41
+    base -->|"package-manager/dnf5"| m42
+    base -->|"package-manager/dnf5"| m44
     m0 -->|"build-environment"| m1
-    m0 -->|"build-environment"| m2
-    m0 -->|"build-environment"| m5
-    m0 -->|"build-environment"| m14
-    m0 -->|"build-environment"| m21
-    m0 -->|"build-environment"| m22
-    m0 -->|"build-environment, build-environment/dnf"| m30
-    m0 -->|"build-environment/dnf"| m31
-    m0 -->|"build-environment"| m35
-    m0 -->|"build-environment, build-environment/dnf"| m38
-    m0 -->|"build-environment"| m39
-    m0 -->|"build-environment/dnf"| m43
-    m1 -.->|"secureboot-key"| m43
-    m3 -->|"kernel-devel"| m43
-    m4 -->|"signature-policy"| m5
-    m11 -->|"just"| m12
-    m14 -->|"plasma-desktop"| m15
-    m14 -.->|"plasma-desktop"| m15
-    m14 -->|"plasma-desktop"| m16
-    m14 -->|"plasma-desktop"| m18
-    m14 -->|"graphical-session"| m20
-    m14 -->|"graphical-session"| m31
-    m14 -->|"graphical-session"| m38
-    m14 -->|"graphical-session"| m39
-    m17 -->|"flatpak"| m18
-    m17 -->|"flatpak"| m19
-    m17 -->|"flatpak"| m20
-    m17 -->|"flatpak"| m39
+    m0 -->|"build-environment"| m4
+    m0 -->|"build-environment"| m13
+    m0 -->|"build-environment"| m19
+    m0 -->|"build-environment"| m20
+    m0 -->|"build-environment/dnf"| m28
+    m0 -->|"build-environment/dnf"| m29
+    m0 -->|"build-environment"| m33
+    m0 -->|"build-environment/dnf"| m36
+    m0 -->|"build-environment/dnf"| m37
+    m0 -->|"build-environment"| m38
+    m0 -->|"build-environment"| m42
+    m0 -->|"build-environment/dnf"| m44
+    m2 -->|"kernel-devel"| m44
+    m3 -->|"signature-policy"| m4
+    m10 -->|"just"| m11
+    m13 -->|"plasma-desktop"| m14
+    m13 -.->|"plasma-desktop"| m14
+    m13 -->|"plasma-desktop"| m15
+    m13 -->|"graphical-session"| m18
+    m13 -->|"graphical-session"| m29
+    m13 -->|"graphical-session"| m36
+    m13 -->|"plasma-desktop"| m37
+    m13 -->|"graphical-session"| m38
+    m16 -->|"flatpak"| m17
+    m16 -->|"flatpak"| m18
+    m16 -->|"flatpak"| m37
+    m16 -->|"flatpak"| m38
+    m19 -->|"media-codec-source"| m20
+    m40 -.->|"initramfs-input"| m41
+    m41 -->|"initramfs-rebuild"| m42
+    m42 -.->|"secureboot-key"| m44
     base ==>|"imports"| m0
-    m11 ==>|"imports"| m12
-    m17 ==>|"imports"| m19
-    m22 ==>|"imports"| m21
-    m40 ==>|"imports"| base
-    m40 ==>|"imports"| m1
-    m40 ==>|"imports"| m2
-    m40 ==>|"imports"| m3
-    m40 ==>|"imports"| m4
-    m40 ==>|"imports"| m5
-    m40 ==>|"imports"| m6
-    m40 ==>|"imports"| m7
-    m40 ==>|"imports"| m8
-    m40 ==>|"imports"| m9
-    m40 ==>|"imports"| m10
-    m40 ==>|"imports"| m11
-    m40 ==>|"imports"| m12
-    m40 ==>|"imports"| m13
-    m40 ==>|"imports"| m14
-    m40 ==>|"imports"| m15
-    m40 ==>|"imports"| m18
-    m40 ==>|"imports"| m16
-    m40 ==>|"imports"| m17
-    m40 ==>|"imports"| m20
-    m40 ==>|"imports"| m22
-    m40 ==>|"imports"| m23
-    m40 ==>|"imports"| m24
-    m40 ==>|"imports"| m25
-    m40 ==>|"imports"| m26
-    m40 ==>|"imports"| m27
-    m40 ==>|"imports"| m28
-    m40 ==>|"imports"| m29
-    m40 ==>|"imports"| m30
-    m40 ==>|"imports"| m31
-    m40 ==>|"imports"| m32
-    m40 ==>|"imports"| m33
-    m40 ==>|"imports"| m34
-    m40 ==>|"imports"| m35
-    m40 ==>|"imports"| m36
-    m40 ==>|"imports"| m37
-    m40 ==>|"imports"| m38
-    m40 ==>|"imports"| m39
-    m43 ==>|"imports"| m42
+    m1 ==>|"imports"| m41
+    m10 ==>|"imports"| m11
+    m16 ==>|"imports"| m17
+    m20 ==>|"imports"| m19
+    m39 ==>|"imports"| base
+    m39 ==>|"imports"| m42
+    m39 ==>|"imports"| m1
+    m39 ==>|"imports"| m2
+    m39 ==>|"imports"| m3
+    m39 ==>|"imports"| m4
+    m39 ==>|"imports"| m5
+    m39 ==>|"imports"| m6
+    m39 ==>|"imports"| m7
+    m39 ==>|"imports"| m8
+    m39 ==>|"imports"| m9
+    m39 ==>|"imports"| m10
+    m39 ==>|"imports"| m11
+    m39 ==>|"imports"| m12
+    m39 ==>|"imports"| m13
+    m39 ==>|"imports"| m14
+    m39 ==>|"imports"| m15
+    m39 ==>|"imports"| m16
+    m39 ==>|"imports"| m18
+    m39 ==>|"imports"| m20
+    m39 ==>|"imports"| m21
+    m39 ==>|"imports"| m22
+    m39 ==>|"imports"| m23
+    m39 ==>|"imports"| m24
+    m39 ==>|"imports"| m25
+    m39 ==>|"imports"| m26
+    m39 ==>|"imports"| m27
+    m39 ==>|"imports"| m28
+    m39 ==>|"imports"| m29
+    m39 ==>|"imports"| m30
+    m39 ==>|"imports"| m31
+    m39 ==>|"imports"| m32
+    m39 ==>|"imports"| m33
+    m39 ==>|"imports"| m34
+    m39 ==>|"imports"| m35
+    m39 ==>|"imports"| m36
+    m39 ==>|"imports"| m37
+    m39 ==>|"imports"| m38
+    m42 ==>|"imports"| m41
     m44 ==>|"imports"| m43
-    m45 ==>|"lists"| m40
-    m45 ==>|"lists"| m41
-    m45 ==>|"lists"| m44
-    m45 ==>|"lists"| m43
+    m45 ==>|"imports"| m44
+    m46 ==>|"lists"| m39
+    m46 ==>|"lists"| m40
+    m46 ==>|"lists"| m45
 ```
 
 ## Capabilities
@@ -155,8 +162,8 @@ graph LR
 | `boot-chain-uki` | file | `boot/uki` |  |  |
 | `bootc` | capability | `base` |  |  |
 | `bootupctl` | capability | `base` |  |  |
-| `build-environment` | capability | `build-environment/dnf` | `boot/uki`, `boot/plymouth`, `updates/auto-updates`, `desktop/kde-plasma`, `media-codecs/fedora-free`, `media-codecs`, `network/tailscale`, `hardware/yubikey`, `app/vscodium`, `trivalent` |  |
-| `build-environment/dnf` | capability | `build-environment/dnf` | `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `hardware/nvidia/driver-fedora` |  |
+| `build-environment` | capability | `build-environment/dnf` | `boot/plymouth`, `updates/auto-updates`, `desktop/kde-plasma`, `media-codecs/fedora-free`, `media-codecs`, `hardware/yubikey`, `trivalent`, `boot/uki` |  |
+| `build-environment/dnf` | capability | `build-environment/dnf` | `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `apps/store/discover`, `hardware/nvidia/driver/fedora` |  |
 | `build-environment/enablerepo` | capability | `build-environment/dnf` |  |  |
 | `build-environment/package-groups` | capability | `build-environment/dnf` |  |  |
 | `container-runtime` | capability | `base` |  |  |
@@ -164,25 +171,29 @@ graph LR
 | `crun` | capability | `base` |  |  |
 | `display-manager` | capability | `desktop/kde-plasma` |  |  |
 | `distro/fedora` | capability | `base` |  |  |
-| `flatpak` | file | `flatpak` | `desktop/discover`, `flatpak/install`, `flatpak/app/bitwarden`, `trivalent` |  |
+| `flatpak` | file | `flatpak` | `flatpak/install`, `flatpak/app/bitwarden`, `apps/store/discover`, `trivalent` |  |
 | `graphical-session` | capability | `desktop/kde-plasma` | `flatpak/app/bitwarden`, `vpn/mullvad`, `app/vscodium`, `trivalent` |  |
-| `initramfs-generation` | capability | `base` | `boot/uki` |  |
+| `initramfs-generation` | capability | `base` | `boot/rebuild-initramfs` |  |
+| `initramfs-input` | capability | `os-release` |  | `boot/rebuild-initramfs` |
+| `initramfs-rebuild` | capability | `boot/rebuild-initramfs` | `boot/uki` |  |
 | `just` | file | `system/menu/just` | `system/menu/just/runner` |  |
-| `kernel` | capability |  |  | `kernel/devel` |
-| `kernel-devel` | file, build only | `kernel/devel` | `hardware/nvidia/driver-fedora` |  |
+| `kernel` | capability |  |  | `kernel/devel`, `boot/rebuild-initramfs` |
+| `kernel-devel` | file, build only | `kernel/devel` | `hardware/nvidia/driver/fedora` |  |
+| `libvirt` | file | `virt/libvirt` |  |  |
 | `lineage/fedora` | capability | `base` |  |  |
 | `luks-initramfs` | capability | `base` |  |  |
-| `nvidia-driver` | file | `hardware/nvidia/driver-fedora` |  |  |
-| `nvidia-kmod` | file | `hardware/nvidia/driver-fedora` |  |  |
+| `media-codec-source` | capability | `media-codecs/fedora-free` | `media-codecs` |  |
+| `nvidia-driver` | file | `hardware/nvidia/driver/fedora` |  |  |
+| `nvidia-kmod` | file | `hardware/nvidia/driver/fedora` |  |  |
 | `os-release` | capability | `os-release` |  |  |
-| `package-manager/dnf5` | capability | `base` | `boot/uki`, `kernel/devel`, `system/mergerfs`, `desktop/trim-kde`, `desktop/discover`, `media-codecs`, `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `trivalent`, `hardware/nvidia/driver-fedora` |  |
+| `package-manager/dnf5` | capability | `base` | `kernel/devel`, `system/mergerfs`, `desktop/trim-kde`, `media-codecs`, `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `apps/store/discover`, `trivalent`, `boot/uki`, `hardware/nvidia/driver/fedora` |  |
 | `pcr-key` | file | `boot/uki` |  |  |
-| `plasma-desktop` | file | `desktop/kde-plasma` | `desktop/trim-kde`, `desktop/plasma-network-audio`, `desktop/discover` | `desktop/trim-kde` |
+| `plasma-desktop` | file | `desktop/kde-plasma` | `desktop/trim-kde`, `desktop/plasma-network-audio`, `apps/store/discover` | `desktop/trim-kde` |
 | `plymouth` | file | `boot/plymouth` |  |  |
 | `podman` | capability | `base` | `container-environment/runtime/podman/extras` |  |
 | `rechunking` | capability | `base` |  |  |
 | `rpm` | capability | `base` |  |  |
-| `secureboot-key` | file | `boot/uki` |  | `hardware/nvidia/driver-fedora` |
+| `secureboot-key` | file | `boot/uki` |  | `hardware/nvidia/driver/fedora` |
 | `selinux-policy` | capability | `base` | `trivalent` |  |
 | `signature-policy` | capability | `security/signature-policy` | `updates/auto-updates` |  |
 | `ssh` | capability | `base` |  |  |
@@ -190,9 +201,9 @@ graph LR
 
 ## Skipped
 
-Each of these components marks its capabilities `replace=#false`. The base or
-an earlier component provides every one of them. Nothing builds a skipped
-component.
+Each of these components is a fallback. The base or another component provides
+every capability that the component marks `role="fallback"`. The build leaves
+out a skipped component.
 
 | Component | Present from |
 |---|---|
@@ -203,6 +214,7 @@ component.
 | Component | By | How |
 |---|---|---|
 | `build-environment/dnf` | `base-image/fedora-bootc` | imports |
+| `boot/rebuild-initramfs` | `boot/plymouth` | imports |
 | `system/menu/just/runner` | `system/menu/just` | imports |
 | `flatpak/install` | `flatpak` | imports |
 | `media-codecs/fedora-free` | `media-codecs` | imports |
@@ -222,7 +234,6 @@ component.
 | `container-environment/runtime/podman/extras` | `workstation` | imports |
 | `desktop/kde-plasma` | `workstation` | imports |
 | `desktop/trim-kde` | `workstation` | imports |
-| `desktop/discover` | `workstation` | imports |
 | `desktop/plasma-network-audio` | `workstation` | imports |
 | `flatpak` | `workstation` | imports |
 | `flatpak/app/bitwarden` | `workstation` | imports |
@@ -241,12 +252,13 @@ component.
 | `hardware/logitech` | `workstation` | imports |
 | `hardware/yubikey` | `workstation` | imports |
 | `hardware/solaar` | `workstation` | imports |
-| `virt/libvirt-x86` | `workstation` | imports |
+| `virt/libvirt` | `workstation` | imports |
 | `app/vscodium` | `workstation` | imports |
+| `apps/store/discover` | `workstation` | imports |
 | `trivalent` | `workstation` | imports |
-| `hardware/nvidia/common` | `hardware/nvidia/driver-fedora` | imports |
-| `hardware/nvidia/driver-fedora` | `hardware/nvidia` | imports |
+| `boot/rebuild-initramfs` | `boot/uki` | imports |
+| `hardware/nvidia/common` | `hardware/nvidia/driver/fedora` | imports |
+| `hardware/nvidia/driver/fedora` | `hardware/nvidia/driver` | imports |
 | `workstation` | `workstation-studio` | lists |
 | `os-release` | `workstation-studio` | lists |
-| `hardware/nvidia` | `workstation-studio` | lists |
-| `hardware/nvidia/driver-fedora` | `workstation-studio` | lists |
+| `hardware/nvidia/driver` | `workstation-studio` | lists |

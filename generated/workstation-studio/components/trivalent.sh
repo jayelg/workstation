@@ -16,3 +16,6 @@ source /ctx/lib/packages.helper.sh
 BUILDC_ENABLE_REPO='secureblue' install_packages 'trivalent' 'trivalent-qt6-ui' 'trivalent-selinux'
 
 source /ctx/components/trivalent/component.sh
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'trivalent'

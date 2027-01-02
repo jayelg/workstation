@@ -8,3 +8,6 @@ export COMPONENT_DIR
 source /ctx/lib/packages.helper.sh
 
 install_packages 'nfs-utils'
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'system/nfs'

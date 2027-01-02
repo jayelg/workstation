@@ -1,2 +1,1 @@
-# The helpers a module sources exist only inside a build, so shellcheck cannot follow them.
 disable=SC1090,SC1091

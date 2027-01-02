@@ -14,3 +14,6 @@ source /ctx/components/vpn/mullvad/repo.sh
 source /ctx/lib/packages.helper.sh
 
 BUILDC_ENABLE_REPO='mullvad-stable' install_packages 'mullvad-vpn'
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'vpn/mullvad'

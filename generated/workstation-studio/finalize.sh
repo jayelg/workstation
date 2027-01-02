@@ -24,13 +24,6 @@ if [ ${#parts[@]} -gt 0 ]; then
 fi
 rm -rf /usr/share/just/justfile.apps.d
 
-# ---- boot/uki ----
-COMPONENT_DIR=/ctx/components/boot/uki
-export COMPONENT_DIR
-export OPT_TRUST="db"
-source /ctx/components/boot/uki/finalize.sh
-unset OPT_TRUST
-
 # ---- kernel/devel ----
 COMPONENT_DIR=/ctx/components/kernel/devel
 export COMPONENT_DIR
@@ -46,6 +39,11 @@ COMPONENT_DIR=/ctx/components/updates/auto-updates
 export COMPONENT_DIR
 source /ctx/components/updates/auto-updates/finalize.sh
 
+# ---- apps/store/discover ----
+COMPONENT_DIR=/ctx/components/apps/store/discover
+export COMPONENT_DIR
+source /ctx/components/apps/store/discover/finalize.sh
+
 # ---- os-release ----
 COMPONENT_DIR=/ctx/components/os-release
 export COMPONENT_DIR
@@ -59,38 +57,32 @@ export OPT_BUG_REPORT_URL=""
 source /ctx/components/os-release/finalize.sh
 unset OPT_NAME OPT_PRETTY_NAME OPT_DEFAULT_HOSTNAME OPT_HOME_URL OPT_DOCUMENTATION_URL OPT_SUPPORT_URL OPT_BUG_REPORT_URL
 
+# ---- boot/rebuild-initramfs ----
+COMPONENT_DIR=/ctx/components/boot/rebuild-initramfs
+export COMPONENT_DIR
+source /ctx/components/boot/rebuild-initramfs/finalize.sh
+
+# ---- boot/uki ----
+COMPONENT_DIR=/ctx/components/boot/uki
+export COMPONENT_DIR
+export OPT_TRUST="db"
+export OPT_MICROSOFT_KEYS="1"
+source /ctx/components/boot/uki/finalize.sh
+unset OPT_TRUST OPT_MICROSOFT_KEYS
+
 # ---- hardware/nvidia/common ----
 COMPONENT_DIR=/ctx/components/hardware/nvidia/common
 export COMPONENT_DIR
 source /ctx/components/hardware/nvidia/common/finalize.sh
 
-# ---- boot/uki witnesses ----
-
-# ---- witness for boot-chain-uki ----
-if [ ! -e '/boot/EFI/systemd/systemd-bootx64.efi' ]; then
-    echo "component boot/uki provides boot-chain-uki, and its witness /boot/EFI/systemd/systemd-bootx64.efi is missing" >&2
-    exit 1
-fi
-
-# ---- witness for secureboot-key ----
-if [ ! -e '/usr/share/secureboot/sb_cert.der' ]; then
-    echo "component boot/uki provides secureboot-key, and its witness /usr/share/secureboot/sb_cert.der is missing" >&2
-    exit 1
-fi
-
-# ---- witness for pcr-key ----
-if [ ! -e '/usr/share/secureboot/pcr.pub' ]; then
-    echo "component boot/uki provides pcr-key, and its witness /usr/share/secureboot/pcr.pub is missing" >&2
-    exit 1
-fi
-
-# ---- security/signature-policy witnesses ----
-
-# ---- witness for cosign-key ----
-if [ ! -e '/etc/pki/containers/cosign.pub' ]; then
-    echo "component security/signature-policy provides cosign-key, and its witness /etc/pki/containers/cosign.pub is missing" >&2
-    exit 1
-fi
+# ---- witnesses ----
+source /ctx/lib/witness.helper.sh
+check_witness 'security/signature-policy' 'cosign-key' '/etc/pki/containers/cosign.pub'
+check_witness 'boot/uki' 'boot-chain-uki' '/boot/EFI/systemd/systemd-bootx64.efi'
+check_witness 'boot/uki' 'secureboot-key' '/usr/share/secureboot/sb_cert.der'
+check_witness 'boot/uki' 'pcr-key' '/usr/share/secureboot/pcr.pub'
+recheck_witnesses 'the finalize layer'
+rm -f "$WITNESS_LIST"
 
 # systemd-tmpfiles decodes C escapes and `%` specifiers in a path, so a literal path must spell those bytes as escapes.
 tmpfiles_escape() {

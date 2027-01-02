@@ -16,3 +16,6 @@ source /ctx/lib/packages.helper.sh
 BUILDC_ENABLE_REPO='vscodium' install_packages 'codium'
 
 source /ctx/components/app/vscodium/fedora/component.sh
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'app/vscodium'

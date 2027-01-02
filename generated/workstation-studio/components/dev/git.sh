@@ -10,3 +10,6 @@ source /ctx/lib/packages.helper.sh
 install_packages 'git' 'git-delta' 'git-lfs'
 
 install_packages 'git-credential-libsecret'
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'dev/git'

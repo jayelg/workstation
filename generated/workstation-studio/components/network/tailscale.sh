@@ -16,3 +16,6 @@ source /ctx/lib/packages.helper.sh
 BUILDC_ENABLE_REPO='tailscale-stable' install_packages 'tailscale'
 
 source /ctx/components/network/tailscale/fedora/component.sh
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'network/tailscale'

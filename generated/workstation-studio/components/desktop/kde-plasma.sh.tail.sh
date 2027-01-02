@@ -5,8 +5,6 @@ set -euxo pipefail
 COMPONENT_DIR=/ctx/components/desktop/kde-plasma
 export COMPONENT_DIR
 
-# ---- witness for plasma-desktop ----
-if [ ! -e '/usr/bin/plasmashell' ]; then
-    echo "component desktop/kde-plasma provides plasma-desktop, and its witness /usr/bin/plasmashell is missing" >&2
-    exit 1
-fi
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'desktop/kde-plasma'
+keep_witness 'desktop/kde-plasma' 'plasma-desktop' '/usr/bin/plasmashell'

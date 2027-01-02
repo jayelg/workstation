@@ -9,8 +9,6 @@ source /ctx/lib/packages.helper.sh
 
 install_packages 'just'
 
-# ---- witness for just ----
-if [ ! -e '/usr/bin/just' ]; then
-    echo "component system/menu/just provides just, and its witness /usr/bin/just is missing" >&2
-    exit 1
-fi
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'system/menu/just'
+keep_witness 'system/menu/just' 'just' '/usr/bin/just'

@@ -10,3 +10,6 @@ source /ctx/lib/packages.helper.sh
 install_packages 'opensc' 'pamu2fcfg' 'yubikey-manager'
 
 install_packages 'pam-u2f' 'pam_yubico' 'pcsc-lite' 'pcsc-lite-ccid'
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'hardware/yubikey'

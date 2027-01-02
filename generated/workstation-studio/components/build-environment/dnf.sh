@@ -9,3 +9,6 @@ export OPT_DOCS="1"
 export OPT_WEAK_DEPS="1"
 
 source /ctx/components/build-environment/dnf/component.sh
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'build-environment/dnf'

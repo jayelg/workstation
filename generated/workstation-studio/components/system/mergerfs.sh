@@ -10,3 +10,6 @@ export ASSET_MERGERFS_URL="https://github.com/trapexit/mergerfs/releases/downloa
 export ASSET_MERGERFS_SHA256="5b01fba27b22f4a0b16fe4ebef335e73f47593d8c77e3813cc1cafb65d807c62"
 
 source /ctx/components/system/mergerfs/component.sh
+
+source /ctx/lib/witness.helper.sh
+recheck_witnesses 'system/mergerfs'
