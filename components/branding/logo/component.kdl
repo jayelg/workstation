@@ -1,0 +1,11 @@
+schema-version 1
+
+description "Plasma's icon in place of the Fedora logo in the app menu and the About page"
+
+targets "distro/fedora"
+
+requires "plasma-desktop" "package-manager/dnf5"
+
+after "plasma-desktop"
+
+provides "branding-logo"

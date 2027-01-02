@@ -78,27 +78,6 @@ RUN --network=none --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-laptop/components/boot/plymouth.sh.tail.sh
 
-# ---- branding/boot-splash ----
-# ---- branding/boot-splash overlays ----
-COPY --from=ctx /generated/workstation-laptop/components/branding/boot-splash/files/ /
-
-# ---- boot/uki ----
-RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/uki,target=/ctx/components/boot/uki \
-    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
-    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
-    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/uki.sh,target=/generated/workstation-laptop/components/boot/uki.sh \
-    --mount=type=bind,from=public-keys,source=/public,target=/ctx/keys \
-    --mount=type=cache,target=/var/cache \
-    --mount=type=cache,target=/var/log \
-    --mount=type=tmpfs,target=/tmp \
-    --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
-    --mount=type=secret,id=pcr_privkey,target=/run/secrets/pcr_privkey,required=false \
-    bash /generated/workstation-laptop/components/boot/uki.sh
-
-# ---- boot/uki overlays ----
-COPY --from=ctx /generated/workstation-laptop/components/boot/uki/files/ /
-
 # ---- kernel/devel ----
 # ---- kernel/devel overlays ----
 COPY --from=ctx /generated/workstation-laptop/components/kernel/devel/files/ /
@@ -235,6 +214,38 @@ RUN --network=none --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/
     --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/desktop/kde-plasma.sh.tail.sh,target=/generated/workstation-laptop/components/desktop/kde-plasma.sh.tail.sh \
     --mount=type=tmpfs,target=/tmp \
     bash /generated/workstation-laptop/components/desktop/kde-plasma.sh.tail.sh
+
+# ---- branding/logo ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/branding/logo,target=/ctx/components/branding/logo \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/branding/logo.sh,target=/generated/workstation-laptop/components/branding/logo.sh \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    bash /generated/workstation-laptop/components/branding/logo.sh
+
+# ---- branding/boot-splash ----
+# ---- branding/boot-splash overlays ----
+COPY --from=ctx /generated/workstation-laptop/components/branding/boot-splash/files/ /
+
+# ---- boot/uki ----
+RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/uki,target=/ctx/components/boot/uki \
+    --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib,rw \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/build-environment/dnf/lib/packages.helper.sh,target=/ctx/lib/packages.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/flatpak/install/lib/flatpak.helper.sh,target=/ctx/lib/flatpak.helper.sh \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/uki.sh,target=/generated/workstation-laptop/components/boot/uki.sh \
+    --mount=type=bind,from=public-keys,source=/public,target=/ctx/keys \
+    --mount=type=cache,target=/var/cache \
+    --mount=type=cache,target=/var/log \
+    --mount=type=tmpfs,target=/tmp \
+    --mount=type=secret,id=mok_privkey,target=/run/secrets/mok_privkey,required=false \
+    --mount=type=secret,id=pcr_privkey,target=/run/secrets/pcr_privkey,required=false \
+    bash /generated/workstation-laptop/components/boot/uki.sh
+
+# ---- boot/uki overlays ----
+COPY --from=ctx /generated/workstation-laptop/components/boot/uki/files/ /
 
 # ---- desktop/trim-kde ----
 RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/desktop/trim-kde,target=/ctx/components/desktop/trim-kde \
@@ -589,11 +600,11 @@ ARG IMAGE_REGISTRY=""
 RUN --mount=type=bind,from=ctx,source=/generated/workstation-laptop/finalize.sh,target=/generated/workstation-laptop/finalize.sh \
     --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
     --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/os-release,target=/ctx/components/os-release \
-    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/rebuild-initramfs,target=/ctx/components/boot/rebuild-initramfs \
-    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/uki,target=/ctx/components/boot/uki \
     --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/kernel/devel,target=/ctx/components/kernel/devel \
     --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/security/signature-policy,target=/ctx/components/security/signature-policy \
     --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/updates/auto-updates,target=/ctx/components/updates/auto-updates \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/rebuild-initramfs,target=/ctx/components/boot/rebuild-initramfs \
+    --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/boot/uki,target=/ctx/components/boot/uki \
     --mount=type=bind,from=ctx,source=/generated/workstation-laptop/components/apps/store/discover,target=/ctx/components/apps/store/discover \
     --mount=type=cache,target=/var/cache \
     --mount=type=cache,target=/var/log \
@@ -643,7 +654,7 @@ RUN --mount=type=bind,from=ctx,source=/generated/lib,target=/ctx/lib \
     BASE_VERIFIED_ATTESTATION="${BASE_VERIFIED_ATTESTATION}" \
     SOURCE_COMMIT="${SOURCE_COMMIT}" SOURCE_CLEAN="${SOURCE_CLEAN}" \
     GENERATED_ROOT="${GENERATED_ROOT}" BUILD_BACKEND="${BUILD_BACKEND}" \
-    PUBLISHED="${PUBLISHED}" CAPABILITIES="base-image boot-chain-uki bootc build-environment build-environment/dnf build-environment/enablerepo build-environment/package-groups container-runtime cosign-key crun display-manager distro/fedora flatpak graphical-session initramfs-generation initramfs-input initramfs-rebuild just kernel-devel libvirt lineage/fedora luks-initramfs media-codec-source os-release package-manager/dnf5 pcr-key plasma-desktop plymouth podman rechunking rpm rpm-fusion secureboot-key selinux-policy signature-policy ssh wayland" \
+    PUBLISHED="${PUBLISHED}" CAPABILITIES="base-image boot-chain-uki bootc branding-logo build-environment build-environment/dnf build-environment/enablerepo build-environment/package-groups container-runtime cosign-key crun display-manager distro/fedora flatpak graphical-session initramfs-generation initramfs-input initramfs-rebuild just kernel-devel libvirt lineage/fedora luks-initramfs media-codec-source os-release package-manager/dnf5 pcr-key plasma-desktop plymouth podman rechunking rpm rpm-fusion secureboot-key selinux-policy signature-policy ssh wayland" \
     COMPONENT_HASHES="${COMPONENT_HASHES}" \
     ASSET_RESOLUTIONS="${ASSET_RESOLUTIONS}" BUILDC_VERSION="${BUILDC_VERSION}" VERSIONS_FILE=/usr/share/buildc/versions \
     INSTALL_FILESYSTEM="btrfs" INSTALL_BOOTLOADER="systemd" INSTALL_COMPOSEFS="true" \

@@ -7,4 +7,7 @@ targets "distro/fedora"
 
 requires "plymouth"
 
+// fedora-logos owns watermark.png. Removing that package deletes the file.
+after "branding-logo"
+
 provides "initramfs-input"

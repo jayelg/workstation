@@ -13,161 +13,167 @@ graph LR
     m0["build-environment/dnf"]
     m1["boot/plymouth"]
     m2["os-release"]
-    m3["branding/boot-splash"]
-    m4["boot/rebuild-initramfs"]
-    m5["boot/uki"]
-    m6["branding"]
-    m7["kernel/devel"]
-    m8["security/signature-policy"]
-    m9["updates/auto-updates"]
-    m10["system/zram-swap"]
-    m11["system/nfs"]
-    m12["system/mergerfs"]
-    m13["system/disable-sshd"]
-    m14["system/workarounds"]
-    m15["system/menu/just"]
-    m16["system/menu/just/runner"]
-    m17["container-environment/runtime/podman/extras"]
-    m18["media-codecs/rpm-fusion"]
-    m19["media-codecs"]
-    m20["desktop/kde-plasma"]
-    m21["desktop/trim-kde"]
-    m22["desktop/plasma-network-audio"]
-    m23["desktop/plasma-disks"]
-    m24["desktop/plasma-extra"]
-    m25["flatpak"]
-    m26["flatpak/install"]
-    m27["flatpak/app/bitwarden"]
-    m28["cli/common"]
-    m29["cli/extra"]
-    m30["cli/brew"]
-    m31["cli/distrobox"]
-    m32["dev/git"]
-    m33["network/common"]
-    m34["network/services"]
-    m35["network/tailscale"]
-    m36["vpn/mullvad"]
-    m37["vpn/network-manager"]
-    m38["hardware/hardware-tools"]
-    m39["hardware/intel-wifi"]
-    m40["hardware/logitech"]
-    m41["hardware/yubikey"]
-    m42["hardware/solaar"]
-    m43["virt/libvirt"]
-    m44["app/vscodium"]
-    m45["app/filelight"]
-    m46["apps/store/discover"]
-    m47["trivalent"]
-    m48["workstation"]
-    m49["hardware/laptop"]
-    m50["hardware/fingerprint"]
-    m51["hardware/thunderbolt"]
-    m52["hardware/intel-video"]
-    m53["workstation-laptop"]
-    base -->|"initramfs-generation"| m4
-    base -->|"package-manager/dnf5"| m5
-    base -->|"package-manager/dnf5"| m7
-    base -->|"package-manager/dnf5"| m12
-    base -->|"podman"| m17
+    m3["branding"]
+    m4["kernel/devel"]
+    m5["security/signature-policy"]
+    m6["updates/auto-updates"]
+    m7["system/zram-swap"]
+    m8["system/nfs"]
+    m9["system/mergerfs"]
+    m10["system/disable-sshd"]
+    m11["system/workarounds"]
+    m12["system/menu/just"]
+    m13["system/menu/just/runner"]
+    m14["container-environment/runtime/podman/extras"]
+    m15["media-codecs/rpm-fusion"]
+    m16["media-codecs"]
+    m17["desktop/kde-plasma"]
+    m18["branding/logo"]
+    m19["branding/boot-splash"]
+    m20["boot/rebuild-initramfs"]
+    m21["boot/uki"]
+    m22["desktop/trim-kde"]
+    m23["desktop/plasma-network-audio"]
+    m24["desktop/plasma-disks"]
+    m25["desktop/plasma-extra"]
+    m26["flatpak"]
+    m27["flatpak/install"]
+    m28["flatpak/app/bitwarden"]
+    m29["cli/common"]
+    m30["cli/extra"]
+    m31["cli/brew"]
+    m32["cli/distrobox"]
+    m33["dev/git"]
+    m34["network/common"]
+    m35["network/services"]
+    m36["network/tailscale"]
+    m37["vpn/mullvad"]
+    m38["vpn/network-manager"]
+    m39["hardware/hardware-tools"]
+    m40["hardware/intel-wifi"]
+    m41["hardware/logitech"]
+    m42["hardware/yubikey"]
+    m43["hardware/solaar"]
+    m44["virt/libvirt"]
+    m45["app/vscodium"]
+    m46["app/filelight"]
+    m47["apps/store/discover"]
+    m48["trivalent"]
+    m49["workstation"]
+    m50["hardware/laptop"]
+    m51["hardware/fingerprint"]
+    m52["hardware/thunderbolt"]
+    m53["hardware/intel-video"]
+    m54["workstation-laptop"]
+    base -->|"package-manager/dnf5"| m4
+    base -->|"package-manager/dnf5"| m9
+    base -->|"podman"| m14
+    base -->|"package-manager/dnf5"| m15
+    base -->|"package-manager/dnf5"| m16
     base -->|"package-manager/dnf5"| m18
-    base -->|"package-manager/dnf5"| m19
+    base -->|"initramfs-generation"| m20
     base -->|"package-manager/dnf5"| m21
-    base -->|"package-manager/dnf5"| m35
+    base -->|"package-manager/dnf5"| m22
     base -->|"package-manager/dnf5"| m36
-    base -->|"package-manager/dnf5"| m44
-    base -->|"package-manager/dnf5"| m46
-    base -->|"package-manager/dnf5, selinux-policy"| m47
+    base -->|"package-manager/dnf5"| m37
+    base -->|"package-manager/dnf5"| m45
+    base -->|"package-manager/dnf5"| m47
+    base -->|"package-manager/dnf5, selinux-policy"| m48
     m0 -->|"build-environment"| m1
-    m0 -->|"build-environment"| m5
-    m0 -->|"build-environment"| m9
-    m0 -->|"build-environment"| m18
-    m0 -->|"build-environment"| m19
-    m0 -->|"build-environment"| m20
-    m0 -->|"build-environment/dnf"| m35
+    m0 -->|"build-environment"| m6
+    m0 -->|"build-environment"| m15
+    m0 -->|"build-environment"| m16
+    m0 -->|"build-environment"| m17
+    m0 -->|"build-environment"| m21
     m0 -->|"build-environment/dnf"| m36
-    m0 -->|"build-environment"| m41
-    m0 -->|"build-environment/dnf"| m44
-    m0 -->|"build-environment/dnf"| m46
-    m0 -->|"build-environment"| m47
-    m1 -->|"plymouth"| m3
-    m2 -.->|"initramfs-input"| m4
-    m4 -->|"initramfs-rebuild"| m5
-    m8 -->|"signature-policy"| m9
-    m15 -->|"just"| m16
-    m18 -->|"media-codec-source"| m19
-    m20 -->|"plasma-desktop"| m21
-    m20 -.->|"plasma-desktop"| m21
-    m20 -->|"plasma-desktop"| m22
-    m20 -->|"plasma-desktop"| m23
-    m20 -->|"plasma-desktop"| m24
-    m20 -->|"graphical-session"| m27
-    m20 -->|"graphical-session"| m36
-    m20 -->|"plasma-desktop"| m37
-    m20 -->|"graphical-session"| m44
-    m20 -->|"plasma-desktop"| m46
-    m20 -->|"graphical-session"| m47
-    m20 -->|"plasma-desktop"| m51
-    m25 -->|"flatpak"| m26
-    m25 -->|"flatpak"| m27
-    m25 -->|"flatpak"| m46
-    m25 -->|"flatpak"| m47
+    m0 -->|"build-environment/dnf"| m37
+    m0 -->|"build-environment"| m42
+    m0 -->|"build-environment/dnf"| m45
+    m0 -->|"build-environment/dnf"| m47
+    m0 -->|"build-environment"| m48
+    m1 -->|"plymouth"| m19
+    m2 -.->|"initramfs-input"| m20
+    m5 -->|"signature-policy"| m6
+    m12 -->|"just"| m13
+    m15 -->|"media-codec-source"| m16
+    m17 -->|"plasma-desktop"| m18
+    m17 -.->|"plasma-desktop"| m18
+    m17 -->|"plasma-desktop"| m22
+    m17 -.->|"plasma-desktop"| m22
+    m17 -->|"plasma-desktop"| m23
+    m17 -->|"plasma-desktop"| m24
+    m17 -->|"plasma-desktop"| m25
+    m17 -->|"graphical-session"| m28
+    m17 -->|"graphical-session"| m37
+    m17 -->|"plasma-desktop"| m38
+    m17 -->|"graphical-session"| m45
+    m17 -->|"plasma-desktop"| m47
+    m17 -->|"graphical-session"| m48
+    m17 -->|"plasma-desktop"| m52
+    m18 -.->|"branding-logo"| m19
+    m20 -->|"initramfs-rebuild"| m21
+    m26 -->|"flatpak"| m27
+    m26 -->|"flatpak"| m28
+    m26 -->|"flatpak"| m47
+    m26 -->|"flatpak"| m48
     base ==>|"imports"| m0
-    m1 ==>|"imports"| m4
-    m5 ==>|"imports"| m4
-    m6 ==>|"imports"| m2
-    m6 ==>|"imports"| m3
-    m15 ==>|"imports"| m16
-    m25 ==>|"imports"| m26
-    m48 ==>|"imports"| base
-    m48 ==>|"imports"| m5
-    m48 ==>|"imports"| m1
-    m48 ==>|"imports"| m6
-    m48 ==>|"imports"| m7
-    m48 ==>|"imports"| m8
-    m48 ==>|"imports"| m9
-    m48 ==>|"imports"| m10
-    m48 ==>|"imports"| m11
-    m48 ==>|"imports"| m12
-    m48 ==>|"imports"| m13
-    m48 ==>|"imports"| m14
-    m48 ==>|"imports"| m15
-    m48 ==>|"imports"| m16
-    m48 ==>|"imports"| m17
-    m48 ==>|"imports"| m19
-    m48 ==>|"imports"| m18
-    m48 ==>|"imports"| m20
-    m48 ==>|"imports"| m21
-    m48 ==>|"imports"| m22
-    m48 ==>|"imports"| m23
-    m48 ==>|"imports"| m24
-    m48 ==>|"imports"| m25
-    m48 ==>|"imports"| m27
-    m48 ==>|"imports"| m28
-    m48 ==>|"imports"| m29
-    m48 ==>|"imports"| m30
-    m48 ==>|"imports"| m31
-    m48 ==>|"imports"| m32
-    m48 ==>|"imports"| m33
-    m48 ==>|"imports"| m34
-    m48 ==>|"imports"| m35
-    m48 ==>|"imports"| m36
-    m48 ==>|"imports"| m37
-    m48 ==>|"imports"| m38
-    m48 ==>|"imports"| m39
-    m48 ==>|"imports"| m40
-    m48 ==>|"imports"| m41
-    m48 ==>|"imports"| m42
-    m48 ==>|"imports"| m43
-    m48 ==>|"imports"| m44
-    m48 ==>|"imports"| m45
-    m48 ==>|"imports"| m46
-    m48 ==>|"imports"| m47
-    m53 ==>|"lists"| m48
-    m53 ==>|"lists"| m6
-    m53 ==>|"lists"| m49
-    m53 ==>|"lists"| m50
-    m53 ==>|"lists"| m51
-    m53 ==>|"lists"| m52
+    m1 ==>|"imports"| m20
+    m3 ==>|"imports"| m2
+    m3 ==>|"imports"| m18
+    m3 ==>|"imports"| m19
+    m12 ==>|"imports"| m13
+    m21 ==>|"imports"| m20
+    m26 ==>|"imports"| m27
+    m49 ==>|"imports"| base
+    m49 ==>|"imports"| m21
+    m49 ==>|"imports"| m1
+    m49 ==>|"imports"| m3
+    m49 ==>|"imports"| m4
+    m49 ==>|"imports"| m5
+    m49 ==>|"imports"| m6
+    m49 ==>|"imports"| m7
+    m49 ==>|"imports"| m8
+    m49 ==>|"imports"| m9
+    m49 ==>|"imports"| m10
+    m49 ==>|"imports"| m11
+    m49 ==>|"imports"| m12
+    m49 ==>|"imports"| m13
+    m49 ==>|"imports"| m14
+    m49 ==>|"imports"| m16
+    m49 ==>|"imports"| m15
+    m49 ==>|"imports"| m17
+    m49 ==>|"imports"| m22
+    m49 ==>|"imports"| m23
+    m49 ==>|"imports"| m24
+    m49 ==>|"imports"| m25
+    m49 ==>|"imports"| m26
+    m49 ==>|"imports"| m28
+    m49 ==>|"imports"| m29
+    m49 ==>|"imports"| m30
+    m49 ==>|"imports"| m31
+    m49 ==>|"imports"| m32
+    m49 ==>|"imports"| m33
+    m49 ==>|"imports"| m34
+    m49 ==>|"imports"| m35
+    m49 ==>|"imports"| m36
+    m49 ==>|"imports"| m37
+    m49 ==>|"imports"| m38
+    m49 ==>|"imports"| m39
+    m49 ==>|"imports"| m40
+    m49 ==>|"imports"| m41
+    m49 ==>|"imports"| m42
+    m49 ==>|"imports"| m43
+    m49 ==>|"imports"| m44
+    m49 ==>|"imports"| m45
+    m49 ==>|"imports"| m46
+    m49 ==>|"imports"| m47
+    m49 ==>|"imports"| m48
+    m54 ==>|"lists"| m49
+    m54 ==>|"lists"| m3
+    m54 ==>|"lists"| m50
+    m54 ==>|"lists"| m51
+    m54 ==>|"lists"| m52
+    m54 ==>|"lists"| m53
 ```
 
 ## Capabilities
@@ -179,7 +185,8 @@ graph LR
 | `boot-chain-uki` | file | `boot/uki` |  |  |
 | `bootc` | capability | `base` |  |  |
 | `bootupctl` | capability | `base` |  |  |
-| `build-environment` | capability | `build-environment/dnf` | `boot/plymouth`, `boot/uki`, `updates/auto-updates`, `media-codecs/rpm-fusion`, `media-codecs`, `desktop/kde-plasma`, `hardware/yubikey`, `trivalent` |  |
+| `branding-logo` | capability | `branding/logo` |  | `branding/boot-splash` |
+| `build-environment` | capability | `build-environment/dnf` | `boot/plymouth`, `updates/auto-updates`, `media-codecs/rpm-fusion`, `media-codecs`, `desktop/kde-plasma`, `boot/uki`, `hardware/yubikey`, `trivalent` |  |
 | `build-environment/dnf` | capability | `build-environment/dnf` | `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `apps/store/discover` |  |
 | `build-environment/enablerepo` | capability | `build-environment/dnf` |  |  |
 | `build-environment/package-groups` | capability | `build-environment/dnf` |  |  |
@@ -194,16 +201,16 @@ graph LR
 | `initramfs-input` | capability | `os-release` |  | `boot/rebuild-initramfs` |
 | `initramfs-rebuild` | capability | `boot/rebuild-initramfs` | `boot/uki` |  |
 | `just` | file | `system/menu/just` | `system/menu/just/runner` |  |
-| `kernel` | capability |  |  | `boot/rebuild-initramfs`, `kernel/devel` |
+| `kernel` | capability |  |  | `kernel/devel`, `boot/rebuild-initramfs` |
 | `kernel-devel` | file, build only | `kernel/devel` |  |  |
 | `libvirt` | file | `virt/libvirt` |  |  |
 | `lineage/fedora` | capability | `base` |  |  |
 | `luks-initramfs` | capability | `base` |  |  |
 | `media-codec-source` | capability | `media-codecs/rpm-fusion` | `media-codecs` |  |
 | `os-release` | capability | `os-release` |  |  |
-| `package-manager/dnf5` | capability | `base` | `boot/uki`, `kernel/devel`, `system/mergerfs`, `media-codecs/rpm-fusion`, `media-codecs`, `desktop/trim-kde`, `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `apps/store/discover`, `trivalent` |  |
+| `package-manager/dnf5` | capability | `base` | `kernel/devel`, `system/mergerfs`, `media-codecs/rpm-fusion`, `media-codecs`, `branding/logo`, `boot/uki`, `desktop/trim-kde`, `network/tailscale`, `vpn/mullvad`, `app/vscodium`, `apps/store/discover`, `trivalent` |  |
 | `pcr-key` | file | `boot/uki` |  |  |
-| `plasma-desktop` | file | `desktop/kde-plasma` | `desktop/trim-kde`, `desktop/plasma-network-audio`, `desktop/plasma-disks`, `desktop/plasma-extra`, `vpn/network-manager`, `apps/store/discover`, `hardware/thunderbolt` | `desktop/trim-kde` |
+| `plasma-desktop` | file | `desktop/kde-plasma` | `branding/logo`, `desktop/trim-kde`, `desktop/plasma-network-audio`, `desktop/plasma-disks`, `desktop/plasma-extra`, `vpn/network-manager`, `apps/store/discover`, `hardware/thunderbolt` | `branding/logo`, `desktop/trim-kde` |
 | `plymouth` | file | `boot/plymouth` | `branding/boot-splash` |  |
 | `podman` | capability | `base` | `container-environment/runtime/podman/extras` |  |
 | `rechunking` | capability | `base` |  |  |
@@ -232,10 +239,11 @@ out a skipped component.
 |---|---|---|
 | `build-environment/dnf` | `base-image/fedora-bootc` | imports |
 | `boot/rebuild-initramfs` | `boot/plymouth` | imports |
-| `boot/rebuild-initramfs` | `boot/uki` | imports |
 | `os-release` | `branding` | imports |
+| `branding/logo` | `branding` | imports |
 | `branding/boot-splash` | `branding` | imports |
 | `system/menu/just/runner` | `system/menu/just` | imports |
+| `boot/rebuild-initramfs` | `boot/uki` | imports |
 | `flatpak/install` | `flatpak` | imports |
 | `base-image/fedora-bootc` | `workstation` | imports |
 | `boot/uki` | `workstation` | imports |

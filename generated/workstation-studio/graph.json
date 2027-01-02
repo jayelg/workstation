@@ -44,17 +44,27 @@
       "after": []
     },
     {
+      "name": "branding-logo",
+      "kind": "capability",
+      "build_only": false,
+      "provider": "branding/logo",
+      "required_by": [],
+      "after": [
+        "branding/boot-splash"
+      ]
+    },
+    {
       "name": "build-environment",
       "kind": "capability",
       "build_only": false,
       "provider": "build-environment/dnf",
       "required_by": [
         "boot/plymouth",
-        "boot/uki",
         "updates/auto-updates",
         "media-codecs/rpm-fusion",
         "media-codecs",
         "desktop/kde-plasma",
+        "boot/uki",
         "hardware/yubikey",
         "trivalent"
       ],
@@ -203,8 +213,8 @@
       "provider": null,
       "required_by": [],
       "after": [
-        "boot/rebuild-initramfs",
-        "kernel/devel"
+        "kernel/devel",
+        "boot/rebuild-initramfs"
       ]
     },
     {
@@ -281,11 +291,12 @@
       "build_only": false,
       "provider": "base",
       "required_by": [
-        "boot/uki",
         "kernel/devel",
         "system/mergerfs",
         "media-codecs/rpm-fusion",
         "media-codecs",
+        "branding/logo",
+        "boot/uki",
         "desktop/trim-kde",
         "network/tailscale",
         "vpn/mullvad",
@@ -310,6 +321,7 @@
       "build_only": false,
       "provider": "desktop/kde-plasma",
       "required_by": [
+        "branding/logo",
         "desktop/trim-kde",
         "desktop/plasma-network-audio",
         "desktop/plasma-disks",
@@ -318,6 +330,7 @@
         "apps/store/discover"
       ],
       "after": [
+        "branding/logo",
         "desktop/trim-kde"
       ]
     },
@@ -425,12 +438,12 @@
       "how": "imports"
     },
     {
-      "component": "boot/rebuild-initramfs",
-      "by": "boot/uki",
+      "component": "os-release",
+      "by": "branding",
       "how": "imports"
     },
     {
-      "component": "os-release",
+      "component": "branding/logo",
       "by": "branding",
       "how": "imports"
     },
@@ -442,6 +455,11 @@
     {
       "component": "system/menu/just/runner",
       "by": "system/menu/just",
+      "how": "imports"
+    },
+    {
+      "component": "boot/rebuild-initramfs",
+      "by": "boot/uki",
       "how": "imports"
     },
     {

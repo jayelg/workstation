@@ -12,4 +12,5 @@ option "name" type="string" {
 os-release library="buildc" {
     name "{name}"
 }
+logo
 boot-splash

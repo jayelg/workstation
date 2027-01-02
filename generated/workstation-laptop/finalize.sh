@@ -37,19 +37,6 @@ export OPT_BUG_REPORT_URL=""
 source /ctx/components/os-release/finalize.sh
 unset OPT_NAME OPT_PRETTY_NAME OPT_DEFAULT_HOSTNAME OPT_HOME_URL OPT_DOCUMENTATION_URL OPT_SUPPORT_URL OPT_BUG_REPORT_URL
 
-# ---- boot/rebuild-initramfs ----
-COMPONENT_DIR=/ctx/components/boot/rebuild-initramfs
-export COMPONENT_DIR
-source /ctx/components/boot/rebuild-initramfs/finalize.sh
-
-# ---- boot/uki ----
-COMPONENT_DIR=/ctx/components/boot/uki
-export COMPONENT_DIR
-export OPT_TRUST="db"
-export OPT_MICROSOFT_KEYS="1"
-source /ctx/components/boot/uki/finalize.sh
-unset OPT_TRUST OPT_MICROSOFT_KEYS
-
 # ---- kernel/devel ----
 COMPONENT_DIR=/ctx/components/kernel/devel
 export COMPONENT_DIR
@@ -65,6 +52,19 @@ COMPONENT_DIR=/ctx/components/updates/auto-updates
 export COMPONENT_DIR
 source /ctx/components/updates/auto-updates/finalize.sh
 
+# ---- boot/rebuild-initramfs ----
+COMPONENT_DIR=/ctx/components/boot/rebuild-initramfs
+export COMPONENT_DIR
+source /ctx/components/boot/rebuild-initramfs/finalize.sh
+
+# ---- boot/uki ----
+COMPONENT_DIR=/ctx/components/boot/uki
+export COMPONENT_DIR
+export OPT_TRUST="db"
+export OPT_MICROSOFT_KEYS="1"
+source /ctx/components/boot/uki/finalize.sh
+unset OPT_TRUST OPT_MICROSOFT_KEYS
+
 # ---- apps/store/discover ----
 COMPONENT_DIR=/ctx/components/apps/store/discover
 export COMPONENT_DIR
@@ -72,10 +72,10 @@ source /ctx/components/apps/store/discover/finalize.sh
 
 # ---- witnesses ----
 source /ctx/lib/witness.helper.sh
+check_witness 'security/signature-policy' 'cosign-key' '/etc/pki/containers/cosign.pub'
 check_witness 'boot/uki' 'boot-chain-uki' '/boot/EFI/systemd/systemd-bootx64.efi'
 check_witness 'boot/uki' 'secureboot-key' '/usr/share/secureboot/sb_cert.der'
 check_witness 'boot/uki' 'pcr-key' '/usr/share/secureboot/pcr.pub'
-check_witness 'security/signature-policy' 'cosign-key' '/etc/pki/containers/cosign.pub'
 recheck_witnesses 'the finalize layer'
 rm -f "$WITNESS_LIST"
 
