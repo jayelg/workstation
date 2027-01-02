@@ -50,6 +50,7 @@ desktop {
     kde-plasma library="buildc"
     trim-kde
     plasma-network-audio
+    plasma-disks
 }
 
 flatpak library="buildc" {

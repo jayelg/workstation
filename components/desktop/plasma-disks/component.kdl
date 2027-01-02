@@ -1,0 +1,9 @@
+schema-version 1
+
+description "Warnings in Plasma when a disk starts to fail"
+
+targets "distro/fedora"
+
+requires "plasma-desktop"
+
+packages "plasma-disks"

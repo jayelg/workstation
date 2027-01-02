@@ -311,6 +311,7 @@
       "required_by": [
         "desktop/trim-kde",
         "desktop/plasma-network-audio",
+        "desktop/plasma-disks",
         "apps/store/discover"
       ],
       "after": [
@@ -507,6 +508,11 @@
     },
     {
       "component": "desktop/plasma-network-audio",
+      "by": "workstation",
+      "how": "imports"
+    },
+    {
+      "component": "desktop/plasma-disks",
       "by": "workstation",
       "how": "imports"
     },
